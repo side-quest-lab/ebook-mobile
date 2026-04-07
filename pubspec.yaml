@@ -1,0 +1,98 @@
+name: e_book_library
+description: E-Book Library Mobile App - Flutter
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.0.10
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  flutter_slidable: ^4.0.0
+  phosphor_flutter: ^2.1.0
+  google_fonts: ^8.0.2
+  
+  # Animations
+  flutter_animate: ^4.5.0
+  animations: ^2.0.11
+  lottie: ^3.1.2
+  flutter_staggered_animations: ^1.1.1
+
+  # State Management
+  flutter_riverpod: ^3.1.0
+  riverpod_annotation: ^4.0.0
+
+  # Navigation
+  go_router: ^17.1.0
+
+  # Dependency Injection
+  get_it: ^9.2.1
+  injectable: ^2.4.4
+  
+  # Functional Programming
+  dartz: ^0.10.1
+  equatable: ^2.0.5
+
+  # Networking
+  dio: ^5.7.0
+  retrofit: ^4.4.1
+  json_annotation: ^4.9.0
+  freezed_annotation: ^3.1.0
+
+  # Local Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.3.3
+  path_provider: ^2.1.5
+
+  # QR Scanner
+  mobile_scanner: ^7.2.0
+
+  # PDF Reader
+  flutter_pdfview: ^1.4.0
+
+  # Audio Player
+  just_audio: ^0.10.5
+  audio_service: ^0.18.18
+
+  # Auth
+  firebase_core: ^4.6.0
+  firebase_auth: ^6.3.0
+  google_sign_in: ^7.2.0
+
+  # Utils
+  intl: ^0.20.1
+  url_launcher: ^6.3.1
+  connectivity_plus: ^7.1.0
+  flutter_screenutil: ^5.9.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Lints
+  flutter_lints: ^6.0.0
+
+  # Code Generation
+  build_runner: ^2.4.13
+  json_serializable: ^6.9.2
+  riverpod_generator: ^4.0.0+1
+  freezed: ^3.2.3
+  injectable_generator: ^2.6.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/samples/pdfs/
+    - assets/samples/audio/
