@@ -5,7 +5,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/animations/animation_constants.dart';
 
-/// Empty state widget with illustration and action
 class EmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -34,7 +33,6 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Icon with animated background
             Container(
               width: 120,
               height: 120,
@@ -56,7 +54,6 @@ class EmptyState extends StatelessWidget {
                 ),
             const SizedBox(height: AppSpacing.lg),
 
-            // Title
             Text(
               title,
               style: AppTypography.titleLarge.copyWith(
@@ -99,7 +96,6 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// Section header with optional action
 class SectionHeader extends StatelessWidget {
   final String title;
   final String? emoji;
@@ -164,7 +160,6 @@ class SectionHeader extends StatelessWidget {
       return Text(title, style: titleStyle, overflow: TextOverflow.ellipsis);
     }
 
-    // Use separate Text widgets - emoji wrapped in Builder to bypass theme
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -186,7 +181,6 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Rating display with stars
 class RatingDisplay extends StatelessWidget {
   final double rating;
   final int? reviewCount;
@@ -208,7 +202,6 @@ class RatingDisplay extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Stars
         ...List.generate(5, (index) {
           final starValue = index + 1;
           IconData icon;
@@ -250,7 +243,6 @@ class RatingDisplay extends StatelessWidget {
   }
 }
 
-/// Animated page indicator for carousels
 class PageIndicator extends StatelessWidget {
   final int count;
   final int currentIndex;
@@ -291,7 +283,6 @@ class PageIndicator extends StatelessWidget {
   }
 }
 
-/// Avatar with optional badge
 class UserAvatar extends StatelessWidget {
   final String? imageUrl;
   final String? name;
@@ -376,7 +367,6 @@ class UserAvatar extends StatelessWidget {
   }
 }
 
-/// Divider with text
 class DividerWithText extends StatelessWidget {
   final String text;
   final Color? color;
@@ -410,7 +400,6 @@ class DividerWithText extends StatelessWidget {
   }
 }
 
-/// Animated checkmark for success states
 class AnimatedCheckmark extends StatelessWidget {
   final double size;
   final Color? color;
@@ -450,7 +439,6 @@ class AnimatedCheckmark extends StatelessWidget {
   }
 }
 
-/// Animated counter that counts up to a value
 class AnimatedCounter extends StatefulWidget {
   final int value;
   final TextStyle? style;
@@ -524,7 +512,6 @@ class _AnimatedCounterState extends State<AnimatedCounter>
   }
 }
 
-/// Animated progress bar
 class AnimatedProgressBar extends StatelessWidget {
   final double progress;
   final Color? color;

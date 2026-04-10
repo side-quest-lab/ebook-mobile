@@ -6,7 +6,6 @@ import 'core/router/app_router.dart';
 
 part 'app.g.dart';
 
-// Theme mode notifier
 @riverpod
 class ThemeModeNotifier extends _$ThemeModeNotifier {
   @override

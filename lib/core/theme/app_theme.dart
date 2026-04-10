@@ -4,14 +4,8 @@ import 'app_colors.dart';
 import 'app_typography.dart';
 import 'app_spacing.dart';
 
-/// Main theme configuration for E Library
-/// Material 3 based with custom brand colors
 class AppTheme {
   AppTheme._();
-
-  // ============================================
-  // LIGHT THEME
-  // ============================================
 
   static ThemeData get lightTheme {
     final colorScheme = ColorScheme.light(
@@ -46,8 +40,6 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.backgroundLight,
       textTheme: AppTypography.lightTextTheme,
-
-      // App Bar
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 1,
@@ -63,8 +55,6 @@ class AppTheme {
           size: 24,
         ),
       ),
-
-      // Navigation Bar (Material 3)
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceLight,
         indicatorColor: AppColors.primary.withValues(alpha: 0.12),
@@ -87,8 +77,6 @@ class AppTheme {
           return const IconThemeData(color: AppColors.grey600, size: 24);
         }),
       ),
-
-      // Card
       cardTheme: CardThemeData(
         elevation: 0,
         color: AppColors.surfaceLight,
@@ -96,8 +84,6 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
         margin: EdgeInsets.zero,
       ),
-
-      // Elevated Button
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
@@ -114,8 +100,6 @@ class AppTheme {
           minimumSize: const Size(double.infinity, 56),
         ),
       ),
-
-      // Outlined Button
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
@@ -130,8 +114,6 @@ class AppTheme {
           minimumSize: const Size(double.infinity, 56),
         ),
       ),
-
-      // Text Button
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
@@ -143,8 +125,6 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: AppRadius.borderSM),
         ),
       ),
-
-      // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceVariantLight,
@@ -178,8 +158,6 @@ class AppTheme {
         ),
         errorStyle: AppTypography.bodySmall.copyWith(color: AppColors.error),
       ),
-
-      // Chip
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceVariantLight,
         selectedColor: AppColors.primary.withValues(alpha: 0.12),
@@ -191,8 +169,6 @@ class AppTheme {
         ),
         shape: RoundedRectangleBorder(borderRadius: AppRadius.borderFull),
       ),
-
-      // Bottom Sheet
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: AppColors.surfaceLight,
         surfaceTintColor: Colors.transparent,
@@ -201,8 +177,6 @@ class AppTheme {
         dragHandleSize: Size(32, 4),
         showDragHandle: true,
       ),
-
-      // Dialog
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.surfaceLight,
         surfaceTintColor: Colors.transparent,
@@ -215,8 +189,6 @@ class AppTheme {
           color: AppColors.onSurfaceVariantLight,
         ),
       ),
-
-      // Tab Bar
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
         unselectedLabelColor: AppColors.grey600,
@@ -226,22 +198,16 @@ class AppTheme {
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
       ),
-
-      // Divider
       dividerTheme: const DividerThemeData(
         color: AppColors.outlineVariantLight,
         thickness: 1,
         space: 1,
       ),
-
-      // Progress Indicator
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: AppColors.primary,
         linearTrackColor: AppColors.grey200,
         circularTrackColor: AppColors.grey200,
       ),
-
-      // Switch
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) return AppColors.primary;
@@ -254,8 +220,6 @@ class AppTheme {
           return AppColors.grey300;
         }),
       ),
-
-      // Page transitions
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: CupertinoPageTransitionsBuilder(),
@@ -264,10 +228,6 @@ class AppTheme {
       ),
     );
   }
-
-  // ============================================
-  // DARK THEME
-  // ============================================
 
   static ThemeData get darkTheme {
     final colorScheme = ColorScheme.dark(
@@ -303,8 +263,6 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.backgroundDark,
       textTheme: AppTypography.darkTextTheme,
-
-      // App Bar
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 1,
@@ -320,8 +278,6 @@ class AppTheme {
           size: 24,
         ),
       ),
-
-      // Navigation Bar (Material 3)
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surfaceDark,
         indicatorColor: AppColors.primaryLight.withValues(alpha: 0.12),
@@ -344,8 +300,6 @@ class AppTheme {
           return const IconThemeData(color: AppColors.grey400, size: 24);
         }),
       ),
-
-      // Card
       cardTheme: CardThemeData(
         elevation: 0,
         color: AppColors.surfaceDark,
@@ -353,8 +307,6 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
         margin: EdgeInsets.zero,
       ),
-
-      // Elevated Button
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
@@ -371,8 +323,6 @@ class AppTheme {
           minimumSize: const Size(double.infinity, 56),
         ),
       ),
-
-      // Outlined Button
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primaryLight,
@@ -387,8 +337,6 @@ class AppTheme {
           minimumSize: const Size(double.infinity, 56),
         ),
       ),
-
-      // Text Button
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primaryLight,
@@ -400,8 +348,6 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: AppRadius.borderSM),
         ),
       ),
-
-      // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceVariantDark,
@@ -437,8 +383,6 @@ class AppTheme {
           color: AppColors.errorLight,
         ),
       ),
-
-      // Chip
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceVariantDark,
         selectedColor: AppColors.primaryLight.withValues(alpha: 0.12),
@@ -450,8 +394,6 @@ class AppTheme {
         ),
         shape: RoundedRectangleBorder(borderRadius: AppRadius.borderFull),
       ),
-
-      // Bottom Sheet
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: AppColors.surfaceDark,
         surfaceTintColor: Colors.transparent,
@@ -460,8 +402,6 @@ class AppTheme {
         dragHandleSize: Size(32, 4),
         showDragHandle: true,
       ),
-
-      // Dialog
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.surfaceDark,
         surfaceTintColor: Colors.transparent,
@@ -474,8 +414,6 @@ class AppTheme {
           color: AppColors.onSurfaceVariantDark,
         ),
       ),
-
-      // Tab Bar
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primaryLight,
         unselectedLabelColor: AppColors.grey400,
@@ -485,22 +423,16 @@ class AppTheme {
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
       ),
-
-      // Divider
       dividerTheme: const DividerThemeData(
         color: AppColors.outlineVariantDark,
         thickness: 1,
         space: 1,
       ),
-
-      // Progress Indicator
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: AppColors.primaryLight,
         linearTrackColor: AppColors.grey700,
         circularTrackColor: AppColors.grey700,
       ),
-
-      // Switch
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -515,8 +447,6 @@ class AppTheme {
           return AppColors.grey700;
         }),
       ),
-
-      // Page transitions
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: CupertinoPageTransitionsBuilder(),

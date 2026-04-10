@@ -2,31 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
-/// Design system typography
-/// Using Poppins for headings, Inter for body text
 class AppTypography {
   AppTypography._();
 
-  // Emoji font fallbacks for cross-platform emoji rendering
   static const List<String> _emojiFontFallback = [
-    'Apple Color Emoji', // iOS/macOS
-    'Segoe UI Emoji', // Windows
-    'Noto Color Emoji', // Android
-    'Roboto', // Android fallback
-    'Arial', // Cross-platform fallback
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Noto Color Emoji',
+    'Roboto',
+    'Arial',
   ];
-
-  // ============================================
-  // BASE TEXT STYLES
-  // ============================================
 
   static String? get _headingFont => GoogleFonts.poppins().fontFamily;
   static String? get _bodyFont => GoogleFonts.inter().fontFamily;
   static String? get _readerFont => GoogleFonts.merriweather().fontFamily;
-
-  // ============================================
-  // DISPLAY STYLES (Hero text, splash screens)
-  // ============================================
 
   static TextStyle displayLarge = TextStyle(
     fontFamily: _headingFont,
@@ -52,10 +41,6 @@ class AppTypography {
     height: 1.22,
   );
 
-  // ============================================
-  // HEADLINE STYLES (Section headers, titles)
-  // ============================================
-
   static TextStyle headlineLarge = TextStyle(
     fontFamily: _headingFont,
     fontSize: 32,
@@ -79,10 +64,6 @@ class AppTypography {
     letterSpacing: 0,
     height: 1.33,
   );
-
-  // ============================================
-  // TITLE STYLES (Card titles, list headers)
-  // ============================================
 
   static TextStyle titleLarge = TextStyle(
     fontFamily: _headingFont,
@@ -111,10 +92,6 @@ class AppTypography {
     fontFamilyFallback: _emojiFontFallback,
   );
 
-  // ============================================
-  // BODY STYLES (Main content)
-  // ============================================
-
   static TextStyle bodyLarge = TextStyle(
     fontFamily: _bodyFont,
     fontSize: 16,
@@ -141,10 +118,6 @@ class AppTypography {
     height: 1.33,
     fontFamilyFallback: _emojiFontFallback,
   );
-
-  // ============================================
-  // LABEL STYLES (Buttons, chips, badges)
-  // ============================================
 
   static TextStyle labelLarge = TextStyle(
     fontFamily: _bodyFont,
@@ -173,10 +146,6 @@ class AppTypography {
     fontFamilyFallback: _emojiFontFallback,
   );
 
-  // ============================================
-  // READER STYLES (For PDF reader mode)
-  // ============================================
-
   static TextStyle readerBody = TextStyle(
     fontFamily: _readerFont,
     fontSize: 18,
@@ -192,10 +161,6 @@ class AppTypography {
     letterSpacing: 0,
     height: 1.4,
   );
-
-  // ============================================
-  // SPECIAL STYLES
-  // ============================================
 
   static TextStyle buttonLarge = TextStyle(
     fontFamily: _bodyFont,
@@ -237,11 +202,6 @@ class AppTypography {
     height: 1.6,
   );
 
-  // ============================================
-  // HELPER METHODS
-  // ============================================
-
-  /// Creates a TextTheme for Material theme
   static TextTheme get textTheme => TextTheme(
     displayLarge: displayLarge,
     displayMedium: displayMedium,
@@ -260,23 +220,19 @@ class AppTypography {
     labelSmall: labelSmall,
   );
 
-  /// Apply color to text style
   static TextStyle withColor(TextStyle style, Color color) {
     return style.copyWith(color: color);
   }
 
-  /// Apply weight to text style
   static TextStyle withWeight(TextStyle style, FontWeight weight) {
     return style.copyWith(fontWeight: weight);
   }
 
-  /// Light theme text colors
   static TextTheme get lightTextTheme => textTheme.apply(
     bodyColor: AppColors.onSurfaceLight,
     displayColor: AppColors.onSurfaceLight,
   );
 
-  /// Dark theme text colors
   static TextTheme get darkTextTheme => textTheme.apply(
     bodyColor: AppColors.onSurfaceDark,
     displayColor: AppColors.onSurfaceDark,

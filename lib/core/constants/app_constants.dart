@@ -8,26 +8,14 @@ class AppConstants {
   static const String appName = 'E-Book Library';
   static const String appVersion = '1.0.0';
 
-  // Animation durations
-  static const Duration animFast = Duration(milliseconds: 150);
-  static const Duration animNormal = Duration(milliseconds: 300);
-  static const Duration animSlow = Duration(milliseconds: 450);
-  static const Duration animVerySlow = Duration(milliseconds: 600);
-
-  // Page transition duration
-  static const Duration pageTransition = Duration(milliseconds: 350);
-
-  // Debounce & throttle
   static const Duration searchDebounce = Duration(milliseconds: 400);
   static const Duration scrollThrottle = Duration(milliseconds: 100);
 
-  // Limits
   static const int maxBooksPerPage = 20;
   static const int maxSearchHistory = 10;
   static const int maxRecentBooks = 5;
 }
 
-/// Storage keys for local persistence
 class StorageKeys {
   StorageKeys._();
 
@@ -43,7 +31,6 @@ class StorageKeys {
   static const String audioProgress = 'audio_progress';
 }
 
-/// API endpoints (will be used later)
 class ApiConstants {
   ApiConstants._();
 

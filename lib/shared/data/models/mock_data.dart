@@ -1,12 +1,7 @@
 import '../../domain/entities/entities.dart';
 
-/// Mock data for static UI development
 class MockData {
   MockData._();
-
-  // ============================================
-  // CURRENT USER
-  // ============================================
 
   static User get currentUser => User(
     id: 'user-1',
@@ -20,10 +15,6 @@ class MockData {
     currentStreak: 12,
     totalReadingTime: const Duration(hours: 234),
   );
-
-  // ============================================
-  // FEATURED BOOKS
-  // ============================================
 
   static const List<Book> featuredBooks = [
     Book(
@@ -128,10 +119,6 @@ class MockData {
     ),
   ];
 
-  // ============================================
-  // CONTINUE READING
-  // ============================================
-
   static List<Book> get continueReading => [
     Book(
       id: 'book-1',
@@ -170,10 +157,6 @@ class MockData {
     ),
   ];
 
-  // ============================================
-  // TRENDING BOOKS
-  // ============================================
-
   static const List<Book> trendingBooks = [
     Book(
       id: 'book-7',
@@ -207,10 +190,6 @@ class MockData {
     ),
   ];
 
-  // ============================================
-  // CATEGORIES
-  // ============================================
-
   static const List<Category> categories = [
     Category(id: 'cat-1', name: 'Fiction', icon: '📚', bookCount: 1234),
     Category(id: 'cat-2', name: 'Non-Fiction', icon: '📖', bookCount: 987),
@@ -223,10 +202,6 @@ class MockData {
     Category(id: 'cat-9', name: 'Fantasy', icon: '🐉', bookCount: 876),
     Category(id: 'cat-10', name: 'Mystery', icon: '🔍', bookCount: 654),
   ];
-
-  // ============================================
-  // CHAPTERS (for audiobook)
-  // ============================================
 
   static const List<Chapter> atomicHabitsChapters = [
     Chapter(
@@ -284,10 +259,6 @@ class MockData {
     ),
   ];
 
-  // ============================================
-  // REVIEWS
-  // ============================================
-
   static List<Review> get sampleReviews => [
     Review(
       id: 'rev-1',
@@ -319,10 +290,6 @@ class MockData {
       helpfulCount: 87,
     ),
   ];
-
-  // ============================================
-  // NOTIFICATIONS
-  // ============================================
 
   static List<AppNotification> get notifications => [
     AppNotification(
@@ -360,10 +327,6 @@ class MockData {
       isRead: true,
     ),
   ];
-
-  // ============================================
-  // READING STATS (Last 7 days)
-  // ============================================
 
   static List<ReadingStat> get weeklyStats {
     final now = DateTime.now();
@@ -406,10 +369,6 @@ class MockData {
     ];
   }
 
-  // ============================================
-  // BANNERS
-  // ============================================
-
   static const List<Map<String, String>> banners = [
     {
       'title': 'Summer Reading Challenge',
@@ -433,10 +392,6 @@ class MockData {
       'color': '#F5A623',
     },
   ];
-
-  // ============================================
-  // ONBOARDING
-  // ============================================
 
   static const List<Map<String, String>> onboardingPages = [
     {
@@ -465,10 +420,6 @@ class MockData {
     },
   ];
 
-  // ============================================
-  // INTEREST CATEGORIES
-  // ============================================
-
   static const List<String> interestCategories = [
     'Fiction',
     'Non-Fiction',
@@ -490,24 +441,15 @@ class MockData {
     'Health & Fitness',
   ];
 
-  // ============================================
-  // QR CODE MAPPINGS
-  // ============================================
-
-  /// Maps QR code values to book IDs
-  /// In production, QR codes would contain copy IDs that resolve via API
   static const Map<String, String> qrCodeToBookId = {
-    // Common QR patterns that might be scanned
     'E-BOOK-001': 'qr-book-1',
     'E-BOOK-002': 'qr-book-2',
     'E-BOOK-003': 'qr-book-3',
     'ATOMIC-HABITS-001': 'book-1',
     'DEEP-WORK-001': 'book-6',
     'PROJECT-HAIL-MARY-001': 'book-3',
-    // Any other scanned code defaults to demo book
   };
 
-  /// Demo book that has all formats available (physical, PDF, audiobook)
   static const Book qrDemoBook = Book(
     id: 'qr-book-1',
     title: 'The Art of Learning',
@@ -538,7 +480,6 @@ class MockData {
     ],
   );
 
-  /// Additional QR demo books with all formats
   static const List<Book> qrBooks = [
     qrDemoBook,
     Book(
@@ -601,33 +542,24 @@ class MockData {
     ),
   ];
 
-  /// Find a book by QR code value
-  /// Returns the demo book if code is not found (for demonstration)
   static Book? getBookByQrCode(String qrCode) {
-    // Check if QR code maps to a known book ID
     final bookId = qrCodeToBookId[qrCode];
 
     if (bookId != null) {
-      // Look in QR books first
       for (final book in qrBooks) {
         if (book.id == bookId) return book;
       }
-      // Then check featured books
       for (final book in featuredBooks) {
         if (book.id == bookId) return book;
       }
-      // Then trending books
       for (final book in trendingBooks) {
         if (book.id == bookId) return book;
       }
     }
 
-    // For any unknown QR code, return the demo book for demonstration
-    // This allows testing with any QR code
     return qrDemoBook;
   }
 
-  /// Get all books including QR demo books (for router lookup)
   static List<Book> get allBooks => [
     ...featuredBooks,
     ...trendingBooks,
