@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
-import 'package:e_book_library/features/notifications/domain/repositories/notifications_repository.dart';
-import 'package:e_book_library/features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../domain/entities/notification_entity.dart';
+import '../../domain/repositories/notifications_repository.dart';
+import '../../data/repositories/notifications_repository_impl.dart';
 
 part 'notifications_provider.g.dart';
 
@@ -80,7 +80,7 @@ class NotificationsList extends _$NotificationsList {
     final result = await repo.markAsRead(notificationId: notificationId);
     result.fold(
       (_) => refresh(), // roll back on error
-      (_) {},           // already updated optimistically
+      (_) {}, // already updated optimistically
     );
   }
 
@@ -88,17 +88,12 @@ class NotificationsList extends _$NotificationsList {
   Future<void> markAllRead() async {
     // Optimistic local update
     state.whenData((notifications) {
-      state = AsyncValue.data(
-        notifications.map((n) => n.markRead()).toList(),
-      );
+      state = AsyncValue.data(notifications.map((n) => n.markRead()).toList());
     });
 
     final repo = ref.read(notificationsRepositoryProvider);
     final result = await repo.markAllRead();
-    result.fold(
-      (_) => refresh(),
-      (_) {},
-    );
+    result.fold((_) => refresh(), (_) {});
   }
 
   /// Dismiss (delete) a notification, updating state optimistically
@@ -117,13 +112,10 @@ class NotificationsList extends _$NotificationsList {
     final result = await repo.deleteNotification(
       notificationId: notificationId,
     );
-    result.fold(
-      (_) {
-        // Rollback on error
-        state = AsyncValue.data(previous);
-      },
-      (_) {},
-    );
+    result.fold((_) {
+      // Rollback on error
+      state = AsyncValue.data(previous);
+    }, (_) {});
   }
 }
 
@@ -144,7 +136,7 @@ List<AppNotification> filteredNotifications(Ref ref) {
         notifications.where((n) => !n.isRead).toList(),
     },
     loading: () => [],
-    error: (_, __) => [],
+    error: (_, _) => [],
   );
 }
 
@@ -156,7 +148,7 @@ int unreadNotificationsCount(Ref ref) {
     data: (List<AppNotification> notifications) =>
         notifications.where((n) => !n.isRead).length,
     loading: () => 0,
-    error: (_, __) => 0,
+    error: (_, _) => 0,
   );
 }
 

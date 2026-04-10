@@ -40,10 +40,7 @@ class _MainShellState extends State<MainShell> {
     final theme = Theme.of(context);
 
     return TransparentStatusBarScaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: _buildBottomNav(theme),
     );
   }
@@ -171,11 +168,7 @@ class _NavItem extends StatelessWidget {
                     : theme.colorScheme.onSurfaceVariant,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               ),
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
           ],
         ),
@@ -194,34 +187,38 @@ class _ScanButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width: 56,
-        height: 56,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.primary, AppColors.secondary],
-          ),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.3),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Center(
-          child: Icon(
-            PhosphorIcons.qrCode(PhosphorIconsStyle.bold),
-            color: Colors.white,
-            size: 28,
-          ),
-        ),
-      )
-          .animate(target: isSelected ? 1 : 0)
-          .scale(end: const Offset(1.05, 1.05), alignment: Alignment.center),
+      child:
+          Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.primary, AppColors.secondary],
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Center(
+                  child: Icon(
+                    PhosphorIcons.qrCode(PhosphorIconsStyle.bold),
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+              )
+              .animate(target: isSelected ? 1 : 0)
+              .scale(
+                end: const Offset(1.05, 1.05),
+                alignment: Alignment.center,
+              ),
     );
   }
 }
@@ -258,10 +255,7 @@ class HomeTab extends ConsumerWidget {
                   const SizedBox(width: 4),
                   const Text(
                     '👋',
-                    style: TextStyle(
-                      fontFamily: '.SF UI Text',
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(fontFamily: '.SF UI Text', fontSize: 14),
                   ),
                 ],
               ),
@@ -291,58 +285,65 @@ class HomeTab extends ConsumerWidget {
 
         // Banner carousel
         SliverToBoxAdapter(
-          child: _BannerCarousel().animate().fadeIn().slideY(begin: 0.1, end: 0),
+          child: _BannerCarousel().animate().fadeIn().slideY(
+            begin: 0.1,
+            end: 0,
+          ),
         ),
 
         // Continue reading
         if (MockData.continueReading.isNotEmpty)
           SliverToBoxAdapter(
-            child: _BookSection(
-              title: 'Continue Reading',
-              books: MockData.continueReading,
-              showProgress: true,
-              collectionId: 'continue-reading',
-            ).animate(delay: const Duration(milliseconds: 100))
-              .fadeIn()
-              .slideY(begin: 0.05, end: 0),
+            child:
+                _BookSection(
+                      title: 'Continue Reading',
+                      books: MockData.continueReading,
+                      showProgress: true,
+                      collectionId: 'continue-reading',
+                    )
+                    .animate(delay: const Duration(milliseconds: 100))
+                    .fadeIn()
+                    .slideY(begin: 0.05, end: 0),
           ),
 
         // Trending
         SliverToBoxAdapter(
-          child: _BookSection(
-            title: 'Trending Now',
-            emoji: '🔥',
-            books: MockData.trendingBooks,
-            collectionId: 'trending',
-          ).animate(delay: const Duration(milliseconds: 150))
-            .fadeIn()
-            .slideY(begin: 0.05, end: 0),
+          child:
+              const _BookSection(
+                    title: 'Trending Now',
+                    emoji: '🔥',
+                    books: MockData.trendingBooks,
+                    collectionId: 'trending',
+                  )
+                  .animate(delay: const Duration(milliseconds: 150))
+                  .fadeIn()
+                  .slideY(begin: 0.05, end: 0),
         ),
 
         // Categories
         SliverToBoxAdapter(
           child: _CategoriesSection()
-            .animate(delay: const Duration(milliseconds: 200))
-            .fadeIn()
-            .slideY(begin: 0.05, end: 0),
+              .animate(delay: const Duration(milliseconds: 200))
+              .fadeIn()
+              .slideY(begin: 0.05, end: 0),
         ),
 
         // Featured
         SliverToBoxAdapter(
-          child: _BookSection(
-            title: 'Staff Picks',
-            emoji: '⭐',
-            books: MockData.featuredBooks,
-            collectionId: 'staff-picks',
-          ).animate(delay: const Duration(milliseconds: 250))
-            .fadeIn()
-            .slideY(begin: 0.05, end: 0),
+          child:
+              const _BookSection(
+                    title: 'Staff Picks',
+                    emoji: '⭐',
+                    books: MockData.featuredBooks,
+                    collectionId: 'staff-picks',
+                  )
+                  .animate(delay: const Duration(milliseconds: 250))
+                  .fadeIn()
+                  .slideY(begin: 0.05, end: 0),
         ),
 
         // Bottom padding
-        const SliverToBoxAdapter(
-          child: SizedBox(height: 100),
-        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 100)),
       ],
     );
   }
@@ -373,7 +374,9 @@ class _BannerCarouselState extends State<_BannerCarousel> {
                 title: banner['title']!,
                 subtitle: banner['subtitle']!,
                 imageUrl: banner['image']!,
-                color: Color(int.parse(banner['color']!.replaceFirst('#', '0xFF'))),
+                color: Color(
+                  int.parse(banner['color']!.replaceFirst('#', '0xFF')),
+                ),
               );
             },
           ),
@@ -432,7 +435,7 @@ class _BannerCard extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.1),
             ),
           ),
-          
+
           // Content
           Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
@@ -527,7 +530,7 @@ class _BookSection extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               itemCount: books.length,
-              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
+              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
               itemBuilder: (context, index) => BookCard(
                 book: books[index],
                 showProgress: showProgress,
@@ -568,7 +571,7 @@ class _CategoriesSection extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               itemCount: categories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
               itemBuilder: (context, index) {
                 final cat = categories[index];
                 return _CategoryChip(
@@ -592,11 +595,7 @@ class _CategoryChip extends StatelessWidget {
   final String name;
   final VoidCallback onTap;
 
-  const _CategoryChip({
-    this.icon,
-    required this.name,
-    required this.onTap,
-  });
+  const _CategoryChip({this.icon, required this.name, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -612,10 +611,7 @@ class _CategoryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppRadius.full),
-          border: Border.all(
-            color: theme.colorScheme.outlineVariant,
-            width: 1,
-          ),
+          border: Border.all(color: theme.colorScheme.outlineVariant, width: 1),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -623,10 +619,7 @@ class _CategoryChip extends StatelessWidget {
             if (icon != null) ...[
               Text(
                 icon!,
-                style: const TextStyle(
-                  fontFamily: '.SF UI Text',
-                  fontSize: 16,
-                ),
+                style: const TextStyle(fontFamily: '.SF UI Text', fontSize: 16),
               ),
               const SizedBox(width: AppSpacing.xs),
             ],

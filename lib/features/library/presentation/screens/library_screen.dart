@@ -102,7 +102,7 @@ class _LibraryScreenState extends State<LibraryScreen>
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: _filters.length,
-                        separatorBuilder: (_, __) =>
+                        separatorBuilder: (_, _) =>
                             const SizedBox(width: AppSpacing.sm),
                         itemBuilder: (context, index) {
                           final filter = _filters[index];
@@ -148,10 +148,7 @@ class _ViewToggle extends StatelessWidget {
   final bool isGridView;
   final ValueChanged<bool> onChanged;
 
-  const _ViewToggle({
-    required this.isGridView,
-    required this.onChanged,
-  });
+  const _ViewToggle({required this.isGridView, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -221,10 +218,7 @@ class _AllBooksTab extends StatelessWidget {
   final bool isGridView;
   final String filter;
 
-  const _AllBooksTab({
-    required this.isGridView,
-    required this.filter,
-  });
+  const _AllBooksTab({required this.isGridView, required this.filter});
 
   @override
   Widget build(BuildContext context) {
@@ -253,28 +247,32 @@ class _AllBooksTab extends StatelessWidget {
           mainAxisSpacing: AppSpacing.md,
         ),
         itemCount: books.length,
-        itemBuilder: (context, index) => BookCard(
-          book: books[index],
-          showProgress: true,
-          index: index,
-          onTap: () => context.push('/books/${books[index].id}'),
-        ).animate(delay: Duration(milliseconds: index * 50))
-          .fadeIn()
-          .slideY(begin: 0.1, end: 0),
+        itemBuilder: (context, index) =>
+            BookCard(
+                  book: books[index],
+                  showProgress: true,
+                  index: index,
+                  onTap: () => context.push('/books/${books[index].id}'),
+                )
+                .animate(delay: Duration(milliseconds: index * 50))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
       );
     }
 
     return ListView.separated(
       padding: const EdgeInsets.all(AppSpacing.lg),
       itemCount: books.length,
-      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
-      itemBuilder: (context, index) => BookListTile(
-        book: books[index],
-        showProgress: true,
-        onTap: () => context.push('/books/${books[index].id}'),
-      ).animate(delay: Duration(milliseconds: index * 50))
-        .fadeIn()
-        .slideX(begin: 0.1, end: 0),
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+      itemBuilder: (context, index) =>
+          BookListTile(
+                book: books[index],
+                showProgress: true,
+                onTap: () => context.push('/books/${books[index].id}'),
+              )
+              .animate(delay: Duration(milliseconds: index * 50))
+              .fadeIn()
+              .slideX(begin: 0.1, end: 0),
     );
   }
 
@@ -324,13 +322,14 @@ class _HistoryTab extends StatelessWidget {
       itemBuilder: (context, index) {
         final book = books[index];
         return _HistoryItem(
-          book: book,
-          date: DateTime.now().subtract(Duration(days: index * 7 + 1)),
-          action: index % 2 == 0 ? 'Returned' : 'Finished',
-          onTap: () => context.push('/books/${book.id}'),
-        ).animate(delay: Duration(milliseconds: index * 50))
-          .fadeIn()
-          .slideY(begin: 0.1, end: 0);
+              book: book,
+              date: DateTime.now().subtract(Duration(days: index * 7 + 1)),
+              action: index % 2 == 0 ? 'Returned' : 'Finished',
+              onTap: () => context.push('/books/${book.id}'),
+            )
+            .animate(delay: Duration(milliseconds: index * 50))
+            .fadeIn()
+            .slideY(begin: 0.1, end: 0);
       },
     );
   }
@@ -368,7 +367,7 @@ class _HistoryItem extends StatelessWidget {
                 width: 50,
                 height: 75,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
+                errorBuilder: (_, _, _) => Container(
                   width: 50,
                   height: 75,
                   color: theme.colorScheme.surfaceContainerHighest,
@@ -464,8 +463,8 @@ class _FilterSheet extends StatefulWidget {
 
 class _FilterSheetState extends State<_FilterSheet> {
   String _sortBy = 'Recent';
-  Set<String> _formats = {};
-  Set<String> _categories = {};
+  final Set<String> _formats = {};
+  final Set<String> _categories = {};
 
   final _sortOptions = ['Recent', 'Title A-Z', 'Author A-Z', 'Progress'];
   final _formatOptions = ['Physical', 'PDF', 'Audiobook'];

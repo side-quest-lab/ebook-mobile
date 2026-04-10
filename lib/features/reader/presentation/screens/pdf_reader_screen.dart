@@ -24,11 +24,7 @@ class PDFReaderScreen extends StatefulWidget {
   final Book book;
   final String? pdfUrl;
 
-  const PDFReaderScreen({
-    super.key,
-    required this.book,
-    this.pdfUrl,
-  });
+  const PDFReaderScreen({super.key, required this.book, this.pdfUrl});
 
   @override
   State<PDFReaderScreen> createState() => _PDFReaderScreenState();
@@ -141,7 +137,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
         setState(() {
           _localPdfPath = file.path;
         });
-        debugPrint('PDF loaded from assets: ${_localPdfPath}');
+        debugPrint('PDF loaded from assets: $_localPdfPath');
       } catch (e) {
         setState(() {
           _errorMessage = 'Failed to load PDF from assets: $e';
@@ -201,14 +197,10 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
         child: Stack(
           children: [
             // PDF Viewer
-            GestureDetector(
-              onTap: _toggleControls,
-              child: _buildPDFViewer(),
-            ),
+            GestureDetector(onTap: _toggleControls, child: _buildPDFViewer()),
 
             // Top controls
-            if (_showControls && !_isFullscreen)
-              _buildTopControls(theme),
+            if (_showControls && !_isFullscreen) _buildTopControls(theme),
 
             // Bottom controls
             if (_showControls && !_isFullscreen)
@@ -291,16 +283,12 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
           const SizedBox(height: AppSpacing.md),
           Text(
             'PDF Not Available',
-            style: AppTypography.titleMedium.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.titleMedium.copyWith(color: AppColors.grey600),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'This book does not have a PDF file associated with it.',
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.grey500,
-            ),
+            style: AppTypography.bodyMedium.copyWith(color: AppColors.grey500),
             textAlign: TextAlign.center,
           ),
         ],
@@ -350,9 +338,9 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (widget.book.author != null && widget.book.author!.isNotEmpty)
+                    if (widget.book.author.isNotEmpty)
                       Text(
-                        widget.book.author!,
+                        widget.book.author,
                         style: AppTypography.bodySmall.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -411,8 +399,9 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                     children: [
                       LinearProgressIndicator(
                         value: _readingProgress,
-                        backgroundColor:
-                            isDark ? AppColors.grey700 : AppColors.grey300,
+                        backgroundColor: isDark
+                            ? AppColors.grey700
+                            : AppColors.grey300,
                         valueColor: const AlwaysStoppedAnimation<Color>(
                           AppColors.primary,
                         ),
@@ -481,7 +470,8 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                               const SizedBox(width: AppSpacing.xs),
                               Icon(
                                 PhosphorIcons.caretDown(
-                                    PhosphorIconsStyle.regular),
+                                  PhosphorIconsStyle.regular,
+                                ),
                                 size: 16,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -497,8 +487,9 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                         PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
                         size: 28,
                       ),
-                      onPressed:
-                          _currentPage < _totalPages - 1 ? _nextPage : null,
+                      onPressed: _currentPage < _totalPages - 1
+                          ? _nextPage
+                          : null,
                       tooltip: 'Next Page',
                     ),
                     const SizedBox(width: AppSpacing.sm),
@@ -528,17 +519,13 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(
-            valueColor: const AlwaysStoppedAnimation<Color>(
-              AppColors.primary,
-            ),
+          const CircularProgressIndicator(
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
             'Loading PDF...',
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.bodyMedium.copyWith(color: AppColors.grey600),
           ),
         ],
       ),
@@ -560,9 +547,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
             const SizedBox(height: AppSpacing.md),
             Text(
               'Error Loading PDF',
-              style: AppTypography.titleMedium.copyWith(
-                color: AppColors.error,
-              ),
+              style: AppTypography.titleMedium.copyWith(color: AppColors.error),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(

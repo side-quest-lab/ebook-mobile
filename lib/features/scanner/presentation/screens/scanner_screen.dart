@@ -34,7 +34,7 @@ class _ScannerScreenState extends State<ScannerScreen>
       vsync: this,
       duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
-    
+
     _cameraController = MobileScannerController(
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
@@ -51,20 +51,20 @@ class _ScannerScreenState extends State<ScannerScreen>
 
   void _onDetect(BarcodeCapture capture) {
     if (_hasScanned) return;
-    
+
     final List<Barcode> barcodes = capture.barcodes;
     if (barcodes.isEmpty) return;
-    
+
     final barcode = barcodes.first;
     final code = barcode.rawValue;
-    
+
     if (code == null || code.isEmpty) return;
-    
+
     setState(() {
       _hasScanned = true;
       _isScanning = false;
     });
-    
+
     // Show success feedback
     _showScanSuccess(code);
   }
@@ -72,7 +72,7 @@ class _ScannerScreenState extends State<ScannerScreen>
   void _showScanSuccess(String code) {
     // Get book from QR code
     final book = MockData.getBookByQrCode(code);
-    
+
     if (book == null) {
       _showErrorDialog('Book not found for this QR code.');
       return;
@@ -112,7 +112,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              
+
               // Book preview card
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
@@ -130,11 +130,14 @@ class _ScannerScreenState extends State<ScannerScreen>
                         width: 60,
                         height: 90,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
+                        errorBuilder: (_, _, _) => Container(
                           width: 60,
                           height: 90,
                           color: AppColors.grey300,
-                          child: const Icon(Icons.book, color: AppColors.grey500),
+                          child: const Icon(
+                            Icons.book,
+                            color: AppColors.grey500,
+                          ),
                         ),
                       ),
                     ),
@@ -174,7 +177,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.xl),
               Row(
                 children: [
@@ -247,10 +250,7 @@ class _ScannerScreenState extends State<ScannerScreen>
       body: Stack(
         children: [
           // Camera preview
-          MobileScanner(
-            controller: _cameraController,
-            onDetect: _onDetect,
-          ),
+          MobileScanner(controller: _cameraController, onDetect: _onDetect),
 
           // Overlay
           _buildScannerOverlay(context, size),
@@ -364,26 +364,28 @@ class _ScannerScreenState extends State<ScannerScreen>
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.sm,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.5),
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-          ),
-          child: Text(
-            'Position QR code within the frame',
-            style: AppTypography.bodyMedium.copyWith(
-              color: Colors.white,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+              ),
+              child: Text(
+                'Position QR code within the frame',
+                style: AppTypography.bodyMedium.copyWith(color: Colors.white),
+              ),
+            )
+            .animate(
+              onComplete: (controller) => controller.repeat(reverse: true),
+            )
+            .fadeIn()
+            .then()
+            .shimmer(
+              duration: const Duration(seconds: 2),
+              color: Colors.white.withValues(alpha: 0.3),
             ),
-          ),
-        ).animate(
-          onComplete: (controller) => controller.repeat(reverse: true),
-        ).fadeIn().then().shimmer(
-          duration: const Duration(seconds: 2),
-          color: Colors.white.withValues(alpha: 0.3),
-        ),
       ],
     );
   }
@@ -404,10 +406,7 @@ class _ScannerScreenState extends State<ScannerScreen>
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Colors.transparent,
-              Colors.black.withValues(alpha: 0.8),
-            ],
+            colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
           ),
         ),
         child: Column(
@@ -423,7 +422,9 @@ class _ScannerScreenState extends State<ScannerScreen>
                   onTap: () {},
                 ),
                 _ActionButton(
-                  icon: PhosphorIcons.clockCounterClockwise(PhosphorIconsStyle.regular),
+                  icon: PhosphorIcons.clockCounterClockwise(
+                    PhosphorIconsStyle.regular,
+                  ),
                   label: 'History',
                   onTap: () {},
                 ),
@@ -477,20 +478,23 @@ class _ScannerScreenState extends State<ScannerScreen>
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            _HelpStep(
+            const _HelpStep(
               number: 1,
               title: 'Find the QR Code',
-              description: 'Look for the QR code on the book\'s back cover or inside the front cover.',
+              description:
+                  'Look for the QR code on the book\'s back cover or inside the front cover.',
             ),
-            _HelpStep(
+            const _HelpStep(
               number: 2,
               title: 'Position Your Camera',
-              description: 'Hold your phone steady and align the QR code within the scan area.',
+              description:
+                  'Hold your phone steady and align the QR code within the scan area.',
             ),
-            _HelpStep(
+            const _HelpStep(
               number: 3,
               title: 'Wait for Scan',
-              description: 'The app will automatically detect and process the QR code.',
+              description:
+                  'The app will automatically detect and process the QR code.',
             ),
             const SizedBox(height: AppSpacing.lg),
             AppButton(
@@ -509,10 +513,7 @@ class _ScanArea extends StatelessWidget {
   final AnimationController controller;
   final bool isScanning;
 
-  const _ScanArea({
-    required this.controller,
-    required this.isScanning,
-  });
+  const _ScanArea({required this.controller, required this.isScanning});
 
   @override
   Widget build(BuildContext context) {
@@ -569,22 +570,22 @@ class _ScanArea extends StatelessWidget {
 
   Widget _buildCorner(Alignment alignment, double rotation) {
     return Align(
-      alignment: alignment,
-      child: Transform.rotate(
-        angle: rotation,
-        child: CustomPaint(
-          size: const Size(40, 40),
-          painter: _CornerPainter(),
-        ),
-      ),
-    ).animate(
-      onComplete: (controller) => controller.repeat(reverse: true),
-    ).scaleXY(
-      begin: 1,
-      end: 1.05,
-      duration: const Duration(milliseconds: 800),
-      curve: Curves.easeInOut,
-    );
+          alignment: alignment,
+          child: Transform.rotate(
+            angle: rotation,
+            child: CustomPaint(
+              size: const Size(40, 40),
+              painter: _CornerPainter(),
+            ),
+          ),
+        )
+        .animate(onComplete: (controller) => controller.repeat(reverse: true))
+        .scaleXY(
+          begin: 1,
+          end: 1.05,
+          duration: const Duration(milliseconds: 800),
+          curve: Curves.easeInOut,
+        );
   }
 }
 
@@ -633,11 +634,7 @@ class _CircleButton extends StatelessWidget {
               : Colors.white.withValues(alpha: 0.2),
           shape: BoxShape.circle,
         ),
-        child: Icon(
-          icon,
-          color: Colors.white,
-          size: 22,
-        ),
+        child: Icon(icon, color: Colors.white, size: 22),
       ),
     );
   }
@@ -672,11 +669,7 @@ class _ActionButton extends StatelessWidget {
                 width: 1,
               ),
             ),
-            child: Icon(
-              icon,
-              color: Colors.white,
-              size: 24,
-            ),
+            child: Icon(icon, color: Colors.white, size: 24),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(

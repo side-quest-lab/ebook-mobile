@@ -36,7 +36,7 @@ class _AppButtonState extends State<AppButton> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     final colors = _getColors(theme);
     final dimensions = _getDimensions();
 
@@ -53,12 +53,16 @@ class _AppButtonState extends State<AppButton> {
           width: widget.isFullWidth ? double.infinity : null,
           height: dimensions.height,
           decoration: BoxDecoration(
-            color: widget.onPressed == null ? colors.disabledBg : colors.background,
+            color: widget.onPressed == null
+                ? colors.disabledBg
+                : colors.background,
             borderRadius: BorderRadius.circular(dimensions.radius),
             border: widget.variant == AppButtonVariant.outlined
                 ? Border.all(color: colors.border, width: 1.5)
                 : null,
-            boxShadow: widget.variant == AppButtonVariant.primary && widget.onPressed != null
+            boxShadow:
+                widget.variant == AppButtonVariant.primary &&
+                    widget.onPressed != null
                 ? [
                     BoxShadow(
                       color: colors.background.withValues(alpha: 0.3),
@@ -82,7 +86,9 @@ class _AppButtonState extends State<AppButton> {
                           height: 24,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            valueColor: AlwaysStoppedAnimation(colors.foreground),
+                            valueColor: AlwaysStoppedAnimation(
+                              colors.foreground,
+                            ),
                           ),
                         )
                       : Row(
@@ -96,7 +102,7 @@ class _AppButtonState extends State<AppButton> {
                                     ? colors.disabledFg
                                     : colors.foreground,
                               ),
-                              SizedBox(width: AppSpacing.sm),
+                              const SizedBox(width: AppSpacing.sm),
                             ],
                             Text(
                               widget.text,
@@ -193,6 +199,7 @@ class _AppButtonState extends State<AppButton> {
 }
 
 enum AppButtonVariant { primary, secondary, outlined, ghost, accent }
+
 enum AppButtonSize { small, medium, large }
 
 class _ButtonColors {
@@ -302,20 +309,13 @@ class _AppIconButtonState extends State<AppIconButton> {
         clipBehavior: Clip.none,
         children: [
           button,
-          Positioned(
-            right: 0,
-            top: 0,
-            child: _Badge(count: widget.badgeCount),
-          ),
+          Positioned(right: 0, top: 0, child: _Badge(count: widget.badgeCount)),
         ],
       );
     }
 
     if (widget.tooltip != null) {
-      button = Tooltip(
-        message: widget.tooltip!,
-        child: button,
-      );
+      button = Tooltip(message: widget.tooltip, child: button);
     }
 
     return button;
@@ -346,10 +346,10 @@ class _Badge extends StatelessWidget {
         ),
       ),
     ).animate().scale(
-          begin: const Offset(0, 0),
-          duration: AppAnimations.durationNormal,
-          curve: AppAnimations.spring,
-        );
+      begin: const Offset(0, 0),
+      duration: AppAnimations.durationNormal,
+      curve: AppAnimations.spring,
+    );
   }
 }
 
@@ -369,7 +369,7 @@ class SocialButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
@@ -386,11 +386,8 @@ class SocialButton extends StatelessWidget {
             iconPath,
             width: 24,
             height: 24,
-            errorBuilder: (_, __, ___) => Icon(
-              Icons.login,
-              size: 24,
-              color: theme.colorScheme.onSurface,
-            ),
+            errorBuilder: (_, _, _) =>
+                Icon(Icons.login, size: 24, color: theme.colorScheme.onSurface),
           ),
           const SizedBox(width: AppSpacing.sm),
           Text(label),

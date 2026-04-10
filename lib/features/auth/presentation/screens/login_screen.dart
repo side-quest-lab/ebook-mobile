@@ -232,8 +232,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   isDark: isDark,
                   onSubmitted: (_) => _passwordFocusNode.requestFocus(),
                   validator: (value) {
-                    if (value == null || value.isEmpty)
+                    if (value == null || value.isEmpty) {
                       return 'Enter your email';
+                    }
                     if (!value.contains('@')) return 'Enter a valid email';
                     return null;
                   },
@@ -249,10 +250,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   isDark: isDark,
                   onSubmitted: (_) => _handleLogin(),
                   validator: (value) {
-                    if (value == null || value.isEmpty)
+                    if (value == null || value.isEmpty) {
                       return 'Enter your password';
-                    if (value.length < 6)
+                    }
+                    if (value.length < 6) {
                       return 'At least 6 characters required';
+                    }
                     return null;
                   },
                 ),

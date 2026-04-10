@@ -1,8 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
-import 'package:e_book_library/features/borrow/domain/repositories/borrow_repository.dart';
-import 'package:e_book_library/shared/domain/entities/entities.dart'
-    show BookFormat;
+import '../../domain/entities/borrow_entity.dart';
+import '../../domain/repositories/borrow_repository.dart';
+import '../../../../shared/domain/entities/entities.dart' show BookFormat;
 
 /// Mock implementation of BorrowRepository
 /// Replace with actual API implementation in production
@@ -40,7 +39,7 @@ class BorrowRepositoryImpl implements BorrowRepository {
   @override
   Future<Either<String, BorrowLimit>> getBorrowLimits() async {
     await Future.delayed(const Duration(milliseconds: 500));
-    return Right(_defaultLimit);
+    return const Right(_defaultLimit);
   }
 
   @override
@@ -53,7 +52,7 @@ class BorrowRepositoryImpl implements BorrowRepository {
 
     // Simulate random errors (10% chance)
     if (DateTime.now().millisecondsSinceEpoch % 10 == 0) {
-      return Left('Network error. Please try again.');
+      return const Left('Network error. Please try again.');
     }
 
     // Create mock borrow
@@ -101,7 +100,7 @@ class BorrowRepositoryImpl implements BorrowRepository {
     String? qrCodeData,
   }) async {
     await Future.delayed(const Duration(milliseconds: 800));
-    return Right(null);
+    return const Right(null);
   }
 
   @override
@@ -152,7 +151,7 @@ class BorrowRepositoryImpl implements BorrowRepository {
   @override
   Future<Either<String, void>> cancelBorrow({required String borrowId}) async {
     await Future.delayed(const Duration(milliseconds: 500));
-    return Right(null);
+    return const Right(null);
   }
 
   @override
@@ -161,7 +160,7 @@ class BorrowRepositoryImpl implements BorrowRepository {
   }) async {
     await Future.delayed(const Duration(milliseconds: 300));
 
-    final limits = _defaultLimit;
+    const limits = _defaultLimit;
     if (format == BookFormat.physical) {
       return Right(limits.canBorrowPhysical);
     }

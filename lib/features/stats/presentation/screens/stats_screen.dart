@@ -59,67 +59,70 @@ class _StatsScreenState extends State<StatsScreen> {
 
           // Period selector
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.md,
-              ),
-              child: Row(
-                children: _periods.map((period) {
-                  final isSelected = period == _selectedPeriod;
-                  return Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: AppChip(
-                        label: period,
-                        isSelected: isSelected,
-                        onTap: () => setState(() => _selectedPeriod = period),
+            child:
+                Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                        vertical: AppSpacing.md,
                       ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ).animate(delay: const Duration(milliseconds: 100))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                      child: Row(
+                        children: _periods.map((period) {
+                          final isSelected = period == _selectedPeriod;
+                          return Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: AppChip(
+                                label: period,
+                                isSelected: isSelected,
+                                onTap: () =>
+                                    setState(() => _selectedPeriod = period),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    )
+                    .animate(delay: const Duration(milliseconds: 100))
+                    .fadeIn()
+                    .slideY(begin: 0.1, end: 0),
           ),
 
           // Stats summary
           SliverToBoxAdapter(
             child: _StatsSummary()
-              .animate(delay: const Duration(milliseconds: 150))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                .animate(delay: const Duration(milliseconds: 150))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
           ),
 
           // Weekly chart
           SliverToBoxAdapter(
             child: _WeeklyChart()
-              .animate(delay: const Duration(milliseconds: 200))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                .animate(delay: const Duration(milliseconds: 200))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
           ),
 
           // Reading goals
           SliverToBoxAdapter(
             child: _GoalsSection()
-              .animate(delay: const Duration(milliseconds: 250))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                .animate(delay: const Duration(milliseconds: 250))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
           ),
 
           // Achievements
           SliverToBoxAdapter(
             child: _AchievementsSection()
-              .animate(delay: const Duration(milliseconds: 300))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                .animate(delay: const Duration(milliseconds: 300))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
           ),
 
           // Bottom padding
-          const SliverToBoxAdapter(
-            child: SizedBox(height: 100),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 100)),
         ],
       ),
     );
@@ -140,10 +143,7 @@ class _StreakCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFFF6B35),
-            Color(0xFFFF8F1C),
-          ],
+          colors: [Color(0xFFFF6B35), Color(0xFFFF8F1C)],
         ),
         borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: [
@@ -158,20 +158,20 @@ class _StreakCard extends StatelessWidget {
         children: [
           // Flame icon
           Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            child: Center(
-              child: Icon(
-                PhosphorIcons.fire(PhosphorIconsStyle.fill),
-                size: 32,
-                color: Colors.white,
-              ),
-            ),
-          )
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: Center(
+                  child: Icon(
+                    PhosphorIcons.fire(PhosphorIconsStyle.fill),
+                    size: 32,
+                    color: Colors.white,
+                  ),
+                ),
+              )
               .animate(
                 onComplete: (controller) => controller.repeat(reverse: true),
               )
@@ -320,11 +320,7 @@ class _StatCard extends StatelessWidget {
               color: iconColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
-            child: Icon(
-              icon,
-              color: iconColor,
-              size: 20,
-            ),
+            child: Icon(icon, color: iconColor, size: 20),
           ),
           const SizedBox(height: AppSpacing.xxs),
           FittedBox(
@@ -439,20 +435,27 @@ class _WeeklyChart extends StatelessWidget {
 
                         // Bar
                         AnimatedContainer(
-                          duration: AppAnimations.durationMedium,
-                          height: height,
-                          decoration: BoxDecoration(
-                            gradient: isToday
-                                ? const LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [AppColors.primary, AppColors.secondary],
-                                  )
-                                : null,
-                            color: isToday ? null : AppColors.primary.withValues(alpha: 0.3),
-                            borderRadius: BorderRadius.circular(AppRadius.xs),
-                          ),
-                        )
+                              duration: AppAnimations.durationMedium,
+                              height: height,
+                              decoration: BoxDecoration(
+                                gradient: isToday
+                                    ? const LinearGradient(
+                                        begin: Alignment.bottomCenter,
+                                        end: Alignment.topCenter,
+                                        colors: [
+                                          AppColors.primary,
+                                          AppColors.secondary,
+                                        ],
+                                      )
+                                    : null,
+                                color: isToday
+                                    ? null
+                                    : AppColors.primary.withValues(alpha: 0.3),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.xs,
+                                ),
+                              ),
+                            )
                             .animate(delay: Duration(milliseconds: index * 50))
                             .scaleY(
                               begin: 0,
@@ -469,7 +472,9 @@ class _WeeklyChart extends StatelessWidget {
                             color: isToday
                                 ? AppColors.primary
                                 : theme.colorScheme.onSurfaceVariant,
-                            fontWeight: isToday ? FontWeight.w600 : FontWeight.w400,
+                            fontWeight: isToday
+                                ? FontWeight.w600
+                                : FontWeight.w400,
                           ),
                         ),
                       ],
@@ -508,7 +513,7 @@ class _GoalsSection extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
 
           // Daily pages goal
-          _GoalCard(
+          const _GoalCard(
             title: 'Daily Pages',
             current: 34,
             target: 50,
@@ -518,7 +523,7 @@ class _GoalsSection extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
 
           // Weekly books goal
-          _GoalCard(
+          const _GoalCard(
             title: 'Books This Month',
             current: 3,
             target: 4,
@@ -578,11 +583,7 @@ class _GoalCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          AnimatedProgressBar(
-            progress: progress,
-            color: color,
-            height: 8,
-          ),
+          AnimatedProgressBar(progress: progress, color: color, height: 8),
         ],
       ),
     );
@@ -595,12 +596,42 @@ class _AchievementsSection extends StatelessWidget {
     final theme = Theme.of(context);
 
     final achievements = [
-      {'icon': PhosphorIcons.books(PhosphorIconsStyle.fill), 'title': 'Bookworm', 'desc': 'Read 10 books', 'unlocked': true},
-      {'icon': PhosphorIcons.fire(PhosphorIconsStyle.fill), 'title': 'On Fire', 'desc': '7-day streak', 'unlocked': true},
-      {'icon': PhosphorIcons.moon(PhosphorIconsStyle.fill), 'title': 'Night Owl', 'desc': 'Read after midnight', 'unlocked': true},
-      {'icon': PhosphorIcons.lightning(PhosphorIconsStyle.fill), 'title': 'Speed Reader', 'desc': '100 pages in a day', 'unlocked': false},
-      {'icon': PhosphorIcons.target(PhosphorIconsStyle.fill), 'title': 'Goal Getter', 'desc': 'Complete monthly goal', 'unlocked': false},
-      {'icon': PhosphorIcons.trophy(PhosphorIconsStyle.fill), 'title': 'Champion', 'desc': 'Read 50 books', 'unlocked': false},
+      {
+        'icon': PhosphorIcons.books(PhosphorIconsStyle.fill),
+        'title': 'Bookworm',
+        'desc': 'Read 10 books',
+        'unlocked': true,
+      },
+      {
+        'icon': PhosphorIcons.fire(PhosphorIconsStyle.fill),
+        'title': 'On Fire',
+        'desc': '7-day streak',
+        'unlocked': true,
+      },
+      {
+        'icon': PhosphorIcons.moon(PhosphorIconsStyle.fill),
+        'title': 'Night Owl',
+        'desc': 'Read after midnight',
+        'unlocked': true,
+      },
+      {
+        'icon': PhosphorIcons.lightning(PhosphorIconsStyle.fill),
+        'title': 'Speed Reader',
+        'desc': '100 pages in a day',
+        'unlocked': false,
+      },
+      {
+        'icon': PhosphorIcons.target(PhosphorIconsStyle.fill),
+        'title': 'Goal Getter',
+        'desc': 'Complete monthly goal',
+        'unlocked': false,
+      },
+      {
+        'icon': PhosphorIcons.trophy(PhosphorIconsStyle.fill),
+        'title': 'Champion',
+        'desc': 'Read 50 books',
+        'unlocked': false,
+      },
     ];
 
     return Padding(
@@ -658,53 +689,59 @@ class _AchievementBadge extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: isUnlocked
-            ? theme.colorScheme.surfaceContainerLow
-            : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        border: isUnlocked
-            ? Border.all(color: AppColors.accent.withValues(alpha: 0.3), width: 2)
-            : null,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(
-            child: Icon(
-              icon,
-              size: 28,
-              color: isUnlocked ? AppColors.accent : Colors.grey,
-            )
-                .animate(target: isUnlocked ? 1 : 0)
-                .scale(end: const Offset(1.1, 1.1))
-                .then()
-                .scale(end: const Offset(0.91, 0.91)),
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          decoration: BoxDecoration(
+            color: isUnlocked
+                ? theme.colorScheme.surfaceContainerLow
+                : theme.colorScheme.surfaceContainerHighest.withValues(
+                    alpha: 0.5,
+                  ),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            border: isUnlocked
+                ? Border.all(
+                    color: AppColors.accent.withValues(alpha: 0.3),
+                    width: 2,
+                  )
+                : null,
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            title,
-            style: AppTypography.caption.copyWith(
-              fontWeight: FontWeight.w600,
-              color: isUnlocked
-                  ? theme.colorScheme.onSurface
-                  : theme.colorScheme.onSurfaceVariant,
-            ),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child:
+                    Icon(
+                          icon,
+                          size: 28,
+                          color: isUnlocked ? AppColors.accent : Colors.grey,
+                        )
+                        .animate(target: isUnlocked ? 1 : 0)
+                        .scale(end: const Offset(1.1, 1.1))
+                        .then()
+                        .scale(end: const Offset(0.91, 0.91)),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                title,
+                style: AppTypography.caption.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: isUnlocked
+                      ? theme.colorScheme.onSurface
+                      : theme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              if (!isUnlocked)
+                Icon(
+                  PhosphorIcons.lock(PhosphorIconsStyle.fill),
+                  size: 12,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+            ],
           ),
-          if (!isUnlocked)
-            Icon(
-              PhosphorIcons.lock(PhosphorIconsStyle.fill),
-              size: 12,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-        ],
-      ),
-    )
+        )
         .animate(delay: Duration(milliseconds: index * 50))
         .fadeIn()
         .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1));

@@ -98,9 +98,7 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
         ),
         title: Text(
           widget.title,
-          style: AppTypography.titleLarge.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.w700),
         ),
         actions: widget.collectionId != 'categories'
             ? [
@@ -133,12 +131,12 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
       body: widget.collectionId == 'categories'
           ? _buildCategoriesGrid(theme)
           : _books.isEmpty
-              ? EmptyState(
-                  icon: Icons.book_outlined,
-                  title: 'No books found',
-                  description: 'Check back later for new additions',
-                )
-              : _buildBookList(theme),
+          ? const EmptyState(
+              icon: Icons.book_outlined,
+              title: 'No books found',
+              description: 'Check back later for new additions',
+            )
+          : _buildBookList(theme),
     );
   }
 
@@ -155,15 +153,16 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
       itemBuilder: (context, index) {
         final cat = MockData.categories[index];
         return _CategoryCard(
-          icon: cat.icon,
-          name: cat.name,
-          bookCount: cat.bookCount,
-          onTap: () => context.push(
-            '/see-all/category-${cat.id}?title=${Uri.encodeComponent(cat.name)}',
-          ),
-        ).animate(delay: Duration(milliseconds: index * 50))
-          .fadeIn()
-          .slideY(begin: 0.1, end: 0);
+              icon: cat.icon,
+              name: cat.name,
+              bookCount: cat.bookCount,
+              onTap: () => context.push(
+                '/see-all/category-${cat.id}?title=${Uri.encodeComponent(cat.name)}',
+              ),
+            )
+            .animate(delay: Duration(milliseconds: index * 50))
+            .fadeIn()
+            .slideY(begin: 0.1, end: 0);
       },
     );
   }
@@ -179,28 +178,32 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
           mainAxisSpacing: AppSpacing.md,
         ),
         itemCount: _books.length,
-        itemBuilder: (context, index) => BookCard(
-          book: _books[index],
-          showProgress: widget.collectionId == 'continue-reading',
-          index: index,
-          onTap: () => context.push('/books/${_books[index].id}'),
-        ).animate(delay: Duration(milliseconds: index * 30))
-          .fadeIn()
-          .slideY(begin: 0.1, end: 0),
+        itemBuilder: (context, index) =>
+            BookCard(
+                  book: _books[index],
+                  showProgress: widget.collectionId == 'continue-reading',
+                  index: index,
+                  onTap: () => context.push('/books/${_books[index].id}'),
+                )
+                .animate(delay: Duration(milliseconds: index * 30))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
       );
     }
 
     return ListView.separated(
       padding: const EdgeInsets.all(AppSpacing.lg),
       itemCount: _books.length,
-      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
-      itemBuilder: (context, index) => BookListTile(
-        book: _books[index],
-        showProgress: widget.collectionId == 'continue-reading',
-        onTap: () => context.push('/books/${_books[index].id}'),
-      ).animate(delay: Duration(milliseconds: index * 30))
-        .fadeIn()
-        .slideX(begin: 0.1, end: 0),
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+      itemBuilder: (context, index) =>
+          BookListTile(
+                book: _books[index],
+                showProgress: widget.collectionId == 'continue-reading',
+                onTap: () => context.push('/books/${_books[index].id}'),
+              )
+              .animate(delay: Duration(milliseconds: index * 30))
+              .fadeIn()
+              .slideX(begin: 0.1, end: 0),
     );
   }
 }
@@ -229,10 +232,7 @@ class _CategoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          border: Border.all(
-            color: theme.colorScheme.outlineVariant,
-            width: 1,
-          ),
+          border: Border.all(color: theme.colorScheme.outlineVariant, width: 1),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -240,10 +240,7 @@ class _CategoryCard extends StatelessWidget {
             if (icon != null)
               Text(
                 icon!,
-                style: const TextStyle(
-                  fontFamily: '.SF UI Text',
-                  fontSize: 40,
-                ),
+                style: const TextStyle(fontFamily: '.SF UI Text', fontSize: 40),
               )
             else
               Icon(

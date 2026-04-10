@@ -77,7 +77,7 @@ class AppTheme {
           return const IconThemeData(color: AppColors.grey600, size: 24);
         }),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         elevation: 0,
         color: AppColors.surfaceLight,
         surfaceTintColor: Colors.transparent,
@@ -96,7 +96,7 @@ class AppTheme {
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
           minimumSize: const Size(double.infinity, 56),
         ),
       ),
@@ -109,7 +109,7 @@ class AppTheme {
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
           side: const BorderSide(color: AppColors.primary, width: 1.5),
           minimumSize: const Size(double.infinity, 56),
         ),
@@ -122,7 +122,7 @@ class AppTheme {
             horizontal: AppSpacing.md,
             vertical: AppSpacing.sm,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.borderSM),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderSM),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -132,25 +132,25 @@ class AppTheme {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.md,
         ),
-        border: OutlineInputBorder(
+        border: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
           borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
           borderSide: BorderSide.none,
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderSide: BorderSide(color: AppColors.primary, width: 2),
         ),
-        errorBorder: OutlineInputBorder(
+        errorBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
-          borderSide: const BorderSide(color: AppColors.error, width: 1),
+          borderSide: BorderSide(color: AppColors.error, width: 1),
         ),
-        focusedErrorBorder: OutlineInputBorder(
+        focusedErrorBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
-          borderSide: const BorderSide(color: AppColors.error, width: 2),
+          borderSide: BorderSide(color: AppColors.error, width: 2),
         ),
         hintStyle: AppTypography.bodyMedium.copyWith(color: AppColors.grey500),
         labelStyle: AppTypography.bodyMedium.copyWith(
@@ -167,7 +167,7 @@ class AppTheme {
           horizontal: AppSpacing.sm,
           vertical: AppSpacing.xs,
         ),
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.borderFull),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderFull),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: AppColors.surfaceLight,
@@ -181,7 +181,7 @@ class AppTheme {
         backgroundColor: AppColors.surfaceLight,
         surfaceTintColor: Colors.transparent,
         elevation: 6,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.borderXL),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderXL),
         titleTextStyle: AppTypography.titleLarge.copyWith(
           color: AppColors.onSurfaceLight,
         ),
@@ -300,7 +300,7 @@ class AppTheme {
           return const IconThemeData(color: AppColors.grey400, size: 24);
         }),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         elevation: 0,
         color: AppColors.surfaceDark,
         surfaceTintColor: Colors.transparent,
@@ -319,7 +319,7 @@ class AppTheme {
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
           minimumSize: const Size(double.infinity, 56),
         ),
       ),
@@ -332,7 +332,7 @@ class AppTheme {
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderMD),
           side: const BorderSide(color: AppColors.primaryLight, width: 1.5),
           minimumSize: const Size(double.infinity, 56),
         ),
@@ -345,7 +345,7 @@ class AppTheme {
             horizontal: AppSpacing.md,
             vertical: AppSpacing.sm,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.borderSM),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderSM),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -355,25 +355,25 @@ class AppTheme {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.md,
         ),
-        border: OutlineInputBorder(
+        border: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
           borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
           borderSide: BorderSide.none,
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
-          borderSide: const BorderSide(color: AppColors.primaryLight, width: 2),
+          borderSide: BorderSide(color: AppColors.primaryLight, width: 2),
         ),
-        errorBorder: OutlineInputBorder(
+        errorBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
-          borderSide: const BorderSide(color: AppColors.errorLight, width: 1),
+          borderSide: BorderSide(color: AppColors.errorLight, width: 1),
         ),
-        focusedErrorBorder: OutlineInputBorder(
+        focusedErrorBorder: const OutlineInputBorder(
           borderRadius: AppRadius.borderMD,
-          borderSide: const BorderSide(color: AppColors.errorLight, width: 2),
+          borderSide: BorderSide(color: AppColors.errorLight, width: 2),
         ),
         hintStyle: AppTypography.bodyMedium.copyWith(color: AppColors.grey500),
         labelStyle: AppTypography.bodyMedium.copyWith(
@@ -392,7 +392,7 @@ class AppTheme {
           horizontal: AppSpacing.sm,
           vertical: AppSpacing.xs,
         ),
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.borderFull),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderFull),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: AppColors.surfaceDark,
@@ -406,7 +406,7 @@ class AppTheme {
         backgroundColor: AppColors.surfaceDark,
         surfaceTintColor: Colors.transparent,
         elevation: 6,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.borderXL),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderXL),
         titleTextStyle: AppTypography.titleLarge.copyWith(
           color: AppColors.onSurfaceDark,
         ),

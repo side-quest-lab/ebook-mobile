@@ -57,10 +57,7 @@ class _BorrowHistoryScreenState extends ConsumerState<BorrowHistoryScreen>
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
-          _ActiveBorrowsTab(),
-          _HistoryBorrowsTab(),
-        ],
+        children: [_ActiveBorrowsTab(), _HistoryBorrowsTab()],
       ),
     );
   }
@@ -88,14 +85,14 @@ class _ActiveBorrowsTab extends ConsumerWidget {
           }
 
           return ListView.builder(
-            padding: EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.md),
             itemCount: borrows.length,
             itemBuilder: (context, index) {
               final borrow = borrows[index];
               return _BorrowCard(
-                borrow: borrow,
-                onTap: () => _showBorrowDetails(context, borrow),
-              )
+                    borrow: borrow,
+                    onTap: () => _showBorrowDetails(context, borrow),
+                  )
                   .animate()
                   .fadeIn(delay: (index * 50).ms)
                   .slideY(begin: 0.1, end: 0);
@@ -142,7 +139,7 @@ class _HistoryBorrowsTab extends ConsumerWidget {
         }
 
         return ListView.builder(
-          padding: EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(AppSpacing.md),
           itemCount: borrows.length,
           itemBuilder: (context, index) {
             final borrow = borrows[index];
@@ -195,8 +192,8 @@ class _BorrowCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.only(bottom: AppSpacing.md),
-        padding: EdgeInsets.all(AppSpacing.md),
+        margin: const EdgeInsets.only(bottom: AppSpacing.md),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -217,12 +214,12 @@ class _BorrowCard extends StatelessWidget {
                 width: 60,
                 height: 90,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => Container(
+                placeholder: (_, _) => Container(
                   width: 60,
                   height: 90,
                   color: AppColors.primary.withValues(alpha: 0.2),
                 ),
-                errorWidget: (_, __, ___) => Container(
+                errorWidget: (_, _, _) => Container(
                   width: 60,
                   height: 90,
                   color: AppColors.primary,
@@ -233,7 +230,7 @@ class _BorrowCard extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.md),
 
             // Details
             Expanded(
@@ -249,7 +246,7 @@ class _BorrowCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: AppSpacing.xs),
+                  const SizedBox(height: AppSpacing.xs),
 
                   // Author
                   Text(
@@ -260,13 +257,13 @@ class _BorrowCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.sm),
 
                   // Status row
                   Row(
                     children: [
                       _buildFormatBadge(borrow.formatType),
-                      SizedBox(width: AppSpacing.sm),
+                      const SizedBox(width: AppSpacing.sm),
                       if (!isHistory) ...[
                         _buildDueDateBadge(daysRemaining, isOverdue),
                       ] else ...[
@@ -276,9 +273,9 @@ class _BorrowCard extends StatelessWidget {
                   ),
 
                   if (!isHistory && !isOverdue && daysRemaining <= 3) ...[
-                    SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: AppSpacing.sm),
                     Container(
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.sm,
                         vertical: AppSpacing.xs,
                       ),
@@ -294,13 +291,13 @@ class _BorrowCard extends StatelessWidget {
                             size: 12,
                             color: AppColors.warning,
                           ),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Text(
                             daysRemaining == 0
                                 ? 'Due today'
                                 : daysRemaining == 1
-                                    ? 'Due tomorrow'
-                                    : '$daysRemaining days left',
+                                ? 'Due tomorrow'
+                                : '$daysRemaining days left',
                             style: AppTypography.caption.copyWith(
                               color: AppColors.warningDark,
                               fontWeight: FontWeight.w500,
@@ -354,7 +351,7 @@ class _BorrowCard extends StatelessWidget {
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.xs,
         vertical: 2,
       ),
@@ -366,7 +363,7 @@ class _BorrowCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 12, color: color),
-          SizedBox(width: 3),
+          const SizedBox(width: 3),
           Text(
             label,
             style: AppTypography.caption.copyWith(
@@ -381,10 +378,12 @@ class _BorrowCard extends StatelessWidget {
 
   Widget _buildDueDateBadge(int daysRemaining, bool isOverdue) {
     final formatter = DateFormat('MMM dd');
-    final dueDate = formatter.format(DateTime.now().add(Duration(days: daysRemaining)));
+    final dueDate = formatter.format(
+      DateTime.now().add(Duration(days: daysRemaining)),
+    );
 
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.xs,
         vertical: 2,
       ),
@@ -404,7 +403,7 @@ class _BorrowCard extends StatelessWidget {
             size: 12,
             color: isOverdue ? AppColors.error : AppColors.info,
           ),
-          SizedBox(width: 3),
+          const SizedBox(width: 3),
           Text(
             isOverdue ? 'Overdue' : dueDate,
             style: AppTypography.caption.copyWith(
@@ -419,7 +418,7 @@ class _BorrowCard extends StatelessWidget {
 
   Widget _buildReturnedBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.xs,
         vertical: 2,
       ),
@@ -435,7 +434,7 @@ class _BorrowCard extends StatelessWidget {
             size: 12,
             color: AppColors.success,
           ),
-          SizedBox(width: 3),
+          const SizedBox(width: 3),
           Text(
             'Returned',
             style: AppTypography.caption.copyWith(
@@ -466,14 +465,14 @@ class _BorrowDetailsSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.vertical(
+        borderRadius: const BorderRadius.vertical(
           top: Radius.circular(AppRadius.xl),
         ),
       ),
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(AppSpacing.lg).copyWith(
-          bottom: bottomPadding + AppSpacing.lg,
-        ),
+        padding: const EdgeInsets.all(
+          AppSpacing.lg,
+        ).copyWith(bottom: bottomPadding + AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -483,9 +482,11 @@ class _BorrowDetailsSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                margin: EdgeInsets.only(bottom: AppSpacing.lg),
+                margin: const EdgeInsets.only(bottom: AppSpacing.lg),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.3,
+                  ),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -498,7 +499,7 @@ class _BorrowDetailsSheet extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.lg),
 
             // Book info
             _DetailRow(
@@ -506,32 +507,34 @@ class _BorrowDetailsSheet extends StatelessWidget {
               label: 'Book',
               value: borrow.bookTitle,
             ),
-            SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.md),
             _DetailRow(
               icon: PhosphorIcons.user(PhosphorIconsStyle.regular),
               label: 'Author',
               value: borrow.bookAuthor,
             ),
-            SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.md),
             _DetailRow(
               icon: PhosphorIcons.calendarBlank(PhosphorIconsStyle.regular),
               label: 'Borrowed',
               value: DateFormat('MMM dd, yyyy').format(borrow.borrowedDate),
             ),
-            SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.md),
             _DetailRow(
               icon: PhosphorIcons.calendarCheck(PhosphorIconsStyle.regular),
               label: 'Due Date',
               value: DateFormat('MMM dd, yyyy').format(borrow.dueDate),
               valueColor: borrow.isOverdue ? AppColors.error : null,
             ),
-            SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.md),
             _DetailRow(
-              icon: PhosphorIcons.arrowCounterClockwise(PhosphorIconsStyle.regular),
+              icon: PhosphorIcons.arrowCounterClockwise(
+                PhosphorIconsStyle.regular,
+              ),
               label: 'Renewals',
               value: '${borrow.renewalCount ?? 0} of 2',
             ),
-            SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xl),
 
             // Actions
             if (!borrow.isOverdue) ...[
@@ -539,10 +542,12 @@ class _BorrowDetailsSheet extends StatelessWidget {
               if (borrow.isRenewable)
                 AppButton(
                   text: 'Renew Borrow',
-                  icon: PhosphorIcons.arrowCounterClockwise(PhosphorIconsStyle.regular),
+                  icon: PhosphorIcons.arrowCounterClockwise(
+                    PhosphorIconsStyle.regular,
+                  ),
                   onPressed: () {},
                 ),
-              SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.sm),
 
               // Return button
               AppButton(
@@ -577,19 +582,15 @@ class _DetailRow extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(
-          icon,
-          size: 20,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-        SizedBox(width: AppSpacing.md),
+        Icon(icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
+        const SizedBox(width: AppSpacing.md),
         Text(
           '$label:',
           style: AppTypography.bodyMedium.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        SizedBox(width: AppSpacing.sm),
+        const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
             value,
@@ -614,11 +615,7 @@ class _EmptyState extends StatelessWidget {
   final String message;
   final String? subtext;
 
-  const _EmptyState({
-    required this.icon,
-    required this.message,
-    this.subtext,
-  });
+  const _EmptyState({required this.icon, required this.message, this.subtext});
 
   @override
   Widget build(BuildContext context) {
@@ -626,7 +623,7 @@ class _EmptyState extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(AppSpacing.xl),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -635,7 +632,7 @@ class _EmptyState extends StatelessWidget {
               size: 80,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
             ),
-            SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.lg),
             Text(
               message,
               style: AppTypography.titleLarge.copyWith(
@@ -643,7 +640,7 @@ class _EmptyState extends StatelessWidget {
               ),
             ),
             if (subtext != null) ...[
-              SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.sm),
               Text(
                 subtext!,
                 style: AppTypography.bodyMedium.copyWith(
@@ -663,7 +660,7 @@ class _LoadingState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.md),
       itemCount: 5,
       itemBuilder: (context, index) => BookListTileShimmer(index: index),
     );
@@ -674,10 +671,7 @@ class _ErrorState extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
 
-  const _ErrorState({
-    required this.message,
-    required this.onRetry,
-  });
+  const _ErrorState({required this.message, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -685,7 +679,7 @@ class _ErrorState extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(AppSpacing.xl),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -694,14 +688,14 @@ class _ErrorState extends StatelessWidget {
               size: 64,
               color: AppColors.error,
             ),
-            SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.lg),
             Text(
               'Something went wrong',
               style: AppTypography.titleLarge.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.sm),
             Text(
               message.replaceAll('Exception: ', ''),
               style: AppTypography.bodyMedium.copyWith(
@@ -709,10 +703,12 @@ class _ErrorState extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xl),
             AppButton(
               text: 'Try Again',
-              icon: PhosphorIcons.arrowCounterClockwise(PhosphorIconsStyle.regular),
+              icon: PhosphorIcons.arrowCounterClockwise(
+                PhosphorIconsStyle.regular,
+              ),
               onPressed: onRetry,
             ),
           ],

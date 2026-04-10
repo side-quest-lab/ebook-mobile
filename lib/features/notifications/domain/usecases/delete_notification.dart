@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:e_book_library/features/notifications/domain/repositories/notifications_repository.dart';
+import '../repositories/notifications_repository.dart';
 
 /// Permanently removes a single notification
 class DeleteNotification {

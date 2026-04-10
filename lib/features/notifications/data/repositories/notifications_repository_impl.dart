@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:e_book_library/features/notifications/data/models/notification_model.dart';
-import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
-import 'package:e_book_library/features/notifications/domain/repositories/notifications_repository.dart';
+import '../models/notification_model.dart';
+import '../../domain/entities/notification_entity.dart';
+import '../../domain/repositories/notifications_repository.dart';
 
 /// Mock implementation — replace with API calls in production
 class NotificationsRepositoryImpl implements NotificationsRepository {
@@ -27,7 +27,7 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
   }) async {
     await _simulateDelay(ms: 200);
     final index = _store.indexWhere((n) => n.id == notificationId);
-    if (index == -1) return Left('Notification not found');
+    if (index == -1) return const Left('Notification not found');
     _store[index] = _store[index].copyWith(isRead: true);
     return Right(_store[index]);
   }
@@ -38,7 +38,7 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
     for (var i = 0; i < _store.length; i++) {
       _store[i] = _store[i].copyWith(isRead: true);
     }
-    return Right(null);
+    return const Right(null);
   }
 
   @override
@@ -47,7 +47,7 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
   }) async {
     await _simulateDelay(ms: 200);
     _store.removeWhere((n) => n.id == notificationId);
-    return Right(null);
+    return const Right(null);
   }
 
   @override
@@ -192,8 +192,18 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
 
   static String _formatDate(DateTime date) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${months[date.month - 1]} ${date.day}';
   }

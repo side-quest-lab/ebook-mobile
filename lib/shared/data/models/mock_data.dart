@@ -144,13 +144,13 @@ class MockData {
       readingProgress: 0.72,
       dueDate: DateTime.now().add(const Duration(days: 5)),
     ),
-    Book(
+    const Book(
       id: 'book-3',
       title: 'Project Hail Mary',
       author: 'Andy Weir',
       coverUrl: 'https://covers.openlibrary.org/b/id/10523479-L.jpg',
       rating: 4.9,
-      formats: const [BookFormat.audiobook],
+      formats: [BookFormat.audiobook],
       audioUrl: 'assets/samples/audio/deep_work_chapter_1.wav',
       status: BookStatus.reading,
       readingProgress: 0.23,

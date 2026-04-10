@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
-import 'package:e_book_library/features/borrow/domain/repositories/borrow_repository.dart';
-import 'package:e_book_library/features/borrow/data/repositories/borrow_repository_impl.dart';
-import 'package:e_book_library/shared/domain/entities/entities.dart' show BookFormat;
+import '../../domain/entities/borrow_entity.dart';
+import '../../domain/repositories/borrow_repository.dart';
+import '../../data/repositories/borrow_repository_impl.dart';
+import '../../../../shared/domain/entities/entities.dart' show BookFormat;
 
 part 'borrow_providers.g.dart';
 
@@ -20,10 +20,7 @@ class BorrowLimits extends _$BorrowLimits {
   Future<BorrowLimit> build() async {
     final repo = ref.read(borrowRepositoryProvider);
     final result = await repo.getBorrowLimits();
-    return result.fold(
-      (error) => throw Exception(error),
-      (limits) => limits,
-    );
+    return result.fold((error) => throw Exception(error), (limits) => limits);
   }
 
   /// Refresh borrow limits
@@ -32,10 +29,7 @@ class BorrowLimits extends _$BorrowLimits {
     state = await AsyncValue.guard(() async {
       final repo = ref.read(borrowRepositoryProvider);
       final result = await repo.getBorrowLimits();
-      return result.fold(
-        (error) => throw Exception(error),
-        (limits) => limits,
-      );
+      return result.fold((error) => throw Exception(error), (limits) => limits);
     });
   }
 }
@@ -47,10 +41,7 @@ class ActiveBorrows extends _$ActiveBorrows {
   Future<List<Borrow>> build() async {
     final repo = ref.read(borrowRepositoryProvider);
     final result = await repo.getActiveBorrows();
-    return result.fold(
-      (error) => throw Exception(error),
-      (borrows) => borrows,
-    );
+    return result.fold((error) => throw Exception(error), (borrows) => borrows);
   }
 
   /// Refresh active borrows
@@ -76,9 +67,7 @@ class ActiveBorrows extends _$ActiveBorrows {
   /// Remove a borrow from the list
   void removeBorrow(String borrowId) {
     state.whenData((borrows) {
-      state = AsyncValue.data(
-        borrows.where((b) => b.id != borrowId).toList(),
-      );
+      state = AsyncValue.data(borrows.where((b) => b.id != borrowId).toList());
     });
   }
 }
@@ -106,16 +95,13 @@ class BorrowBookController extends _$BorrowBookController {
         copyId: copyId,
       );
 
-      return result.fold(
-        (error) => throw Exception(error),
-        (borrow) {
-          // Add to active borrows
-          ref.read(activeBorrowsProvider.notifier).addBorrow(borrow);
-          // Refresh limits
-          ref.read(borrowLimitsProvider.notifier).refresh();
-          return borrow;
-        },
-      );
+      return result.fold((error) => throw Exception(error), (borrow) {
+        // Add to active borrows
+        ref.read(activeBorrowsProvider.notifier).addBorrow(borrow);
+        // Refresh limits
+        ref.read(borrowLimitsProvider.notifier).refresh();
+        return borrow;
+      });
     });
   }
 

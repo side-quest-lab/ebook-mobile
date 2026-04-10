@@ -38,90 +38,91 @@ class _BookCardState extends State<BookCard> {
     final theme = Theme.of(context);
 
     return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
-      onTapUp: (_) => setState(() => _isPressed = false),
-      onTapCancel: () => setState(() => _isPressed = false),
-      onTap: widget.onTap,
-      child: AnimatedScale(
-        scale: _isPressed ? 0.95 : 1.0,
-        duration: AppAnimations.durationFast,
-        curve: AppAnimations.emphasized,
-        child: SizedBox(
-          width: 140,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Book Cover
-              _BookCover(
-                bookId: widget.book.id,
-                coverUrl: widget.book.coverUrl,
-                showProgress: widget.showProgress,
-                progress: widget.book.readingProgress ?? 0,
-                status: widget.showStatus ? widget.book.status : null,
-                formats: widget.book.formats,
-              ),
-              const SizedBox(height: AppSpacing.sm),
+          onTapDown: (_) => setState(() => _isPressed = true),
+          onTapUp: (_) => setState(() => _isPressed = false),
+          onTapCancel: () => setState(() => _isPressed = false),
+          onTap: widget.onTap,
+          child: AnimatedScale(
+            scale: _isPressed ? 0.95 : 1.0,
+            duration: AppAnimations.durationFast,
+            curve: AppAnimations.emphasized,
+            child: SizedBox(
+              width: 140,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Book Cover
+                  _BookCover(
+                    bookId: widget.book.id,
+                    coverUrl: widget.book.coverUrl,
+                    showProgress: widget.showProgress,
+                    progress: widget.book.readingProgress ?? 0,
+                    status: widget.showStatus ? widget.book.status : null,
+                    formats: widget.book.formats,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
 
-              // Title & Author & Rating - flexible to avoid overflow
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Title
-                    Flexible(
-                      child: Text(
-                        widget.book.title,
-                        style: AppTypography.titleSmall.copyWith(
-                          color: theme.colorScheme.onSurface,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.xxs),
-
-                    // Author
-                    Text(
-                      widget.book.author,
-                      style: AppTypography.bodySmall.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-
-                    // Rating
-                    Row(
+                  // Title & Author & Rating - flexible to avoid overflow
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          size: 16,
-                          color: AppColors.accent,
-                        ),
-                        const SizedBox(width: 4),
+                        // Title
                         Flexible(
                           child: Text(
-                            widget.book.rating.toStringAsFixed(1),
-                            style: AppTypography.labelSmall.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
+                            widget.book.title,
+                            style: AppTypography.titleSmall.copyWith(
+                              color: theme.colorScheme.onSurface,
                             ),
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.xxs),
+
+                        // Author
+                        Text(
+                          widget.book.author,
+                          style: AppTypography.bodySmall.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+
+                        // Rating
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.star_rounded,
+                              size: 16,
+                              color: AppColors.accent,
+                            ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                widget.book.rating.toStringAsFixed(1),
+                                style: AppTypography.labelSmall.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    ).animate(delay: Duration(milliseconds: 50 * widget.index))
-      .fadeIn(duration: AppAnimations.durationNormal)
-      .slideY(begin: 0.1, end: 0, curve: AppAnimations.decelerate);
+        )
+        .animate(delay: Duration(milliseconds: 50 * widget.index))
+        .fadeIn(duration: AppAnimations.durationNormal)
+        .slideY(begin: 0.1, end: 0, curve: AppAnimations.decelerate);
   }
 }
 
@@ -169,11 +170,11 @@ class _BookCover extends StatelessWidget {
                 child: CachedNetworkImage(
                   imageUrl: coverUrl,
                   fit: BoxFit.cover,
-                  placeholder: (_, __) => _ShimmerPlaceholder(),
-                  errorWidget: (_, __, ___) => _ErrorPlaceholder(),
+                  placeholder: (_, _) => _ShimmerPlaceholder(),
+                  errorWidget: (_, _, _) => _ErrorPlaceholder(),
                 ),
               ),
-              
+
               // Gradient overlay for text
               Positioned(
                 bottom: 0,
@@ -190,20 +191,24 @@ class _BookCover extends StatelessWidget {
                   ),
                 ),
               ),
-              
+
               // Format badges
               if (formats.isNotEmpty)
                 Positioned(
                   top: AppSpacing.xs,
                   right: AppSpacing.xs,
                   child: Column(
-                    children: formats.map((f) => Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: _FormatBadge(format: f),
-                    )).toList(),
+                    children: formats
+                        .map(
+                          (f) => Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: _FormatBadge(format: f),
+                          ),
+                        )
+                        .toList(),
                   ),
                 ),
-              
+
               // Status badge
               if (status != null)
                 Positioned(
@@ -211,7 +216,7 @@ class _BookCover extends StatelessWidget {
                   left: AppSpacing.xs,
                   child: _StatusBadge(status: status!),
                 ),
-              
+
               // Progress bar
               if (showProgress && progress > 0)
                 Positioned(
@@ -237,12 +242,13 @@ class _ShimmerPlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-    ).animate(onPlay: (c) => c.repeat())
-      .shimmer(
-        duration: const Duration(milliseconds: 1500),
-        color: Colors.white24,
-      );
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        )
+        .animate(onPlay: (c) => c.repeat())
+        .shimmer(
+          duration: const Duration(milliseconds: 1500),
+          color: Colors.white24,
+        );
   }
 }
 
@@ -271,7 +277,7 @@ class _FormatBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     IconData icon;
     Color color;
-    
+
     switch (format) {
       case BookFormat.physical:
         icon = Icons.menu_book_rounded;
@@ -304,7 +310,7 @@ class _StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     Color color;
     String label;
-    
+
     switch (status) {
       case BookStatus.available:
         color = AppColors.success;
@@ -371,123 +377,135 @@ class _BookListTileState extends State<BookListTile> {
     final theme = Theme.of(context);
 
     return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
-      onTapUp: (_) => setState(() => _isPressed = false),
-      onTapCancel: () => setState(() => _isPressed = false),
-      onTap: widget.onTap,
-      child: AnimatedScale(
-        scale: _isPressed ? 0.98 : 1.0,
-        duration: AppAnimations.durationFast,
-        curve: AppAnimations.emphasized,
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(
-              color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
-            ),
-          ),
-          child: Row(
-            children: [
-            // Cover with Hero for smooth navigation transition
-            Hero(
-              tag: 'book_cover_${widget.book.id}',
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                child: CachedNetworkImage(
-                  imageUrl: widget.book.coverUrl,
-                  width: 60,
-                  height: 90,
-                  fit: BoxFit.cover,
-                  placeholder: (_, __) => Container(
-                    width: 60,
-                    height: 90,
-                    color: theme.colorScheme.surfaceContainerHighest,
-                  ),
-                  errorWidget: (_, __, ___) => Container(
-                    width: 60,
-                    height: 90,
-                    color: theme.colorScheme.surfaceContainerHighest,
-                    child: const Icon(Icons.book),
+          onTapDown: (_) => setState(() => _isPressed = true),
+          onTapUp: (_) => setState(() => _isPressed = false),
+          onTapCancel: () => setState(() => _isPressed = false),
+          onTap: widget.onTap,
+          child: AnimatedScale(
+            scale: _isPressed ? 0.98 : 1.0,
+            duration: AppAnimations.durationFast,
+            curve: AppAnimations.emphasized,
+            child: Container(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.5,
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            
-            // Info
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Text(
-                    widget.book.title,
-                    style: AppTypography.titleSmall,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: AppSpacing.xxs),
-                  Text(
-                    widget.book.author,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                  // Cover with Hero for smooth navigation transition
+                  Hero(
+                    tag: 'book_cover_${widget.book.id}',
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                      child: CachedNetworkImage(
+                        imageUrl: widget.book.coverUrl,
+                        width: 60,
+                        height: 90,
+                        fit: BoxFit.cover,
+                        placeholder: (_, _) => Container(
+                          width: 60,
+                          height: 90,
+                          color: theme.colorScheme.surfaceContainerHighest,
+                        ),
+                        errorWidget: (_, _, _) => Container(
+                          width: 60,
+                          height: 90,
+                          color: theme.colorScheme.surfaceContainerHighest,
+                          child: const Icon(Icons.book),
+                        ),
+                      ),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xs),
-                  
-                  if (widget.showProgress && widget.book.readingProgress != null) ...[
-                    Row(
+                  const SizedBox(width: AppSpacing.md),
+
+                  // Info
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(2),
-                            child: LinearProgressIndicator(
-                              value: widget.book.readingProgress,
-                              backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                              minHeight: 4,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
                         Text(
-                          '${(widget.book.readingProgress! * 100).toInt()}%',
-                          style: AppTypography.caption.copyWith(
-                            color: theme.colorScheme.primary,
-                            fontWeight: FontWeight.w600,
+                          widget.book.title,
+                          style: AppTypography.titleSmall,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          widget.book.author,
+                          style: AppTypography.bodySmall.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.xs),
+
+                        if (widget.showProgress &&
+                            widget.book.readingProgress != null) ...[
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(2),
+                                  child: LinearProgressIndicator(
+                                    value: widget.book.readingProgress,
+                                    backgroundColor: theme
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    minHeight: 4,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              Text(
+                                '${(widget.book.readingProgress! * 100).toInt()}%',
+                                style: AppTypography.caption.copyWith(
+                                  color: theme.colorScheme.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ] else
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.star_rounded,
+                                size: 14,
+                                color: AppColors.accent,
+                              ),
+                              const SizedBox(width: 2),
+                              Text(
+                                widget.book.rating.toStringAsFixed(1),
+                                style: AppTypography.caption.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              ...widget.book.formats.map(
+                                (f) => Padding(
+                                  padding: const EdgeInsets.only(right: 4),
+                                  child: _FormatBadge(format: f),
+                                ),
+                              ),
+                            ],
+                          ),
                       ],
                     ),
-                  ] else
-                    Row(
-                      children: [
-                        const Icon(Icons.star_rounded, size: 14, color: AppColors.accent),
-                        const SizedBox(width: 2),
-                        Text(
-                          widget.book.rating.toStringAsFixed(1),
-                          style: AppTypography.caption.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        ...widget.book.formats.map((f) => Padding(
-                          padding: const EdgeInsets.only(right: 4),
-                          child: _FormatBadge(format: f),
-                        )),
-                      ],
-                    ),
+                  ),
+
+                  if (widget.trailing != null) widget.trailing!,
                 ],
               ),
             ),
-            
-            if (widget.trailing != null) widget.trailing!,
-          ],
-        ),
-      ),
-    ),
-  ).animate(delay: Duration(milliseconds: 50 * widget.index))
-      .fadeIn(duration: AppAnimations.durationNormal)
-      .slideX(begin: 0.05, end: 0, curve: AppAnimations.decelerate);
+          ),
+        )
+        .animate(delay: Duration(milliseconds: 50 * widget.index))
+        .fadeIn(duration: AppAnimations.durationNormal)
+        .slideX(begin: 0.05, end: 0, curve: AppAnimations.decelerate);
   }
 }

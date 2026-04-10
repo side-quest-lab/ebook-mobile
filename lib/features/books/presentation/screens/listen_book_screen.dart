@@ -97,10 +97,10 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
 
   Future<void> _loadChapterAudio(int index) async {
     if (index < 0 || index >= widget.chapters.length) return;
-    
+
     final chapter = widget.chapters[index];
     final audioUrl = chapter.audioUrl;
-    
+
     if (audioUrl != null && audioUrl.isNotEmpty) {
       try {
         if (audioUrl.startsWith('assets/')) {
@@ -145,7 +145,9 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
   Future<void> _skipBackward() async {
     HapticFeedback.lightImpact();
     final newPosition = _currentPosition - const Duration(seconds: 30);
-    await _audioPlayer.seek(newPosition < Duration.zero ? Duration.zero : newPosition);
+    await _audioPlayer.seek(
+      newPosition < Duration.zero ? Duration.zero : newPosition,
+    );
   }
 
   Future<void> _seekTo(Duration position) async {
@@ -202,9 +204,9 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           setState(() {
             _sleepTimerMinutes = null;
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Sleep timer finished')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Sleep timer finished')));
         }
       });
     }
@@ -253,10 +255,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              AppColors.primaryDark,
-              AppColors.backgroundLight,
-            ],
+            colors: [AppColors.primaryDark, AppColors.backgroundLight],
           ),
         ),
         child: SafeArea(
@@ -329,9 +328,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           ),
           Text(
             'Now Playing',
-            style: AppTypography.titleMedium.copyWith(
-              color: AppColors.white,
-            ),
+            style: AppTypography.titleMedium.copyWith(color: AppColors.white),
           ),
           IconButton(
             onPressed: () {
@@ -354,7 +351,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
       child: Container(
         width: 200,
         height: 280,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           borderRadius: AppRadius.borderLG,
           boxShadow: AppShadows.xl,
           color: AppColors.surfaceLight,
@@ -364,7 +361,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           widget.book.coverUrl,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return Container(
+            return ColoredBox(
               color: AppColors.grey300,
               child: Icon(
                 PhosphorIcons.bookOpen(PhosphorIconsStyle.bold),
@@ -395,9 +392,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           const SizedBox(height: AppSpacing.sm),
           Text(
             'by ${widget.book.author}',
-            style: AppTypography.bodyLarge.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.bodyLarge.copyWith(color: AppColors.grey600),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -448,15 +443,11 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
         children: [
           Text(
             _formatDuration(_currentPosition),
-            style: AppTypography.labelMedium.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.labelMedium.copyWith(color: AppColors.grey600),
           ),
           Text(
             _formatDuration(_totalDuration),
-            style: AppTypography.labelMedium.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.labelMedium.copyWith(color: AppColors.grey600),
           ),
         ],
       ),
@@ -476,10 +467,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
         const SizedBox(width: AppSpacing.xl),
 
         // Play/Pause
-        _PlayPauseButton(
-          isPlaying: _isPlaying,
-          onTap: _togglePlayPause,
-        ),
+        _PlayPauseButton(isPlaying: _isPlaying, onTap: _togglePlayPause),
         const SizedBox(width: AppSpacing.xl),
 
         // Skip forward
@@ -523,15 +511,13 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
   }
 
   Widget _buildCurrentChapterIndicator(ThemeData theme) {
-    final currentChapter = widget.chapters[_currentChapterIndex.clamp(
-      0,
-      widget.chapters.length - 1,
-    )];
+    final currentChapter = widget
+        .chapters[_currentChapterIndex.clamp(0, widget.chapters.length - 1)];
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.surfaceLight,
         borderRadius: AppRadius.borderMD,
         boxShadow: AppShadows.sm,
@@ -628,18 +614,12 @@ class _ControlButton extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: AppShadows.md,
             ),
-            child: Icon(
-              icon,
-              color: AppColors.onSurfaceLight,
-              size: 24,
-            ),
+            child: Icon(icon, color: AppColors.onSurfaceLight, size: 24),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             label,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.labelSmall.copyWith(color: AppColors.grey600),
           ),
         ],
       ),
@@ -651,10 +631,7 @@ class _PlayPauseButton extends StatelessWidget {
   final bool isPlaying;
   final VoidCallback onTap;
 
-  const _PlayPauseButton({
-    required this.isPlaying,
-    required this.onTap,
-  });
+  const _PlayPauseButton({required this.isPlaying, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -663,7 +640,7 @@ class _PlayPauseButton extends StatelessWidget {
       child: Container(
         width: 80,
         height: 80,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppColors.primary,
           shape: BoxShape.circle,
           boxShadow: AppShadows.primaryShadow,
@@ -700,23 +677,17 @@ class _SecondaryControlButton extends StatelessWidget {
           Container(
             width: 48,
             height: 48,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.surfaceLight,
               shape: BoxShape.circle,
               boxShadow: AppShadows.sm,
             ),
-            child: Icon(
-              icon,
-              color: AppColors.onSurfaceLight,
-              size: 20,
-            ),
+            child: Icon(icon, color: AppColors.onSurfaceLight, size: 20),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             label,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.labelSmall.copyWith(color: AppColors.grey600),
           ),
         ],
       ),
@@ -742,9 +713,7 @@ class _SpeedSelectorBottomSheet extends StatelessWidget {
         color: AppColors.surfaceLight,
         borderRadius: AppRadius.borderTopLG,
       ),
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).padding.bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -826,9 +795,7 @@ class _SleepTimerBottomSheet extends StatelessWidget {
         color: AppColors.surfaceLight,
         borderRadius: AppRadius.borderTopLG,
       ),
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).padding.bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1050,7 +1017,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               itemCount: widget.chapters.length,
-              separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
               itemBuilder: (context, index) {
                 final chapter = widget.chapters[index];
                 final isCurrent = index == widget.currentChapterIndex;
@@ -1083,7 +1050,9 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                           child: Center(
                             child: isPast
                                 ? Icon(
-                                    PhosphorIcons.check(PhosphorIconsStyle.bold),
+                                    PhosphorIcons.check(
+                                      PhosphorIconsStyle.bold,
+                                    ),
                                     color: isCurrent
                                         ? AppColors.white
                                         : AppColors.grey600,
@@ -1131,7 +1100,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                               horizontal: AppSpacing.sm,
                               vertical: AppSpacing.xs,
                             ),
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: AppColors.primary,
                               borderRadius: AppRadius.borderSM,
                             ),

@@ -52,49 +52,49 @@ GoRouter router(Ref ref) {
         name: 'splash',
         builder: (context, state) => const SplashScreen(),
       ),
-      
+
       // Onboarding
       GoRoute(
         path: AppRoutes.onboarding,
         name: 'onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
-      
+
       // Login
       GoRoute(
         path: AppRoutes.login,
         name: 'login',
         builder: (context, state) => const LoginScreen(),
       ),
-      
+
       // Register
       GoRoute(
         path: AppRoutes.register,
         name: 'register',
         builder: (context, state) => const RegisterScreen(),
       ),
-      
+
       // Interest selection
       GoRoute(
         path: AppRoutes.interests,
         name: 'interests',
         builder: (context, state) => const InterestSelectionScreen(),
       ),
-      
+
       // Main app (with bottom nav)
       GoRoute(
         path: AppRoutes.home,
         name: 'home',
         builder: (context, state) => const MainShell(),
       ),
-      
+
       // Search
       GoRoute(
         path: AppRoutes.search,
         name: 'search',
         builder: (context, state) => const SearchScreen(),
       ),
-      
+
       // Book detail
       GoRoute(
         path: AppRoutes.bookDetail,
@@ -119,17 +119,18 @@ GoRouter router(Ref ref) {
         builder: (context, state) {
           final id = state.pathParameters['id']!;
           // Find book from mock data
-          final book = [...MockData.featuredBooks, ...MockData.trendingBooks, ...MockData.continueReading]
-              .firstWhere(
+          final book =
+              [
+                ...MockData.featuredBooks,
+                ...MockData.trendingBooks,
+                ...MockData.continueReading,
+              ].firstWhere(
                 (b) => b.id == id,
                 orElse: () => MockData.featuredBooks.first,
               );
           // In a real app, pdfUrl would come from the API
           final pdfUrl = state.uri.queryParameters['pdfUrl'];
-          return PDFReaderScreen(
-            book: book,
-            pdfUrl: pdfUrl,
-          );
+          return PDFReaderScreen(book: book, pdfUrl: pdfUrl);
         },
       ),
 
@@ -140,17 +141,18 @@ GoRouter router(Ref ref) {
         builder: (context, state) {
           final id = state.pathParameters['id']!;
           // Find book from mock data
-          final book = [...MockData.featuredBooks, ...MockData.trendingBooks, ...MockData.continueReading]
-              .firstWhere(
+          final book =
+              [
+                ...MockData.featuredBooks,
+                ...MockData.trendingBooks,
+                ...MockData.continueReading,
+              ].firstWhere(
                 (b) => b.id == id,
                 orElse: () => MockData.featuredBooks.first,
               );
           // Use Atomic Habits chapters as default, in a real app these would come from the API
-          final chapters = MockData.atomicHabitsChapters;
-          return ListenBookScreen(
-            book: book,
-            chapters: chapters,
-          );
+          const chapters = MockData.atomicHabitsChapters;
+          return ListenBookScreen(book: book, chapters: chapters);
         },
       ),
 
@@ -175,14 +177,11 @@ GoRouter router(Ref ref) {
         builder: (context, state) {
           final collectionId = state.pathParameters['collectionId']!;
           final title = state.uri.queryParameters['title'] ?? 'All Books';
-          return SeeAllScreen(
-            title: title,
-            collectionId: collectionId,
-          );
+          return SeeAllScreen(title: title, collectionId: collectionId);
         },
       ),
     ],
-    
+
     // Error page
     errorBuilder: (context, state) => Scaffold(
       body: Center(

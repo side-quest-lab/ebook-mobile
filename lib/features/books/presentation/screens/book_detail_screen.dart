@@ -31,10 +31,7 @@ import '../../../borrow/presentation/dialogs/borrow_confirmation_dialog.dart';
 class BookDetailScreen extends StatefulWidget {
   final Book book;
 
-  const BookDetailScreen({
-    super.key,
-    required this.book,
-  });
+  const BookDetailScreen({super.key, required this.book});
 
   @override
   State<BookDetailScreen> createState() => _BookDetailScreenState();
@@ -46,8 +43,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
   bool _isFavorited = false;
   int _selectedFormatIndex = 0;
 
-  BookFormat get _selectedFormat =>
-      widget.book.formats.isNotEmpty ? widget.book.formats[_selectedFormatIndex] : BookFormat.physical;
+  BookFormat get _selectedFormat => widget.book.formats.isNotEmpty
+      ? widget.book.formats[_selectedFormatIndex]
+      : BookFormat.physical;
 
   @override
   Widget build(BuildContext context) {
@@ -71,10 +69,9 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
 
               // ── Book title / author / rating / categories ─────────────
               SliverToBoxAdapter(
-                child: _BookInfoSection(book: widget.book)
-                    .animate()
-                    .fadeIn(delay: 200.ms)
-                    .slideY(begin: 0.08, end: 0),
+                child: _BookInfoSection(
+                  book: widget.book,
+                ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.08, end: 0),
               ),
 
               // ── Format tabs ───────────────────────────────────────────
@@ -111,7 +108,8 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                     book: widget.book,
                     isExpanded: _isDescriptionExpanded,
                     onToggle: () => setState(
-                        () => _isDescriptionExpanded = !_isDescriptionExpanded),
+                      () => _isDescriptionExpanded = !_isDescriptionExpanded,
+                    ),
                   ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.08, end: 0),
                 ),
 
@@ -122,16 +120,16 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                     book: widget.book,
                     isExpanded: _isAISummaryExpanded,
                     onToggle: () => setState(
-                        () => _isAISummaryExpanded = !_isAISummaryExpanded),
+                      () => _isAISummaryExpanded = !_isAISummaryExpanded,
+                    ),
                   ).animate().fadeIn(delay: 450.ms).slideY(begin: 0.08, end: 0),
                 ),
 
               // ── Book metadata ─────────────────────────────────────────
               SliverToBoxAdapter(
-                child: _BookMetadataSection(book: widget.book)
-                    .animate()
-                    .fadeIn(delay: 500.ms)
-                    .slideY(begin: 0.08, end: 0),
+                child: _BookMetadataSection(
+                  book: widget.book,
+                ).animate().fadeIn(delay: 500.ms).slideY(begin: 0.08, end: 0),
               ),
 
               // ── Reviews ───────────────────────────────────────────────
@@ -151,9 +149,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
               ),
 
               // Space for the sticky bottom bar + safe area
-              SliverToBoxAdapter(
-                child: SizedBox(height: 96 + bottomPadding),
-              ),
+              SliverToBoxAdapter(child: SizedBox(height: 96 + bottomPadding)),
             ],
           ),
 
@@ -232,15 +228,13 @@ class _BookAppBar extends StatelessWidget {
             CachedNetworkImage(
               imageUrl: book.coverUrl,
               fit: BoxFit.cover,
-              placeholder: (_, __) => Container(color: AppColors.primary),
-              errorWidget: (_, __, ___) => Container(color: AppColors.primary),
+              placeholder: (_, _) => Container(color: AppColors.primary),
+              errorWidget: (_, _, _) => Container(color: AppColors.primary),
             ),
             // Heavy blur
             BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-              child: Container(
-                color: Colors.black.withValues(alpha: 0.45),
-              ),
+              child: Container(color: Colors.black.withValues(alpha: 0.45)),
             ),
             // Gradient at bottom so content behind AppBar title is legible
             const Align(
@@ -298,11 +292,7 @@ class _CircleAction extends StatelessWidget {
             color: Colors.black.withValues(alpha: 0.35),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            icon,
-            color: iconColor ?? Colors.white,
-            size: 20,
-          ),
+          child: Icon(icon, color: iconColor ?? Colors.white, size: 20),
         ),
       ),
     );
@@ -335,10 +325,9 @@ class _CoverImage extends StatelessWidget {
         child: CachedNetworkImage(
           imageUrl: coverUrl,
           fit: BoxFit.cover,
-          placeholder: (_, __) => Container(
-            color: AppColors.primary.withValues(alpha: 0.2),
-          ),
-          errorWidget: (_, __, ___) => ColoredBox(
+          placeholder: (_, _) =>
+              Container(color: AppColors.primary.withValues(alpha: 0.2)),
+          errorWidget: (_, _, _) => ColoredBox(
             color: AppColors.primary,
             child: Icon(
               PhosphorIcons.book(PhosphorIconsStyle.light),
@@ -472,11 +461,7 @@ class _BookInfoSection extends StatelessWidget {
             runSpacing: AppSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              RatingDisplay(
-                rating: book.rating,
-                showValue: true,
-                size: 18,
-              ),
+              RatingDisplay(rating: book.rating, showValue: true, size: 18),
               if (book.ratingCount > 0)
                 Text(
                   '(${_formatCount(book.ratingCount)} reviews)',
@@ -503,7 +488,9 @@ class _BookInfoSection extends StatelessWidget {
             Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
-              children: book.categories.map((cat) => _CategoryChip(label: cat)).toList(),
+              children: book.categories
+                  .map((cat) => _CategoryChip(label: cat))
+                  .toList(),
             ),
         ],
       ),
@@ -531,9 +518,7 @@ class _CategoryChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(AppRadius.xs),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
       ),
       child: Text(
         label,
@@ -665,8 +650,9 @@ class _FormatSelector extends StatelessWidget {
                         color: isSelected
                             ? _formatColor(format)
                             : theme.colorScheme.onSurfaceVariant,
-                        fontWeight:
-                            isSelected ? FontWeight.w600 : FontWeight.w400,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -755,10 +741,7 @@ class _AvailabilityBanner extends StatelessWidget {
   final Book book;
   final BookFormat selectedFormat;
 
-  const _AvailabilityBanner({
-    required this.book,
-    required this.selectedFormat,
-  });
+  const _AvailabilityBanner({required this.book, required this.selectedFormat});
 
   @override
   Widget build(BuildContext context) {
@@ -777,9 +760,7 @@ class _AvailabilityBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: config.color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        border: Border.all(
-          color: config.color.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: config.color.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -838,10 +819,9 @@ class _AvailabilityBanner extends StatelessWidget {
       case BookFormat.audiobook:
         return _BannerConfig(
           icon: PhosphorIcons.headphones(PhosphorIconsStyle.fill),
-          message:
-              book.formattedDuration.isNotEmpty
-                  ? 'Stream audiobook · ${book.formattedDuration}'
-                  : 'Stream audiobook',
+          message: book.formattedDuration.isNotEmpty
+              ? 'Stream audiobook · ${book.formattedDuration}'
+              : 'Stream audiobook',
           color: AppColors.audioBook,
         );
     }
@@ -904,9 +884,9 @@ class _FormatActionButtons extends StatelessWidget {
             child: AppIconButton(
               icon: PhosphorIcons.bookmarkSimple(PhosphorIconsStyle.regular),
               onPressed: () {},
-              backgroundColor: Theme.of(context)
-                  .colorScheme
-                  .surfaceContainerHighest,
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHighest,
             ),
           ),
           const SizedBox(width: AppSpacing.xs),
@@ -918,9 +898,9 @@ class _FormatActionButtons extends StatelessWidget {
               child: AppIconButton(
                 icon: PhosphorIcons.downloadSimple(PhosphorIconsStyle.regular),
                 onPressed: () {},
-                backgroundColor: Theme.of(context)
-                    .colorScheme
-                    .surfaceContainerHighest,
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest,
               ),
             ),
         ],
@@ -958,7 +938,11 @@ class _FormatActionButtons extends StatelessWidget {
     return true;
   }
 
-  void _handlePrimaryAction(BuildContext context, Book book, BookFormat format) async {
+  void _handlePrimaryAction(
+    BuildContext context,
+    Book book,
+    BookFormat format,
+  ) async {
     HapticFeedback.mediumImpact();
 
     switch (format) {
@@ -1106,9 +1090,7 @@ class _AISummarySection extends StatelessWidget {
           ],
         ),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.18),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1217,7 +1199,8 @@ class _AISummarySection extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 2),
                               child: Icon(
                                 PhosphorIcons.checkCircle(
-                                    PhosphorIconsStyle.fill),
+                                  PhosphorIconsStyle.fill,
+                                ),
                                 size: 16,
                                 color: AppColors.success,
                               ),
@@ -1323,67 +1306,83 @@ class _BookMetadataSection extends StatelessWidget {
     final rows = <_MetaRow>[];
 
     if (book.publisher != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.buildings(PhosphorIconsStyle.regular),
-        label: 'Publisher',
-        value: book.publisher!,
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.buildings(PhosphorIconsStyle.regular),
+          label: 'Publisher',
+          value: book.publisher!,
+        ),
+      );
     }
 
     if (book.publishYear != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.calendar(PhosphorIconsStyle.regular),
-        label: 'Published',
-        value: book.publishYear.toString(),
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.calendar(PhosphorIconsStyle.regular),
+          label: 'Published',
+          value: book.publishYear.toString(),
+        ),
+      );
     }
 
     if (book.pageCount != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.fileText(PhosphorIconsStyle.regular),
-        label: 'Pages',
-        value: book.pageCount.toString(),
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.fileText(PhosphorIconsStyle.regular),
+          label: 'Pages',
+          value: book.pageCount.toString(),
+        ),
+      );
     }
 
     if (book.language != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.translate(PhosphorIconsStyle.regular),
-        label: 'Language',
-        value: book.language!,
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.translate(PhosphorIconsStyle.regular),
+          label: 'Language',
+          value: book.language!,
+        ),
+      );
     }
 
     if (book.isbn != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.barcode(PhosphorIconsStyle.regular),
-        label: 'ISBN',
-        value: book.isbn!,
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.barcode(PhosphorIconsStyle.regular),
+          label: 'ISBN',
+          value: book.isbn!,
+        ),
+      );
     }
 
     if (book.narrator != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.microphone(PhosphorIconsStyle.regular),
-        label: 'Narrator',
-        value: book.narrator!,
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.microphone(PhosphorIconsStyle.regular),
+          label: 'Narrator',
+          value: book.narrator!,
+        ),
+      );
     }
 
     if (book.fileSize != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.hardDrive(PhosphorIconsStyle.regular),
-        label: 'File size',
-        value: book.fileSize!,
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.hardDrive(PhosphorIconsStyle.regular),
+          label: 'File size',
+          value: book.fileSize!,
+        ),
+      );
     }
 
     if (book.shelfLocation != null) {
-      rows.add(_MetaRow(
-        icon: PhosphorIcons.mapPin(PhosphorIconsStyle.regular),
-        label: 'Shelf',
-        value: book.shelfLocation!,
-      ));
+      rows.add(
+        _MetaRow(
+          icon: PhosphorIcons.mapPin(PhosphorIconsStyle.regular),
+          label: 'Shelf',
+          value: book.shelfLocation!,
+        ),
+      );
     }
 
     return rows;
@@ -1429,11 +1428,7 @@ class _MetadataRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                icon,
-                size: 18,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+              Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
               const SizedBox(width: AppSpacing.sm),
               SizedBox(
                 width: 88,
@@ -1514,8 +1509,8 @@ class _RatingSummaryRow extends StatelessWidget {
     final theme = Theme.of(context);
     if (reviews.isEmpty) return const SizedBox.shrink();
 
-    final avg = reviews.map((r) => r.rating).reduce((a, b) => a + b) /
-        reviews.length;
+    final avg =
+        reviews.map((r) => r.rating).reduce((a, b) => a + b) / reviews.length;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -1535,11 +1530,7 @@ class _RatingSummaryRow extends StatelessWidget {
                   color: AppColors.primary,
                 ),
               ),
-              RatingDisplay(
-                rating: avg,
-                showValue: false,
-                size: 16,
-              ),
+              RatingDisplay(rating: avg, showValue: false, size: 16),
               const SizedBox(height: 2),
               Text(
                 '${reviews.length} reviews',
@@ -1553,8 +1544,9 @@ class _RatingSummaryRow extends StatelessWidget {
           Expanded(
             child: Column(
               children: [5, 4, 3, 2, 1].map((star) {
-                final count =
-                    reviews.where((r) => r.rating.round() == star).length;
+                final count = reviews
+                    .where((r) => r.rating.round() == star)
+                    .length;
                 final pct = reviews.isEmpty ? 0.0 : count / reviews.length;
                 return _StarBar(star: star, percentage: pct);
               }).toList(),
@@ -1595,10 +1587,10 @@ class _StarBar extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: percentage,
                 minHeight: 6,
-                backgroundColor:
-                    theme.colorScheme.outlineVariant.withValues(alpha: 0.4),
-                valueColor:
-                    const AlwaysStoppedAnimation(AppColors.accent),
+                backgroundColor: theme.colorScheme.outlineVariant.withValues(
+                  alpha: 0.4,
+                ),
+                valueColor: const AlwaysStoppedAnimation(AppColors.accent),
               ),
             ),
           ),
@@ -1743,7 +1735,7 @@ class _SimilarBooksSection extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             physics: const BouncingScrollPhysics(),
             itemCount: books.length,
-            separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
             itemBuilder: (context, index) => SizedBox(
               width: 128,
               child: BookCard(
@@ -1782,83 +1774,85 @@ class _BottomActionBar extends StatelessWidget {
     final isAvailable = _isAvailable(book, selectedFormat);
 
     return Container(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.sm,
-        AppSpacing.lg,
-        bottomPadding + AppSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, -4),
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
+            bottomPadding + AppSpacing.sm,
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          // Availability info column
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.06),
+                blurRadius: 12,
+                offset: const Offset(0, -4),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              // Availability info column
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: isAvailable ? AppColors.success : AppColors.warning,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        isAvailable ? 'Available Now' : 'Join Waitlist',
-                        style: AppTypography.labelMedium.copyWith(
-                          color: isAvailable
-                              ? AppColors.success
-                              : AppColors.warning,
-                          fontWeight: FontWeight.w700,
+                    Row(
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: isAvailable
+                                ? AppColors.success
+                                : AppColors.warning,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                        overflow: TextOverflow.ellipsis,
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            isAvailable ? 'Available Now' : 'Join Waitlist',
+                            style: AppTypography.labelMedium.copyWith(
+                              color: isAvailable
+                                  ? AppColors.success
+                                  : AppColors.warning,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      _subtitleText(book, selectedFormat),
+                      style: AppTypography.caption.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  _subtitleText(book, selectedFormat),
-                  style: AppTypography.caption.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              // CTA button
+              AppButton(
+                text: _ctaLabel(selectedFormat, isAvailable),
+                icon: _ctaIcon(selectedFormat),
+                onPressed: isAvailable
+                    ? () => _handlePrimaryAction(context, book, selectedFormat)
+                    : null,
+                isFullWidth: false,
+                size: AppButtonSize.medium,
+                variant: isAvailable
+                    ? AppButtonVariant.primary
+                    : AppButtonVariant.outlined,
+              ),
+            ],
           ),
-          const SizedBox(width: AppSpacing.md),
-          // CTA button
-          AppButton(
-            text: _ctaLabel(selectedFormat, isAvailable),
-            icon: _ctaIcon(selectedFormat),
-            onPressed: isAvailable
-                ? () => _handlePrimaryAction(context, book, selectedFormat)
-                : null,
-            isFullWidth: false,
-            size: AppButtonSize.medium,
-            variant: isAvailable
-                ? AppButtonVariant.primary
-                : AppButtonVariant.outlined,
-          ),
-        ],
-      ),
-    )
+        )
         .animate()
         .fadeIn(delay: 400.ms)
         .slideY(begin: 0.5, end: 0, curve: AppAnimations.decelerate);
@@ -1887,7 +1881,11 @@ class _BottomActionBar extends StatelessWidget {
     }
   }
 
-  void _handlePrimaryAction(BuildContext context, Book book, BookFormat format) {
+  void _handlePrimaryAction(
+    BuildContext context,
+    Book book,
+    BookFormat format,
+  ) {
     switch (format) {
       case BookFormat.physical:
         // TODO: Navigate to borrow flow
@@ -1942,9 +1940,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: AppTypography.titleMedium.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
+      style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w700),
     );
   }
 }

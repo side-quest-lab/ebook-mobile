@@ -184,7 +184,7 @@ class SectionShimmer extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: 4,
-              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
+              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
               itemBuilder: (_, index) => BookCardShimmer(index: index),
             ),
           ),
@@ -213,7 +213,7 @@ class LoadingOverlay extends StatelessWidget {
       children: [
         child,
         if (isLoading)
-          Container(
+          ColoredBox(
             color: Colors.black54,
             child: Center(
               child: Card(
@@ -243,11 +243,7 @@ class PulseLoading extends StatefulWidget {
   final double size;
   final Color? color;
 
-  const PulseLoading({
-    super.key,
-    this.size = 40,
-    this.color,
-  });
+  const PulseLoading({super.key, this.size = 40, this.color});
 
   @override
   State<PulseLoading> createState() => _PulseLoadingState();
@@ -265,9 +261,10 @@ class _PulseLoadingState extends State<PulseLoading>
       duration: const Duration(milliseconds: 1000),
       vsync: this,
     )..repeat(reverse: true);
-    _animation = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _animation = Tween<double>(
+      begin: 0.5,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -279,7 +276,7 @@ class _PulseLoadingState extends State<PulseLoading>
   @override
   Widget build(BuildContext context) {
     final color = widget.color ?? Theme.of(context).colorScheme.primary;
-    
+
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
@@ -288,10 +285,7 @@ class _PulseLoadingState extends State<PulseLoading>
           child: Container(
             width: widget.size,
             height: widget.size,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-            ),
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
         );
       },

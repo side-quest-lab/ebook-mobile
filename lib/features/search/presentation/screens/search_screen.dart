@@ -21,8 +21,12 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
-  List<String> _recentSearches = ['Atomic Habits', 'Science Fiction', 'Cal Newport'];
-  bool _isSearching = false;
+  final List<String> _recentSearches = [
+    'Atomic Habits',
+    'Science Fiction',
+    'Cal Newport',
+  ];
+  final bool _isSearching = false;
 
   @override
   void dispose() {
@@ -34,10 +38,12 @@ class _SearchScreenState extends State<SearchScreen> {
     if (_query.isEmpty) return [];
     final lowerQuery = _query.toLowerCase();
     return [...MockData.featuredBooks, ...MockData.trendingBooks]
-        .where((book) =>
-            book.title.toLowerCase().contains(lowerQuery) ||
-            book.author.toLowerCase().contains(lowerQuery) ||
-            book.categories.any((c) => c.toLowerCase().contains(lowerQuery)))
+        .where(
+          (book) =>
+              book.title.toLowerCase().contains(lowerQuery) ||
+              book.author.toLowerCase().contains(lowerQuery) ||
+              book.categories.any((c) => c.toLowerCase().contains(lowerQuery)),
+        )
         .toList();
   }
 
@@ -130,7 +136,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     _searchController.text = search;
                     setState(() => _query = search);
                   },
-                  onDelete: () => setState(() => _recentSearches.remove(search)),
+                  onDelete: () =>
+                      setState(() => _recentSearches.remove(search)),
                 );
               }).toList(),
             ),
@@ -145,17 +152,22 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          ...['Fiction', 'Self-Improvement', 'Technology', 'Biography', 'History']
-              .asMap()
-              .entries
-              .map((entry) => _PopularSearchItem(
-                    term: entry.value,
-                    index: entry.key + 1,
-                    onTap: () {
-                      _searchController.text = entry.value;
-                      setState(() => _query = entry.value);
-                    },
-                  )),
+          ...[
+            'Fiction',
+            'Self-Improvement',
+            'Technology',
+            'Biography',
+            'History',
+          ].asMap().entries.map(
+            (entry) => _PopularSearchItem(
+              term: entry.value,
+              index: entry.key + 1,
+              onTap: () {
+                _searchController.text = entry.value;
+                setState(() => _query = entry.value);
+              },
+            ),
+          ),
 
           const SizedBox(height: AppSpacing.xl),
 
@@ -210,13 +222,13 @@ class _SearchScreenState extends State<SearchScreen> {
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             itemCount: results.length,
-            separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
+            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
             itemBuilder: (context, index) {
               final book = results[index];
               return BookListTile(
-                book: book,
-                onTap: () => context.push('/books/${book.id}'),
-              )
+                    book: book,
+                    onTap: () => context.push('/books/${book.id}'),
+                  )
                   .animate(delay: Duration(milliseconds: index * 50))
                   .fadeIn()
                   .slideX(begin: 0.1, end: 0);
@@ -306,9 +318,7 @@ class _PopularSearchItem extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.sm),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.sm,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
           child: Row(
             children: [
               Container(
@@ -333,12 +343,7 @@ class _PopularSearchItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(
-                  term,
-                  style: AppTypography.bodyMedium,
-                ),
-              ),
+              Expanded(child: Text(term, style: AppTypography.bodyMedium)),
               Icon(
                 PhosphorIcons.trendUp(PhosphorIconsStyle.regular),
                 size: 18,

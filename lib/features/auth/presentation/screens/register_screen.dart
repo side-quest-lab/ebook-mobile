@@ -23,13 +23,13 @@ class _RegisterScreenState extends State<RegisterScreen>
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  
+
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _acceptTerms = false;
   bool _isLoading = false;
   int _currentStep = 0;
-  
+
   late final AnimationController _stepIndicatorController;
   late final PageController _pageController;
 
@@ -76,12 +76,12 @@ class _RegisterScreenState extends State<RegisterScreen>
 
   void _handleRegister() async {
     if (!_formKey.currentState!.validate() || !_acceptTerms) return;
-    
+
     setState(() => _isLoading = true);
-    
+
     // Simulate registration
     await Future.delayed(const Duration(seconds: 2));
-    
+
     if (mounted) {
       setState(() => _isLoading = false);
       context.go('/interests');
@@ -99,7 +99,7 @@ class _RegisterScreenState extends State<RegisterScreen>
           // Background gradient
           Container(
             height: MediaQuery.of(context).size.height * 0.35,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -111,24 +111,33 @@ class _RegisterScreenState extends State<RegisterScreen>
               ),
             ),
           ),
-          
+
           // Decorative circles
           Positioned(
-            top: -50,
-            right: -50,
-            child: Container(
-              width: 200,
-              height: 200,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.1),
+                top: -50,
+                right: -50,
+                child: Container(
+                  width: 200,
+                  height: 200,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.1),
+                  ),
+                ),
+              )
+              .animate(onPlay: (c) => c.repeat())
+              .scale(
+                duration: 3.seconds,
+                begin: const Offset(0.9, 0.9),
+                end: const Offset(1.1, 1.1),
+              )
+              .then()
+              .scale(
+                duration: 3.seconds,
+                begin: const Offset(1.1, 1.1),
+                end: const Offset(0.9, 0.9),
               ),
-            ),
-          ).animate(onPlay: (c) => c.repeat())
-            .scale(duration: 3.seconds, begin: const Offset(0.9, 0.9), end: const Offset(1.1, 1.1))
-            .then()
-            .scale(duration: 3.seconds, begin: const Offset(1.1, 1.1), end: const Offset(0.9, 0.9)),
-          
+
           // Main content
           SafeArea(
             child: Column(
@@ -139,7 +148,9 @@ class _RegisterScreenState extends State<RegisterScreen>
                   child: Row(
                     children: [
                       AppIconButton(
-                        icon: PhosphorIcons.arrowLeft(PhosphorIconsStyle.regular),
+                        icon: PhosphorIcons.arrowLeft(
+                          PhosphorIconsStyle.regular,
+                        ),
                         onPressed: () {
                           if (_currentStep > 0) {
                             _previousStep();
@@ -227,9 +238,9 @@ class _RegisterScreenState extends State<RegisterScreen>
               fontWeight: FontWeight.w700,
             ),
           ).animate().fadeIn().slideX(begin: -0.1, end: 0),
-          
+
           const SizedBox(height: AppSpacing.xs),
-          
+
           Text(
             'Let\'s start with your basic information',
             style: AppTypography.bodyMedium.copyWith(
@@ -296,9 +307,9 @@ class _RegisterScreenState extends State<RegisterScreen>
               fontWeight: FontWeight.w700,
             ),
           ).animate().fadeIn().slideX(begin: -0.1, end: 0),
-          
+
           const SizedBox(height: AppSpacing.xs),
-          
+
           Text(
             'Set up your login credentials',
             style: AppTypography.bodyMedium.copyWith(
@@ -341,7 +352,8 @@ class _RegisterScreenState extends State<RegisterScreen>
                     ? PhosphorIcons.eye(PhosphorIconsStyle.regular)
                     : PhosphorIcons.eyeSlash(PhosphorIconsStyle.regular),
               ),
-              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -369,8 +381,9 @@ class _RegisterScreenState extends State<RegisterScreen>
                     ? PhosphorIcons.eye(PhosphorIconsStyle.regular)
                     : PhosphorIcons.eyeSlash(PhosphorIconsStyle.regular),
               ),
-              onPressed: () =>
-                  setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
+              onPressed: () => setState(
+                () => _obscureConfirmPassword = !_obscureConfirmPassword,
+              ),
             ),
             validator: (value) {
               if (value != _passwordController.text) {
@@ -419,9 +432,9 @@ class _RegisterScreenState extends State<RegisterScreen>
               fontWeight: FontWeight.w700,
             ),
           ).animate().fadeIn().slideX(begin: -0.1, end: 0),
-          
+
           const SizedBox(height: AppSpacing.xs),
-          
+
           Text(
             'Please review your information before creating your account',
             style: AppTypography.bodyMedium.copyWith(
@@ -435,7 +448,9 @@ class _RegisterScreenState extends State<RegisterScreen>
           Container(
             padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+              color: theme.colorScheme.surfaceContainerHighest.withValues(
+                alpha: 0.5,
+              ),
               borderRadius: BorderRadius.circular(AppRadius.lg),
             ),
             child: Column(
@@ -476,7 +491,8 @@ class _RegisterScreenState extends State<RegisterScreen>
             children: [
               Checkbox(
                 value: _acceptTerms,
-                onChanged: (value) => setState(() => _acceptTerms = value ?? false),
+                onChanged: (value) =>
+                    setState(() => _acceptTerms = value ?? false),
                 activeColor: AppColors.primary,
               ),
               Expanded(
@@ -489,7 +505,7 @@ class _RegisterScreenState extends State<RegisterScreen>
                       const TextSpan(text: 'I agree to the '),
                       TextSpan(
                         text: 'Terms of Service',
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
@@ -498,7 +514,7 @@ class _RegisterScreenState extends State<RegisterScreen>
                       const TextSpan(text: ' and '),
                       TextSpan(
                         text: 'Privacy Policy',
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
@@ -575,11 +591,7 @@ class _RegisterScreenState extends State<RegisterScreen>
             color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
-          child: Icon(
-            icon,
-            color: AppColors.primary,
-            size: 20,
-          ),
+          child: Icon(icon, color: AppColors.primary, size: 20),
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
@@ -616,10 +628,7 @@ class _StepIndicator extends StatelessWidget {
   final int currentStep;
   final int totalSteps;
 
-  const _StepIndicator({
-    required this.currentStep,
-    required this.totalSteps,
-  });
+  const _StepIndicator({required this.currentStep, required this.totalSteps});
 
   @override
   Widget build(BuildContext context) {
@@ -670,7 +679,9 @@ class _StepIndicator extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: AppAnimations.durationNormal,
                     height: 2,
-                    margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.xs,
+                    ),
                     decoration: BoxDecoration(
                       color: isCompleted
                           ? Colors.white
@@ -777,15 +788,12 @@ class _SocialButton extends StatelessWidget {
   final String icon;
   final VoidCallback onPressed;
 
-  const _SocialButton({
-    required this.icon,
-    required this.onPressed,
-  });
+  const _SocialButton({required this.icon, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     return Material(
       color: theme.colorScheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(AppRadius.md),

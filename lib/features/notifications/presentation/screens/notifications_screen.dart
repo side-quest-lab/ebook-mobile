@@ -74,8 +74,7 @@ class NotificationsScreen extends ConsumerWidget {
         loading: () => const _LoadingState(),
         error: (error, _) => _ErrorState(
           message: error.toString(),
-          onRetry: () =>
-              ref.read(notificationsListProvider.notifier).refresh(),
+          onRetry: () => ref.read(notificationsListProvider.notifier).refresh(),
         ),
       ),
     );
@@ -98,8 +97,7 @@ class _NotificationsBody extends ConsumerWidget {
 
     return RefreshIndicator(
       color: AppColors.primary,
-      onRefresh: () =>
-          ref.read(notificationsListProvider.notifier).refresh(),
+      onRefresh: () => ref.read(notificationsListProvider.notifier).refresh(),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
@@ -108,9 +106,8 @@ class _NotificationsBody extends ConsumerWidget {
             child: _FilterChips(
               currentFilter: filter,
               unreadCount: unreadCount,
-              onChanged: (f) => ref
-                  .read(notificationsFilterProvider.notifier)
-                  .setFilter(f),
+              onChanged: (f) =>
+                  ref.read(notificationsFilterProvider.notifier).setFilter(f),
             ).animate().fadeIn(duration: AppAnimations.durationNormal),
           ),
 
@@ -123,23 +120,18 @@ class _NotificationsBody extends ConsumerWidget {
           else
             // Grouped list
             SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, sectionIndex) {
-                  final entries = grouped.entries.toList();
-                  final entry = entries[sectionIndex];
-                  return _NotificationSection(
-                    label: entry.key,
-                    notifications: entry.value,
-                  );
-                },
-                childCount: grouped.length,
-              ),
+              delegate: SliverChildBuilderDelegate((context, sectionIndex) {
+                final entries = grouped.entries.toList();
+                final entry = entries[sectionIndex];
+                return _NotificationSection(
+                  label: entry.key,
+                  notifications: entry.value,
+                );
+              }, childCount: grouped.length),
             ),
 
           // Bottom padding (clears navigation bar)
-          const SliverToBoxAdapter(
-            child: SizedBox(height: AppSpacing.xxl),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
         ],
       ),
     );
@@ -255,16 +247,10 @@ class _NotificationSection extends ConsumerWidget {
     );
   }
 
-  void _handleTap(
-    BuildContext context,
-    WidgetRef ref,
-    AppNotification notif,
-  ) {
+  void _handleTap(BuildContext context, WidgetRef ref, AppNotification notif) {
     // Mark as read on tap
     if (!notif.isRead) {
-      ref
-          .read(notificationsListProvider.notifier)
-          .markAsRead(notif.id);
+      ref.read(notificationsListProvider.notifier).markAsRead(notif.id);
     }
 
     // Navigate based on notification type and actionId
@@ -317,7 +303,7 @@ class _LoadingState extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       itemCount: 8,
-      separatorBuilder: (_, __) => Divider(
+      separatorBuilder: (_, _) => Divider(
         height: 1,
         indent: AppSpacing.lg + 44 + AppSpacing.md,
         endIndent: AppSpacing.lg,
@@ -444,7 +430,8 @@ class _ErrorState extends StatelessWidget {
             AppButton(
               text: 'Try Again',
               icon: PhosphorIcons.arrowCounterClockwise(
-                  PhosphorIconsStyle.regular),
+                PhosphorIconsStyle.regular,
+              ),
               onPressed: onRetry,
             ),
           ],

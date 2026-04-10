@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
-import 'package:e_book_library/shared/domain/entities/entities.dart' show BookFormat;
+import '../entities/borrow_entity.dart';
+import '../../../../shared/domain/entities/entities.dart' show BookFormat;
 
 /// Borrow repository interface
 abstract class BorrowRepository {
@@ -31,24 +31,16 @@ abstract class BorrowRepository {
   });
 
   /// Renew a borrow
-  Future<Either<String, Borrow>> renewBorrow({
-    required String borrowId,
-  });
+  Future<Either<String, Borrow>> renewBorrow({required String borrowId});
 
   /// Get borrow details by ID
-  Future<Either<String, Borrow>> getBorrowDetails({
-    required String borrowId,
-  });
+  Future<Either<String, Borrow>> getBorrowDetails({required String borrowId});
 
   /// Cancel a reservation/borrow
-  Future<Either<String, void>> cancelBorrow({
-    required String borrowId,
-  });
+  Future<Either<String, void>> cancelBorrow({required String borrowId});
 
   /// Check if user can borrow a specific format
-  Future<Either<String, bool>> canBorrowFormat({
-    required BookFormat format,
-  });
+  Future<Either<String, bool>> canBorrowFormat({required BookFormat format});
 
   /// Get QR code for physical book checkout
   Future<Either<String, String>> generateBorrowQRCode({

@@ -45,132 +45,149 @@ class ProfileScreen extends StatelessWidget {
 
           // Profile header
           SliverToBoxAdapter(
-            child: _ProfileHeader(user: user)
-              .animate()
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+            child: _ProfileHeader(
+              user: user,
+            ).animate().fadeIn().slideY(begin: 0.1, end: 0),
           ),
 
           // Membership card
           SliverToBoxAdapter(
             child: _MembershipCard(tier: user.tier)
-              .animate(delay: const Duration(milliseconds: 100))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                .animate(delay: const Duration(milliseconds: 100))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
           ),
 
           // Quick stats
           SliverToBoxAdapter(
             child: _QuickStats(user: user)
-              .animate(delay: const Duration(milliseconds: 150))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+                .animate(delay: const Duration(milliseconds: 150))
+                .fadeIn()
+                .slideY(begin: 0.1, end: 0),
           ),
 
           // Menu sections
           SliverToBoxAdapter(
-            child: _MenuSection(
-              title: 'Library',
-              items: [
-                _MenuItem(
-                  icon: PhosphorIcons.books(PhosphorIconsStyle.regular),
-                  title: 'My Books',
-                  subtitle: '47 books',
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.arrowUUpLeft(PhosphorIconsStyle.regular),
-                  title: 'My Borrows',
-                  subtitle: 'Active borrows & history',
-                  onTap: () => context.push(AppRoutes.borrowHistory),
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.heart(PhosphorIconsStyle.regular),
-                  title: 'Favorites',
-                  subtitle: '12 books',
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.clockCounterClockwise(PhosphorIconsStyle.regular),
-                  title: 'Reading History',
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.bookmarkSimple(PhosphorIconsStyle.regular),
-                  title: 'Bookmarks',
-                  onTap: () {},
-                ),
-              ],
-            ).animate(delay: const Duration(milliseconds: 200))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+            child:
+                _MenuSection(
+                      title: 'Library',
+                      items: [
+                        _MenuItem(
+                          icon: PhosphorIcons.books(PhosphorIconsStyle.regular),
+                          title: 'My Books',
+                          subtitle: '47 books',
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.arrowUUpLeft(
+                            PhosphorIconsStyle.regular,
+                          ),
+                          title: 'My Borrows',
+                          subtitle: 'Active borrows & history',
+                          onTap: () => context.push(AppRoutes.borrowHistory),
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.heart(PhosphorIconsStyle.regular),
+                          title: 'Favorites',
+                          subtitle: '12 books',
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.clockCounterClockwise(
+                            PhosphorIconsStyle.regular,
+                          ),
+                          title: 'Reading History',
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.bookmarkSimple(
+                            PhosphorIconsStyle.regular,
+                          ),
+                          title: 'Bookmarks',
+                          onTap: () {},
+                        ),
+                      ],
+                    )
+                    .animate(delay: const Duration(milliseconds: 200))
+                    .fadeIn()
+                    .slideY(begin: 0.1, end: 0),
           ),
 
           SliverToBoxAdapter(
-            child: _MenuSection(
-              title: 'Preferences',
-              items: [
-                _MenuItem(
-                  icon: PhosphorIcons.bell(PhosphorIconsStyle.regular),
-                  title: 'Notifications',
-                  trailing: Switch.adaptive(
-                    value: true,
-                    onChanged: (_) {},
-                    activeColor: AppColors.primary,
-                  ),
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.moon(PhosphorIconsStyle.regular),
-                  title: 'Dark Mode',
-                  trailing: Switch.adaptive(
-                    value: false,
-                    onChanged: (_) {},
-                    activeColor: AppColors.primary,
-                  ),
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.translate(PhosphorIconsStyle.regular),
-                  title: 'Language',
-                  subtitle: 'English',
-                  onTap: () {},
-                ),
-              ],
-            ).animate(delay: const Duration(milliseconds: 250))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+            child:
+                _MenuSection(
+                      title: 'Preferences',
+                      items: [
+                        _MenuItem(
+                          icon: PhosphorIcons.bell(PhosphorIconsStyle.regular),
+                          title: 'Notifications',
+                          trailing: Switch.adaptive(
+                            value: true,
+                            onChanged: (_) {},
+                            activeColor: AppColors.primary,
+                          ),
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.moon(PhosphorIconsStyle.regular),
+                          title: 'Dark Mode',
+                          trailing: Switch.adaptive(
+                            value: false,
+                            onChanged: (_) {},
+                            activeColor: AppColors.primary,
+                          ),
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.translate(
+                            PhosphorIconsStyle.regular,
+                          ),
+                          title: 'Language',
+                          subtitle: 'English',
+                          onTap: () {},
+                        ),
+                      ],
+                    )
+                    .animate(delay: const Duration(milliseconds: 250))
+                    .fadeIn()
+                    .slideY(begin: 0.1, end: 0),
           ),
 
           SliverToBoxAdapter(
-            child: _MenuSection(
-              title: 'Support',
-              items: [
-                _MenuItem(
-                  icon: PhosphorIcons.question(PhosphorIconsStyle.regular),
-                  title: 'Help Center',
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.chatCircle(PhosphorIconsStyle.regular),
-                  title: 'Contact Us',
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.star(PhosphorIconsStyle.regular),
-                  title: 'Rate App',
-                  onTap: () {},
-                ),
-                _MenuItem(
-                  icon: PhosphorIcons.info(PhosphorIconsStyle.regular),
-                  title: 'About',
-                  subtitle: 'Version 1.0.0',
-                  onTap: () {},
-                ),
-              ],
-            ).animate(delay: const Duration(milliseconds: 300))
-              .fadeIn()
-              .slideY(begin: 0.1, end: 0),
+            child:
+                _MenuSection(
+                      title: 'Support',
+                      items: [
+                        _MenuItem(
+                          icon: PhosphorIcons.question(
+                            PhosphorIconsStyle.regular,
+                          ),
+                          title: 'Help Center',
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.chatCircle(
+                            PhosphorIconsStyle.regular,
+                          ),
+                          title: 'Contact Us',
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.star(PhosphorIconsStyle.regular),
+                          title: 'Rate App',
+                          onTap: () {},
+                        ),
+                        _MenuItem(
+                          icon: PhosphorIcons.info(PhosphorIconsStyle.regular),
+                          title: 'About',
+                          subtitle: 'Version 1.0.0',
+                          onTap: () {},
+                        ),
+                      ],
+                    )
+                    .animate(delay: const Duration(milliseconds: 300))
+                    .fadeIn()
+                    .slideY(begin: 0.1, end: 0),
           ),
 
           // Sign out button
@@ -183,14 +200,11 @@ class ProfileScreen extends StatelessWidget {
                 onPressed: () => _showSignOutDialog(context),
                 isFullWidth: true,
               ),
-            ).animate(delay: const Duration(milliseconds: 350))
-              .fadeIn(),
+            ).animate(delay: const Duration(milliseconds: 350)).fadeIn(),
           ),
 
           // Bottom padding
-          const SliverToBoxAdapter(
-            child: SizedBox(height: 100),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 100)),
         ],
       ),
     );
@@ -216,7 +230,7 @@ class ProfileScreen extends StatelessWidget {
               Navigator.pop(context);
               // Handle sign out
             },
-            child: Text(
+            child: const Text(
               'Sign Out',
               style: TextStyle(color: AppColors.error),
             ),
@@ -264,7 +278,7 @@ class _ProfileHeader extends StatelessWidget {
                       child: Image.network(
                         user.avatarUrl!,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _buildInitials(user),
+                        errorBuilder: (_, _, _) => _buildInitials(user),
                       ),
                     )
                   : _buildInitials(user),
@@ -348,7 +362,8 @@ class _MembershipCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPremium = tier == MembershipTier.premium || tier == MembershipTier.vip;
+    final isPremium =
+        tier == MembershipTier.premium || tier == MembershipTier.vip;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -358,13 +373,12 @@ class _MembershipCard extends StatelessWidget {
             ? const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFFFD700),
-                  Color(0xFFFFA500),
-                ],
+                colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
               )
             : null,
-        color: isPremium ? null : Theme.of(context).colorScheme.surfaceContainerLow,
+        color: isPremium
+            ? null
+            : Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: isPremium
             ? [
@@ -491,10 +505,7 @@ class _QuickStatItem extends StatelessWidget {
   final String value;
   final String label;
 
-  const _QuickStatItem({
-    required this.value,
-    required this.label,
-  });
+  const _QuickStatItem({required this.value, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -531,10 +542,7 @@ class _MenuSection extends StatelessWidget {
   final String title;
   final List<_MenuItem> items;
 
-  const _MenuSection({
-    required this.title,
-    required this.items,
-  });
+  const _MenuSection({required this.title, required this.items});
 
   @override
   Widget build(BuildContext context) {
@@ -574,7 +582,9 @@ class _MenuSection extends StatelessWidget {
                       Divider(
                         height: 1,
                         indent: 56,
-                        color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                        color: theme.colorScheme.outlineVariant.withValues(
+                          alpha: 0.5,
+                        ),
                       ),
                   ],
                 );
@@ -625,11 +635,7 @@ class _MenuItem extends StatelessWidget {
                   color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
-                child: Icon(
-                  icon,
-                  color: AppColors.primary,
-                  size: 20,
-                ),
+                child: Icon(icon, color: AppColors.primary, size: 20),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

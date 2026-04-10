@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
+import '../entities/notification_entity.dart';
 
 /// Contract for the notifications data source
 abstract class NotificationsRepository {

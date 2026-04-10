@@ -12,37 +12,38 @@ class InterestSelectionScreen extends StatefulWidget {
   const InterestSelectionScreen({super.key});
 
   @override
-  State<InterestSelectionScreen> createState() => _InterestSelectionScreenState();
+  State<InterestSelectionScreen> createState() =>
+      _InterestSelectionScreenState();
 }
 
 class _InterestSelectionScreenState extends State<InterestSelectionScreen>
     with SingleTickerProviderStateMixin {
   final Set<String> _selectedInterests = {};
   bool _isLoading = false;
-  
+
   late final AnimationController _confettiController;
 
   final List<_InterestItem> _interests = [
-    _InterestItem('fiction', 'Fiction', '📚', AppColors.primary),
-    _InterestItem('mystery', 'Mystery', '🔍', Colors.purple),
-    _InterestItem('romance', 'Romance', '💕', Colors.pink),
-    _InterestItem('scifi', 'Sci-Fi', '🚀', Colors.indigo),
-    _InterestItem('fantasy', 'Fantasy', '🐉', Colors.deepPurple),
-    _InterestItem('thriller', 'Thriller', '😱', Colors.red),
-    _InterestItem('history', 'History', '🏛️', Colors.brown),
-    _InterestItem('biography', 'Biography', '👤', Colors.teal),
-    _InterestItem('selfhelp', 'Self-Help', '💪', Colors.orange),
-    _InterestItem('business', 'Business', '💼', Colors.blueGrey),
-    _InterestItem('science', 'Science', '🔬', Colors.blue),
-    _InterestItem('philosophy', 'Philosophy', '🤔', Colors.cyan),
-    _InterestItem('poetry', 'Poetry', '📝', Colors.amber),
-    _InterestItem('art', 'Art & Design', '🎨', Colors.deepOrange),
-    _InterestItem('cooking', 'Cooking', '🍳', Colors.green),
-    _InterestItem('travel', 'Travel', '✈️', Colors.lightBlue),
-    _InterestItem('health', 'Health', '🏃', Colors.lime),
-    _InterestItem('technology', 'Technology', '💻', Colors.grey),
+    const _InterestItem('fiction', 'Fiction', '📚', AppColors.primary),
+    const _InterestItem('mystery', 'Mystery', '🔍', Colors.purple),
+    const _InterestItem('romance', 'Romance', '💕', Colors.pink),
+    const _InterestItem('scifi', 'Sci-Fi', '🚀', Colors.indigo),
+    const _InterestItem('fantasy', 'Fantasy', '🐉', Colors.deepPurple),
+    const _InterestItem('thriller', 'Thriller', '😱', Colors.red),
+    const _InterestItem('history', 'History', '🏛️', Colors.brown),
+    const _InterestItem('biography', 'Biography', '👤', Colors.teal),
+    const _InterestItem('selfhelp', 'Self-Help', '💪', Colors.orange),
+    const _InterestItem('business', 'Business', '💼', Colors.blueGrey),
+    const _InterestItem('science', 'Science', '🔬', Colors.blue),
+    const _InterestItem('philosophy', 'Philosophy', '🤔', Colors.cyan),
+    const _InterestItem('poetry', 'Poetry', '📝', Colors.amber),
+    const _InterestItem('art', 'Art & Design', '🎨', Colors.deepOrange),
+    const _InterestItem('cooking', 'Cooking', '🍳', Colors.green),
+    const _InterestItem('travel', 'Travel', '✈️', Colors.lightBlue),
+    const _InterestItem('health', 'Health', '🏃', Colors.lime),
+    const _InterestItem('technology', 'Technology', '💻', Colors.grey),
     _InterestItem('kids', 'Kids', '🧒', Colors.yellow.shade700),
-    _InterestItem('comics', 'Comics', '💬', Colors.redAccent),
+    const _InterestItem('comics', 'Comics', '💬', Colors.redAccent),
   ];
 
   @override
@@ -130,24 +131,24 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
 
                   // Animated icon
                   Container(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      gradient: AppColors.primaryGradient,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.3),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        decoration: BoxDecoration(
+                          gradient: AppColors.primaryGradient,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.primary.withValues(alpha: 0.3),
+                              blurRadius: 20,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Icon(
-                      PhosphorIcons.heartStraight(PhosphorIconsStyle.fill),
-                      color: Colors.white,
-                      size: 40,
-                    ),
-                  )
+                        child: Icon(
+                          PhosphorIcons.heartStraight(PhosphorIconsStyle.fill),
+                          color: Colors.white,
+                          size: 40,
+                        ),
+                      )
                       .animate(onPlay: (c) => c.repeat(reverse: true))
                       .scale(
                         duration: 2.seconds,
@@ -200,8 +201,12 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
                       children: [
                         Icon(
                           _selectedInterests.length >= 3
-                              ? PhosphorIcons.checkCircle(PhosphorIconsStyle.fill)
-                              : PhosphorIcons.circle(PhosphorIconsStyle.regular),
+                              ? PhosphorIcons.checkCircle(
+                                  PhosphorIconsStyle.fill,
+                                )
+                              : PhosphorIcons.circle(
+                                  PhosphorIconsStyle.regular,
+                                ),
                           size: 18,
                           color: _selectedInterests.length >= 3
                               ? AppColors.success
@@ -240,13 +245,16 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
                   final isSelected = _selectedInterests.contains(interest.id);
 
                   return _InterestChip(
-                    interest: interest,
-                    isSelected: isSelected,
-                    onTap: () => _toggleInterest(interest.id),
-                  )
+                        interest: interest,
+                        isSelected: isSelected,
+                        onTap: () => _toggleInterest(interest.id),
+                      )
                       .animate(delay: (50 * index).ms)
                       .fadeIn()
-                      .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1));
+                      .scale(
+                        begin: const Offset(0.8, 0.8),
+                        end: const Offset(1, 1),
+                      );
                 },
               ),
             ),
@@ -377,9 +385,7 @@ class _InterestChip extends StatelessWidget {
               duration: AppAnimations.durationFast,
               child: Text(
                 interest.emoji,
-                style: TextStyle(
-                  fontSize: isSelected ? 24 : 20,
-                ),
+                style: TextStyle(fontSize: isSelected ? 24 : 20),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -403,14 +409,14 @@ class _InterestChip extends StatelessWidget {
             if (isSelected) ...[
               const SizedBox(width: AppSpacing.xs),
               SizedBox(
-                width: 18,
-                height: 18,
-                child: Icon(
-                  PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
-                  color: interest.color,
-                  size: 18,
-                ),
-              )
+                    width: 18,
+                    height: 18,
+                    child: Icon(
+                      PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
+                      color: interest.color,
+                      size: 18,
+                    ),
+                  )
                   .animate()
                   .scale(begin: const Offset(0, 0), end: const Offset(1, 1))
                   .fadeIn(),

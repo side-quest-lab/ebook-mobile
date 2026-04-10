@@ -33,7 +33,8 @@ class BorrowConfirmationDialog extends ConsumerStatefulWidget {
       _BorrowConfirmationDialogState();
 
   /// Show the dialog and return true if confirmed
-  static Future<bool?> show(BuildContext context, {
+  static Future<bool?> show(
+    BuildContext context, {
     required Book book,
     required BookFormat format,
   }) {
@@ -41,10 +42,8 @@ class BorrowConfirmationDialog extends ConsumerStatefulWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => BorrowConfirmationDialog(
-        book: book,
-        selectedFormat: format,
-      ),
+      builder: (context) =>
+          BorrowConfirmationDialog(book: book, selectedFormat: format),
     );
   }
 }
@@ -61,7 +60,7 @@ class _BorrowConfirmationDialogState
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.vertical(
+        borderRadius: const BorderRadius.vertical(
           top: Radius.circular(AppRadius.xl),
         ),
       ),
@@ -71,14 +70,16 @@ class _BorrowConfirmationDialogState
           children: [
             // Handle bar
             Container(
-              margin: EdgeInsets.only(
+              margin: const EdgeInsets.only(
                 top: AppSpacing.sm,
                 bottom: AppSpacing.md,
               ),
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+                color: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.4,
+                ),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -86,9 +87,7 @@ class _BorrowConfirmationDialogState
             // Content
             Flexible(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.lg,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -101,7 +100,7 @@ class _BorrowConfirmationDialogState
                           color: AppColors.success,
                           size: 24,
                         ),
-                        SizedBox(width: AppSpacing.sm),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           'Confirm Borrow',
                           style: AppTypography.headlineSmall.copyWith(
@@ -110,19 +109,19 @@ class _BorrowConfirmationDialogState
                         ),
                       ],
                     ),
-                    SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.lg),
 
                     // Book preview card
                     _BookPreviewCard(book: widget.book),
-                    SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.lg),
 
                     // Format badge
                     _FormatBadge(format: widget.selectedFormat),
-                    SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.lg),
 
                     // Due date
                     _DueDateCard(format: widget.selectedFormat),
-                    SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.lg),
 
                     // Borrow limits check
                     BorrowLimitsCheck(
@@ -133,7 +132,7 @@ class _BorrowConfirmationDialogState
                         setState(() {});
                       },
                     ),
-                    SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.xl),
                   ],
                 ),
               ),
@@ -141,16 +140,12 @@ class _BorrowConfirmationDialogState
 
             // Action buttons
             Container(
-              padding: EdgeInsets.all(AppSpacing.lg).copyWith(
-                bottom: bottomPadding + AppSpacing.md,
-              ),
+              padding: const EdgeInsets.all(
+                AppSpacing.lg,
+              ).copyWith(bottom: bottomPadding + AppSpacing.md),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
-                border: Border(
-                  top: BorderSide(
-                    color: theme.dividerColor,
-                  ),
-                ),
+                border: Border(top: BorderSide(color: theme.dividerColor)),
               ),
               child: Column(
                 children: [
@@ -161,13 +156,15 @@ class _BorrowConfirmationDialogState
                     isLoading: _isLoading,
                     onPressed: _isLoading ? null : _handleConfirm,
                   ),
-                  SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.sm),
 
                   // Cancel
                   AppButton(
                     text: 'Cancel',
                     variant: AppButtonVariant.ghost,
-                    onPressed: _isLoading ? null : () => Navigator.pop(context, false),
+                    onPressed: _isLoading
+                        ? null
+                        : () => Navigator.pop(context, false),
                   ),
                 ],
               ),
@@ -195,10 +192,9 @@ class _BorrowConfirmationDialogState
     setState(() => _isLoading = true);
 
     try {
-      await ref.read(borrowBookControllerProvider.notifier).borrowBook(
-            bookId: widget.book.id,
-            format: widget.selectedFormat,
-          );
+      await ref
+          .read(borrowBookControllerProvider.notifier)
+          .borrowBook(bookId: widget.book.id, format: widget.selectedFormat);
 
       if (mounted) {
         // Close the dialog first
@@ -273,10 +269,9 @@ class _BorrowConfirmationDialogState
         }
       },
       loading: () {},
-      error: (_, __) {},
+      error: (_, _) {},
     );
   }
-
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -293,7 +288,7 @@ class _BookPreviewCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppRadius.md),
@@ -308,12 +303,12 @@ class _BookPreviewCard extends StatelessWidget {
               width: 60,
               height: 90,
               fit: BoxFit.cover,
-              placeholder: (_, __) => Container(
+              placeholder: (_, _) => Container(
                 width: 60,
                 height: 90,
                 color: AppColors.primary.withValues(alpha: 0.2),
               ),
-              errorWidget: (_, __, ___) => Container(
+              errorWidget: (_, _, _) => Container(
                 width: 60,
                 height: 90,
                 color: AppColors.primary,
@@ -324,7 +319,7 @@ class _BookPreviewCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.md),
 
           // Details
           Expanded(
@@ -339,7 +334,7 @@ class _BookPreviewCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   book.author,
                   style: AppTypography.bodyMedium.copyWith(
@@ -348,7 +343,7 @@ class _BookPreviewCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.xs),
                 Row(
                   children: [
                     Icon(
@@ -356,14 +351,14 @@ class _BookPreviewCard extends StatelessWidget {
                       size: 14,
                       color: AppColors.accent,
                     ),
-                    SizedBox(width: 4),
+                    const SizedBox(width: 4),
                     Text(
                       book.rating.toStringAsFixed(1),
                       style: AppTypography.bodySmall.copyWith(
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: AppSpacing.sm),
                     Container(
                       width: 3,
                       height: 3,
@@ -372,7 +367,7 @@ class _BookPreviewCard extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                     ),
-                    SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: AppSpacing.sm),
                     Text(
                       book.publishYear?.toString() ?? 'N/A',
                       style: AppTypography.bodySmall.copyWith(
@@ -400,26 +395,20 @@ class _FormatBadge extends StatelessWidget {
     final config = _getFormatConfig(format);
 
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(
         color: config.color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        border: Border.all(
-          color: config.color.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: config.color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            config.icon,
-            size: 18,
-            color: config.color,
-          ),
-          SizedBox(width: AppSpacing.sm),
+          Icon(config.icon, size: 18, color: config.color),
+          const SizedBox(width: AppSpacing.sm),
           Text(
             config.label,
             style: AppTypography.labelLarge.copyWith(
@@ -467,11 +456,7 @@ class _FormatConfig {
   final IconData icon;
   final Color color;
 
-  _FormatConfig({
-    required this.label,
-    required this.icon,
-    required this.color,
-  });
+  _FormatConfig({required this.label, required this.icon, required this.color});
 }
 
 class _DueDateCard extends StatelessWidget {
@@ -486,13 +471,11 @@ class _DueDateCard extends StatelessWidget {
     final formatter = DateFormat('MMM dd, yyyy');
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: AppColors.info.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(
-          color: AppColors.info.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: AppColors.info.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -504,7 +487,7 @@ class _DueDateCard extends StatelessWidget {
                 size: 18,
                 color: AppColors.info,
               ),
-              SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: AppSpacing.sm),
               Text(
                 'Due Date',
                 style: AppTypography.labelLarge.copyWith(
@@ -514,21 +497,21 @@ class _DueDateCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             formatter.format(dueDate),
             style: AppTypography.titleMedium.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: AppSpacing.xs),
           Text(
             '14 days from today',
             style: AppTypography.bodySmall.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               Icon(
@@ -536,7 +519,7 @@ class _DueDateCard extends StatelessWidget {
                 size: 14,
                 color: AppColors.warning,
               ),
-              SizedBox(width: AppSpacing.xs),
+              const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
                   'Late fees may apply after due date',
@@ -593,10 +576,8 @@ class BorrowLimitsCheck extends ConsumerWidget {
               : limits.maxDigitalBooks,
         );
       },
-      loading: () => Center(
-        child: CircularProgressIndicator(),
-      ),
-      error: (_, __) => SizedBox.shrink(),
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, _) => const SizedBox.shrink(),
     );
   }
 }
@@ -605,23 +586,18 @@ class _BorrowLimitsInfo extends StatelessWidget {
   final int remaining;
   final int max;
 
-  const _BorrowLimitsInfo({
-    required this.remaining,
-    required this.max,
-  });
+  const _BorrowLimitsInfo({required this.remaining, required this.max});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: AppColors.success.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(
-          color: AppColors.success.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: AppColors.success.withValues(alpha: 0.2)),
       ),
       child: Row(
         children: [
@@ -630,7 +606,7 @@ class _BorrowLimitsInfo extends StatelessWidget {
             color: AppColors.success,
             size: 20,
           ),
-          SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
               '$remaining of $max ${remaining == 1 ? "borrow" : "borrows"} remaining',
@@ -662,13 +638,11 @@ class _LimitReachedWarning extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(
-          color: AppColors.warning.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -680,7 +654,7 @@ class _LimitReachedWarning extends StatelessWidget {
                 color: AppColors.warning,
                 size: 20,
               ),
-              SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: AppSpacing.sm),
               Text(
                 'Borrow Limit Reached',
                 style: AppTypography.labelLarge.copyWith(
@@ -690,7 +664,7 @@ class _LimitReachedWarning extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             tier == MembershipTier.free
                 ? 'Upgrade to Premium for more borrows'
@@ -700,7 +674,7 @@ class _LimitReachedWarning extends StatelessWidget {
             ),
           ),
           if (tier == MembershipTier.free) ...[
-            SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.sm),
             AppButton(
               text: 'Upgrade to Premium',
               variant: AppButtonVariant.accent,
@@ -752,7 +726,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
               Expanded(
                 child: Center(
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.all(AppSpacing.xl),
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -770,7 +744,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
                             color: AppColors.success,
                           ),
                         ),
-                        SizedBox(height: AppSpacing.xl),
+                        const SizedBox(height: AppSpacing.xl),
 
                         // Success message
                         Text(
@@ -779,7 +753,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        SizedBox(height: AppSpacing.sm),
+                        const SizedBox(height: AppSpacing.sm),
 
                         Text(
                           _getSuccessMessage(),
@@ -788,7 +762,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: AppSpacing.xl),
+                        const SizedBox(height: AppSpacing.xl),
 
                         // Format-specific action
                         _buildFormatAction(context),
@@ -800,7 +774,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
 
               // Bottom action
               Container(
-                padding: EdgeInsets.all(AppSpacing.lg).copyWith(
+                padding: const EdgeInsets.all(AppSpacing.lg).copyWith(
                   bottom: MediaQuery.of(context).padding.bottom + AppSpacing.md,
                 ),
                 child: AppButton(
@@ -844,9 +818,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
             // Close the success screen and navigate to reader
             Navigator.of(context).pop();
             // Use the root navigator to ensure GoRouter works correctly
-            context.go(
-              AppRoutes.reader.replaceFirst(':id', borrow.bookId),
-            );
+            context.go(AppRoutes.reader.replaceFirst(':id', borrow.bookId));
           },
         );
       case BookFormat.audiobook:
@@ -856,9 +828,7 @@ class _BorrowSuccessScreen extends StatelessWidget {
             // Close the success screen and navigate to audio player
             Navigator.of(context).pop();
             // Use the root navigator to ensure GoRouter works correctly
-            context.go(
-              AppRoutes.audio.replaceFirst(':id', borrow.bookId),
-            );
+            context.go(AppRoutes.audio.replaceFirst(':id', borrow.bookId));
           },
         );
     }
@@ -875,7 +845,7 @@ class _QRCodeSection extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.lg),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -889,7 +859,7 @@ class _QRCodeSection extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.md),
 
           // QR Code placeholder
           Container(
@@ -902,12 +872,12 @@ class _QRCodeSection extends StatelessWidget {
             child: qrCodeUrl != null
                 ? Image.network(
                     qrCodeUrl!,
-                    errorBuilder: (_, __, ___) => _buildQRPlaceholder(),
+                    errorBuilder: (_, _, _) => _buildQRPlaceholder(),
                   )
                 : _buildQRPlaceholder(),
           ),
 
-          SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.md),
           Text(
             'Scan at library desk',
             style: AppTypography.bodySmall.copyWith(
@@ -929,12 +899,10 @@ class _QRCodeSection extends StatelessWidget {
             size: 80,
             color: AppColors.grey600,
           ),
-          SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             'QR Code',
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.grey600,
-            ),
+            style: AppTypography.bodySmall.copyWith(color: AppColors.grey600),
           ),
         ],
       ),
@@ -960,12 +928,10 @@ class _ReaderActionSection extends StatelessWidget {
           icon: PhosphorIcons.bookOpenText(PhosphorIconsStyle.regular),
           onPressed: onOpenReader,
         ),
-        SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.md),
         Text(
           'Available until ${DateFormat('MMM dd').format(borrow.dueDate)}',
-          style: AppTypography.bodySmall.copyWith(
-            color: AppColors.grey600,
-          ),
+          style: AppTypography.bodySmall.copyWith(color: AppColors.grey600),
         ),
       ],
     );
@@ -999,19 +965,17 @@ class _PlayerActionSection extends StatelessWidget {
             color: AppColors.audioBook,
           ),
         ),
-        SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.lg),
 
         AppButton(
           text: 'Start Listening',
           icon: PhosphorIcons.play(PhosphorIconsStyle.fill),
           onPressed: onStartListening,
         ),
-        SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.md),
         Text(
           'Available until ${DateFormat('MMM dd').format(borrow.dueDate)}',
-          style: AppTypography.bodySmall.copyWith(
-            color: AppColors.grey600,
-          ),
+          style: AppTypography.bodySmall.copyWith(color: AppColors.grey600),
         ),
       ],
     );
