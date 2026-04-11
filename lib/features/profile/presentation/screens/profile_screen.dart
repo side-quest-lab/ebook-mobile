@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../shared/domain/entities/entities.dart';
 import '../../../../shared/data/models/mock_data.dart';

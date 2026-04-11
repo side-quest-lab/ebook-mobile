@@ -6,7 +6,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/animations/animation_constants.dart';
-import '../../../../shared/domain/entities/entities.dart';
 import '../../../../shared/data/models/mock_data.dart';
 import '../../../../shared/presentation/widgets/widgets.dart';
 

@@ -7,9 +7,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
 import '../../../../shared/presentation/widgets/widgets.dart';
-import '../../domain/entities/borrow_entity.dart';
 import '../providers/borrow_providers.dart';
 
 /// Screen displaying user's borrow history and active borrows
