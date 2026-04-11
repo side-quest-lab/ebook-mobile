@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import '../models/notification_model.dart';
-import '../../domain/entities/notification_entity.dart';
-import '../../domain/repositories/notifications_repository.dart';
+import 'package:e_book_library/features/notifications/data/models/notification_model.dart';
+import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
+import 'package:e_book_library/features/notifications/domain/repositories/notifications_repository.dart';
 
 /// Mock implementation — replace with API calls in production
 class NotificationsRepositoryImpl implements NotificationsRepository {

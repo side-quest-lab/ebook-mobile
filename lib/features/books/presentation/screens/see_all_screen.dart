@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/domain/entities/entities.dart';
-import '../../../../shared/data/models/mock_data.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
 /// See all screen for various book collections
 class SeeAllScreen extends StatefulWidget {

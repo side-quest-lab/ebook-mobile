@@ -4,16 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
-import '../../domain/entities/notification_entity.dart';
-import '../providers/notifications_provider.dart';
-import '../widgets/notification_item.dart';
-import '../widgets/notification_empty_state.dart';
+import 'package:e_book_library/core/router/app_router.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
+import 'package:e_book_library/features/notifications/presentation/providers/notifications_provider.dart';
+import 'package:e_book_library/features/notifications/presentation/widgets/notification_item.dart';
+import 'package:e_book_library/features/notifications/presentation/widgets/notification_empty_state.dart';
 
 /// Full-page notifications screen
 class NotificationsScreen extends ConsumerWidget {

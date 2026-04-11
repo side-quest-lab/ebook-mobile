@@ -1,4 +1,4 @@
-import '../../domain/entities/notification_entity.dart';
+import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
 
 /// Data model — extends the domain entity with serialisation helpers.
 /// When the real API is added, add fromJson / toJson here.

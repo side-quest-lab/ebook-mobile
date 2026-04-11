@@ -1,4 +1,4 @@
-import '../../domain/entities/entities.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
 
 class MockData {
   MockData._();

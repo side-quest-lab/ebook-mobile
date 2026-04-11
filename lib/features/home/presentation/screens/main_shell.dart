@@ -3,18 +3,18 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
-import '../../../../shared/domain/entities/entities.dart';
-import '../../../../shared/data/models/mock_data.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
-import '../../../library/presentation/screens/library_screen.dart';
-import '../../../notifications/presentation/providers/notifications_provider.dart';
-import '../../../scanner/presentation/screens/scanner_screen.dart';
-import '../../../stats/presentation/screens/stats_screen.dart';
-import '../../../profile/presentation/screens/profile_screen.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/features/library/presentation/screens/library_screen.dart';
+import 'package:e_book_library/features/notifications/presentation/providers/notifications_provider.dart';
+import 'package:e_book_library/features/scanner/presentation/screens/scanner_screen.dart';
+import 'package:e_book_library/features/stats/presentation/screens/stats_screen.dart';
+import 'package:e_book_library/features/profile/presentation/screens/profile_screen.dart';
 
 /// Main shell with bottom navigation
 class MainShell extends StatefulWidget {

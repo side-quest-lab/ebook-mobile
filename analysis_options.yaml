@@ -35,7 +35,6 @@ linter:
     - avoid_unnecessary_containers
     - prefer_single_quotes
     - require_trailing_commas
-    - prefer_relative_imports
 
     # Flutter-specific
     - use_key_in_widget_constructors
@@ -62,7 +61,6 @@ linter:
     - test_types_in_equals
     - throw_in_finally
     - unnecessary_statements
-    - unsafe_html
     - valid_regexps
 
 # Additional information about this file can be found at

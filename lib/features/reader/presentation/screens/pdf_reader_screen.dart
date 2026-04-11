@@ -4,11 +4,11 @@ import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'dart:io';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/domain/entities/entities.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
 /// PDF Reader Screen
 ///

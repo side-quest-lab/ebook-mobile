@@ -4,11 +4,12 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
-import '../providers/borrow_providers.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/features/borrow/presentation/providers/borrow_providers.dart';
+import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
 
 /// Screen displaying user's borrow history and active borrows
 class BorrowHistoryScreen extends ConsumerStatefulWidget {
@@ -37,8 +38,6 @@ class _BorrowHistoryScreenState extends ConsumerState<BorrowHistoryScreen>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return TransparentStatusBarScaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
@@ -171,7 +170,7 @@ class _HistoryBorrowsTab extends ConsumerWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _BorrowCard extends StatelessWidget {
-  final borrow;
+  final Borrow borrow;
   final bool isHistory;
   final VoidCallback onTap;
 
@@ -451,7 +450,7 @@ class _BorrowCard extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _BorrowDetailsSheet extends StatelessWidget {
-  final borrow;
+  final Borrow borrow;
 
   const _BorrowDetailsSheet({required this.borrow});
 

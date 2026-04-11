@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../../core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
 
 /// Shimmer loading placeholder for book cards
 class BookCardShimmer extends StatelessWidget {

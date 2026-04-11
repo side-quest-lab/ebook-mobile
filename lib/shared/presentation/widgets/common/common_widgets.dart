@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/animations/animation_constants.dart';
 
 class EmptyState extends StatelessWidget {
   final IconData icon;
@@ -530,7 +530,6 @@ class AnimatedProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final progressColor = color ?? AppColors.primary;
     final bgColor = backgroundColor ?? progressColor.withValues(alpha: 0.2);
     final radius = borderRadius ?? BorderRadius.circular(height / 2);

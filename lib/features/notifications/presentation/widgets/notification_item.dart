@@ -3,11 +3,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:intl/intl.dart';
-import '../../../../../core/theme/app_colors.dart';
-import '../../../../../core/theme/app_spacing.dart';
-import '../../../../../core/theme/app_typography.dart';
-import '../../../../../core/animations/animation_constants.dart';
-import '../../domain/entities/notification_entity.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
 
 /// Swipeable notification row with type icon, unread dot, and dismiss action
 class NotificationItem extends StatelessWidget {

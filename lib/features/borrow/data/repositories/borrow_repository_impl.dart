@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import '../../domain/entities/borrow_entity.dart';
-import '../../domain/repositories/borrow_repository.dart';
-import '../../../../shared/domain/entities/entities.dart' show BookFormat;
+import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
+import 'package:e_book_library/features/borrow/domain/repositories/borrow_repository.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart' show BookFormat;
 
 /// Mock implementation of BorrowRepository
 /// Replace with actual API implementation in production

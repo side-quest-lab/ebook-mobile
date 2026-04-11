@@ -1,8 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../domain/entities/borrow_entity.dart';
-import '../../domain/repositories/borrow_repository.dart';
-import '../../data/repositories/borrow_repository_impl.dart';
-import '../../../../shared/domain/entities/entities.dart' show BookFormat;
+import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
+import 'package:e_book_library/features/borrow/domain/repositories/borrow_repository.dart';
+import 'package:e_book_library/features/borrow/data/repositories/borrow_repository_impl.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart' show BookFormat;
 
 part 'borrow_providers.g.dart';
 

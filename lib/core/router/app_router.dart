@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../features/auth/presentation/screens/splash_screen.dart';
-import '../../features/auth/presentation/screens/onboarding_screen.dart';
-import '../../features/auth/presentation/screens/login_screen.dart';
-import '../../features/auth/presentation/screens/register_screen.dart';
-import '../../features/auth/presentation/screens/interest_selection_screen.dart';
-import '../../features/home/presentation/screens/main_shell.dart';
-import '../../features/search/presentation/screens/search_screen.dart';
-import '../../features/books/presentation/screens/book_detail_screen.dart';
-import '../../features/books/presentation/screens/listen_book_screen.dart';
-import '../../features/reader/presentation/screens/pdf_reader_screen.dart';
-import '../../features/borrow/presentation/screens/borrow_history_screen.dart';
-import '../../features/notifications/presentation/screens/notifications_screen.dart';
-import '../../features/books/presentation/screens/see_all_screen.dart';
-import '../../shared/data/models/mock_data.dart';
+import 'package:e_book_library/features/auth/presentation/screens/splash_screen.dart';
+import 'package:e_book_library/features/auth/presentation/screens/onboarding_screen.dart';
+import 'package:e_book_library/features/auth/presentation/screens/login_screen.dart';
+import 'package:e_book_library/features/auth/presentation/screens/register_screen.dart';
+import 'package:e_book_library/features/auth/presentation/screens/interest_selection_screen.dart';
+import 'package:e_book_library/features/home/presentation/screens/main_shell.dart';
+import 'package:e_book_library/features/search/presentation/screens/search_screen.dart';
+import 'package:e_book_library/features/books/presentation/screens/book_detail_screen.dart';
+import 'package:e_book_library/features/books/presentation/screens/listen_book_screen.dart';
+import 'package:e_book_library/features/reader/presentation/screens/pdf_reader_screen.dart';
+import 'package:e_book_library/features/borrow/presentation/screens/borrow_history_screen.dart';
+import 'package:e_book_library/features/notifications/presentation/screens/notifications_screen.dart';
+import 'package:e_book_library/features/books/presentation/screens/see_all_screen.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
 
 part 'app_router.g.dart';
 

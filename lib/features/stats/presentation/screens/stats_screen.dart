@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
-import '../../../../shared/data/models/mock_data.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
 /// Reading statistics screen with animated charts
 class StatsScreen extends StatefulWidget {
@@ -230,7 +230,6 @@ class _StreakCard extends StatelessWidget {
 class _StatsSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final user = MockData.currentUser;
     final stats = MockData.weeklyStats;
     final totalPages = stats.fold<int>(0, (sum, s) => sum + s.pagesRead);
@@ -497,8 +496,6 @@ class _WeeklyChart extends StatelessWidget {
 class _GoalsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       child: Column(
@@ -592,8 +589,6 @@ class _GoalCard extends StatelessWidget {
 class _AchievementsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     final achievements = [
       {
         'icon': PhosphorIcons.books(PhosphorIconsStyle.fill),

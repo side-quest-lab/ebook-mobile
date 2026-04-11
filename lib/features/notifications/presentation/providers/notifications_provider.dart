@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../domain/entities/notification_entity.dart';
-import '../../domain/repositories/notifications_repository.dart';
-import '../../data/repositories/notifications_repository_impl.dart';
+import 'package:e_book_library/features/notifications/domain/entities/notification_entity.dart';
+import 'package:e_book_library/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:e_book_library/features/notifications/data/repositories/notifications_repository_impl.dart';
 
 part 'notifications_provider.g.dart';
 

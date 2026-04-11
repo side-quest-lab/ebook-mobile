@@ -5,14 +5,14 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/animations/animation_constants.dart';
-import '../../../../shared/domain/entities/entities.dart';
-import '../../../../shared/data/models/mock_data.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
-import '../../../borrow/presentation/dialogs/borrow_confirmation_dialog.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/features/borrow/presentation/dialogs/borrow_confirmation_dialog.dart';
 
 /// Comprehensive book detail screen.
 ///
@@ -948,7 +948,7 @@ class _FormatActionButtons extends StatelessWidget {
     switch (format) {
       case BookFormat.physical:
         // Show borrow confirmation dialog
-        final confirmed = await BorrowConfirmationDialog.show(
+        await BorrowConfirmationDialog.show(
           context,
           book: book,
           format: format,

@@ -5,14 +5,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/presentation/widgets/buttons/app_button.dart';
-import '../../../../shared/domain/entities/entities.dart' show Book, BookFormat;
-import '../../domain/entities/borrow_entity.dart';
-import '../providers/borrow_providers.dart';
-import '../../../../core/router/app_router.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/shared/presentation/widgets/buttons/app_button.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart' show Book, BookFormat;
+import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
+import 'package:e_book_library/features/borrow/presentation/providers/borrow_providers.dart';
+import 'package:e_book_library/core/router/app_router.dart';
 
 /// Borrow confirmation dialog
 ///
@@ -184,8 +184,6 @@ class _BorrowConfirmationDialogState
       case BookFormat.audiobook:
         return PhosphorIcons.headphones(PhosphorIconsStyle.regular);
     }
-    // Fallback (should never happen)
-    return PhosphorIcons.bookOpen(PhosphorIconsStyle.regular);
   }
 
   Future<void> _handleConfirm() async {
@@ -442,12 +440,6 @@ class _FormatBadge extends StatelessWidget {
           color: AppColors.audioBook,
         );
     }
-    // Fallback (should never happen)
-    return _FormatConfig(
-      label: 'Book',
-      icon: PhosphorIcons.book(PhosphorIconsStyle.regular),
-      color: AppColors.grey600,
-    );
   }
 }
 
@@ -590,8 +582,6 @@ class _BorrowLimitsInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(

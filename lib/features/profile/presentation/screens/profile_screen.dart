@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../shared/domain/entities/entities.dart';
-import '../../../../shared/data/models/mock_data.dart';
-import '../../../../shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/router/app_router.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
 /// Profile screen with user info and settings
 class ProfileScreen extends StatelessWidget {
@@ -123,7 +123,7 @@ class ProfileScreen extends StatelessWidget {
                           trailing: Switch.adaptive(
                             value: true,
                             onChanged: (_) {},
-                            activeColor: AppColors.primary,
+                            activeThumbColor: AppColors.primary,
                           ),
                           onTap: () {},
                         ),
@@ -133,7 +133,7 @@ class ProfileScreen extends StatelessWidget {
                           trailing: Switch.adaptive(
                             value: false,
                             onChanged: (_) {},
-                            activeColor: AppColors.primary,
+                            activeThumbColor: AppColors.primary,
                           ),
                           onTap: () {},
                         ),
