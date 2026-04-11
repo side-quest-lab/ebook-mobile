@@ -5,7 +5,6 @@ import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 
-/// Primary filled button with animation
 class AppButton extends StatefulWidget {
   final String text;
   final VoidCallback? onPressed;

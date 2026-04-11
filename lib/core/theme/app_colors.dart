@@ -45,7 +45,7 @@ class AppColors {
   static const Color grey800 = Color(0xFF424242);
   static const Color grey900 = Color(0xFF212121);
 
-  static const Color backgroundLight = Color(0xFFF7F8FA);
+  static const Color backgroundLight = Color(0xFFFFFFFF);
   static const Color surfaceLight = Color(0xFFFFFFFF);
   static const Color surfaceVariantLight = Color(0xFFF0F2F5);
   static const Color onSurfaceLight = Color(0xFF1A1C1E);
