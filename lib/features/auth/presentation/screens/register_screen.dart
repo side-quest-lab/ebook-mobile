@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:step_progress/step_progress.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -79,7 +80,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
     setState(() => _isLoading = true);
 
-    // Simulate registration
     await Future.delayed(const Duration(seconds: 2));
 
     if (mounted) {
@@ -95,7 +95,6 @@ class _RegisterScreenState extends State<RegisterScreen>
     return TransparentStatusBarScaffold(
       body: Stack(
         children: [
-          // Background gradient
           Container(
             height: MediaQuery.of(context).size.height * 0.35,
             decoration: const BoxDecoration(
@@ -111,7 +110,6 @@ class _RegisterScreenState extends State<RegisterScreen>
             ),
           ),
 
-          // Decorative circles
           Positioned(
                 top: -50,
                 right: -50,
@@ -137,11 +135,9 @@ class _RegisterScreenState extends State<RegisterScreen>
                 end: const Offset(0.9, 0.9),
               ),
 
-          // Main content
           SafeArea(
             child: Column(
               children: [
-                // App bar
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   child: Row(
@@ -174,19 +170,21 @@ class _RegisterScreenState extends State<RegisterScreen>
                   ),
                 ).animate().fadeIn().slideY(begin: -0.2, end: 0),
 
-                // Step indicator
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xl,
-                    vertical: AppSpacing.md,
-                  ),
-                  child: _StepIndicator(
-                    currentStep: _currentStep,
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: StepProgress(
                     totalSteps: 3,
+                    currentStep: _currentStep,
+                    axis: Axis.horizontal,
+                    theme: const StepProgressThemeData(
+                      defaultForegroundColor: AppColors.grey400,
+                      activeForegroundColor: AppColors.primary,
+                      stepLineStyle: StepLineStyle(lineThickness: 4),
+                    ),
                   ),
-                ).animate().fadeIn(delay: 100.ms).slideY(begin: 0.2, end: 0),
+                ),
 
-                // Form card
                 Expanded(
                   child: Container(
                     margin: const EdgeInsets.only(top: AppSpacing.lg),
@@ -249,7 +247,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.xl),
 
-          // Full name
           AppTextField(
             controller: _fullNameController,
             label: 'Full Name',
@@ -265,20 +262,17 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.lg),
 
-          // Date of birth (optional UI placeholder)
           AppTextField(
             label: 'Date of Birth (Optional)',
             hint: 'Select your birth date',
             prefixIcon: PhosphorIcons.calendar(PhosphorIconsStyle.regular),
             readOnly: true,
             onTap: () {
-              // Show date picker
             },
           ).animate().fadeIn(delay: 150.ms).slideY(begin: 0.1, end: 0),
 
           const SizedBox(height: AppSpacing.xl * 2),
 
-          // Next button
           AppButton(
             text: 'Continue',
             onPressed: () {
@@ -318,7 +312,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.xl),
 
-          // Email
           AppTextField(
             controller: _emailController,
             label: 'Email Address',
@@ -338,7 +331,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.lg),
 
-          // Password
           AppTextField(
             controller: _passwordController,
             label: 'Password',
@@ -367,7 +359,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.lg),
 
-          // Confirm Password
           AppTextField(
             controller: _confirmPasswordController,
             label: 'Confirm Password',
@@ -394,14 +385,12 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.md),
 
-          // Password strength indicator
           _PasswordStrengthIndicator(
             password: _passwordController.text,
           ).animate().fadeIn(delay: 250.ms),
 
           const SizedBox(height: AppSpacing.xl * 2),
 
-          // Next button
           AppButton(
             text: 'Continue',
             onPressed: () {
@@ -443,7 +432,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.xl),
 
-          // Summary card
           Container(
             padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
@@ -484,7 +472,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.xl),
 
-          // Terms checkbox
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -528,7 +515,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.xl * 2),
 
-          // Register button
           AppButton(
             text: 'Create Account',
             onPressed: _acceptTerms ? _handleRegister : null,
@@ -538,7 +524,6 @@ class _RegisterScreenState extends State<RegisterScreen>
 
           const SizedBox(height: AppSpacing.lg),
 
-          // Social signup
           Center(
             child: Column(
               children: [
@@ -622,82 +607,6 @@ class _RegisterScreenState extends State<RegisterScreen>
   }
 }
 
-// Step indicator widget
-class _StepIndicator extends StatelessWidget {
-  final int currentStep;
-  final int totalSteps;
-
-  const _StepIndicator({required this.currentStep, required this.totalSteps});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: List.generate(totalSteps, (index) {
-        final isActive = index == currentStep;
-        final isCompleted = index < currentStep;
-
-        return Expanded(
-          child: Row(
-            children: [
-              // Step circle
-              AnimatedContainer(
-                duration: AppAnimations.durationNormal,
-                width: isActive ? 32 : 24,
-                height: isActive ? 32 : 24,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isCompleted || isActive
-                      ? Colors.white
-                      : Colors.white.withValues(alpha: 0.3),
-                  border: isActive
-                      ? Border.all(color: Colors.white, width: 3)
-                      : null,
-                ),
-                child: Center(
-                  child: isCompleted
-                      ? const Icon(
-                          Icons.check,
-                          color: AppColors.primary,
-                          size: 14,
-                        )
-                      : Text(
-                          '${index + 1}',
-                          style: AppTypography.labelSmall.copyWith(
-                            color: isActive
-                                ? AppColors.primary
-                                : Colors.white.withValues(alpha: 0.5),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                ),
-              ),
-
-              // Connector line
-              if (index < totalSteps - 1)
-                Expanded(
-                  child: AnimatedContainer(
-                    duration: AppAnimations.durationNormal,
-                    height: 2,
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isCompleted
-                          ? Colors.white
-                          : Colors.white.withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(1),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        );
-      }),
-    );
-  }
-}
-
-// Password strength indicator
 class _PasswordStrengthIndicator extends StatelessWidget {
   final String password;
 
@@ -782,7 +691,6 @@ class _PasswordStrengthIndicator extends StatelessWidget {
   }
 }
 
-// Social button
 class _SocialButton extends StatelessWidget {
   final String icon;
   final VoidCallback onPressed;
