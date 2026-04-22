@@ -189,7 +189,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
                       color: _selectedInterests.length >= 3
                           ? AppColors.success.withValues(alpha: 0.1)
                           : theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      borderRadius: BorderRadius.circular(AppRadius.full),
                       border: Border.all(
                         color: _selectedInterests.length >= 3
                             ? AppColors.success

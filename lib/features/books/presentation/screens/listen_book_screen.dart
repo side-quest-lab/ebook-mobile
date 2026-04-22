@@ -382,9 +382,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
         children: [
           Text(
             widget.book.title,
-            style: AppTypography.headlineSmall.copyWith(
-              color: AppColors.black,
-            ),
+            style: AppTypography.headlineSmall.copyWith(color: AppColors.black),
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -711,7 +709,10 @@ class _SpeedSelectorBottomSheet extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.white,
-        borderRadius: AppRadius.borderTopLG,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(AppRadius.md),
+          topRight: Radius.circular(AppRadius.md),
+        ),
       ),
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       child: Column(
@@ -793,7 +794,10 @@ class _SleepTimerBottomSheet extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.white,
-        borderRadius: AppRadius.borderTopLG,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(AppRadius.md),
+          topRight: Radius.circular(AppRadius.md),
+        ),
       ),
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       child: Column(
@@ -978,7 +982,10 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
       height: MediaQuery.of(context).size.height * 0.6,
       decoration: const BoxDecoration(
         color: AppColors.white,
-        borderRadius: AppRadius.borderTopLG,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(AppRadius.md),
+          topRight: Radius.circular(AppRadius.md),
+        ),
       ),
       child: Column(
         children: [

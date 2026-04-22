@@ -370,7 +370,7 @@ class _ScannerScreenState extends State<ScannerScreen>
               ),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(AppRadius.pill),
+                borderRadius: BorderRadius.circular(AppRadius.full),
               ),
               child: Text(
                 'Position QR code within the frame',

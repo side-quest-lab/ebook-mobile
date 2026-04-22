@@ -27,10 +27,10 @@ class AppTheme {
       onErrorContainer: AppColors.error,
       surface: AppColors.white,
       onSurface: AppColors.black,
-      surfaceContainerHighest: Color(0xFFF5F5F5),
-      onSurfaceVariant: Color(0xFF757575),
-      outline: Color(0xFFBDBDBD),
-      outlineVariant: Color(0xFFE0E0E0),
+      surfaceContainerHighest: const Color(0xFFF5F5F5),
+      onSurfaceVariant: const Color(0xFF757575),
+      outline: const Color(0xFFBDBDBD),
+      outlineVariant: const Color(0xFFE0E0E0),
       shadow: AppColors.black.withValues(alpha: 0.1),
       scrim: AppColors.black.withValues(alpha: 0.3),
     );
@@ -50,10 +50,7 @@ class AppTheme {
         titleTextStyle: AppTypography.titleLarge.copyWith(
           color: AppColors.black,
         ),
-        iconTheme: const IconThemeData(
-          color: AppColors.black,
-          size: 24,
-        ),
+        iconTheme: const IconThemeData(color: AppColors.black, size: 24),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.white,
@@ -68,7 +65,9 @@ class AppTheme {
               fontWeight: FontWeight.w600,
             );
           }
-          return AppTypography.labelSmall.copyWith(color: Color(0xFF757575));
+          return AppTypography.labelSmall.copyWith(
+            color: const Color(0xFF757575),
+          );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -89,8 +88,8 @@ class AppTheme {
           elevation: 0,
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.white,
-          disabledBackgroundColor: Color(0xFFE0E0E0),
-          disabledForegroundColor: Color(0xFF9E9E9E),
+          disabledBackgroundColor: const Color(0xFFE0E0E0),
+          disabledForegroundColor: const Color(0xFF9E9E9E),
           textStyle: AppTypography.buttonMedium,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -103,7 +102,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
-          disabledForegroundColor: Color(0xFF9E9E9E),
+          disabledForegroundColor: const Color(0xFF9E9E9E),
           textStyle: AppTypography.buttonMedium,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -127,7 +126,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Color(0xFFF5F5F5),
+        fillColor: const Color(0xFFF5F5F5),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.md,
@@ -152,16 +151,18 @@ class AppTheme {
           borderRadius: AppRadius.borderMD,
           borderSide: BorderSide(color: AppColors.error, width: 2),
         ),
-        hintStyle: AppTypography.bodyMedium.copyWith(color: Color(0xFF9E9E9E)),
+        hintStyle: AppTypography.bodyMedium.copyWith(
+          color: const Color(0xFF9E9E9E),
+        ),
         labelStyle: AppTypography.bodyMedium.copyWith(
-          color: Color(0xFF757575),
+          color: const Color(0xFF757575),
         ),
         errorStyle: AppTypography.bodySmall.copyWith(color: AppColors.error),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: Color(0xFFF5F5F5),
+        backgroundColor: const Color(0xFFF5F5F5),
         selectedColor: AppColors.primary.withValues(alpha: 0.12),
-        disabledColor: Color(0xFFEEEEEE),
+        disabledColor: const Color(0xFFEEEEEE),
         labelStyle: AppTypography.labelMedium,
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.sm,
@@ -172,7 +173,12 @@ class AppTheme {
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: AppColors.white,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.borderTopXL),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(AppRadius.xl),
+            topRight: Radius.circular(AppRadius.xl),
+          ),
+        ),
         dragHandleColor: Color(0xFFBDBDBD),
         dragHandleSize: Size(32, 4),
         showDragHandle: true,
@@ -186,12 +192,12 @@ class AppTheme {
           color: AppColors.black,
         ),
         contentTextStyle: AppTypography.bodyMedium.copyWith(
-          color: Color(0xFF757575),
+          color: const Color(0xFF757575),
         ),
       ),
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
-        unselectedLabelColor: Color(0xFF757575),
+        unselectedLabelColor: const Color(0xFF757575),
         labelStyle: AppTypography.labelLarge,
         unselectedLabelStyle: AppTypography.labelLarge,
         indicatorColor: AppColors.primary,
@@ -211,13 +217,13 @@ class AppTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) return AppColors.primary;
-          return Color(0xFFBDBDBD);
+          return const Color(0xFFBDBDBD);
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return AppColors.primary.withValues(alpha: 0.3);
           }
-          return Color(0xFFE0E0E0);
+          return const Color(0xFFE0E0E0);
         }),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -249,10 +255,10 @@ class AppTheme {
       onErrorContainer: AppColors.white,
       surface: AppColors.black,
       onSurface: AppColors.white,
-      surfaceContainerHighest: Color(0xFF262626),
-      onSurfaceVariant: Color(0xFFBDBDBD),
-      outline: Color(0xFF424242),
-      outlineVariant: Color(0xFF616161),
+      surfaceContainerHighest: const Color(0xFF262626),
+      onSurfaceVariant: const Color(0xFFBDBDBD),
+      outline: const Color(0xFF424242),
+      outlineVariant: const Color(0xFF616161),
       shadow: AppColors.black.withValues(alpha: 0.3),
       scrim: AppColors.black.withValues(alpha: 0.5),
     );
@@ -273,10 +279,7 @@ class AppTheme {
         titleTextStyle: AppTypography.titleLarge.copyWith(
           color: AppColors.white,
         ),
-        iconTheme: const IconThemeData(
-          color: AppColors.white,
-          size: 24,
-        ),
+        iconTheme: const IconThemeData(color: AppColors.white, size: 24),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.black,
@@ -291,7 +294,9 @@ class AppTheme {
               fontWeight: FontWeight.w600,
             );
           }
-          return AppTypography.labelSmall.copyWith(color: Color(0xFFBDBDBD));
+          return AppTypography.labelSmall.copyWith(
+            color: const Color(0xFFBDBDBD),
+          );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -312,8 +317,8 @@ class AppTheme {
           elevation: 0,
           backgroundColor: AppColors.primaryLight,
           foregroundColor: AppColors.white,
-          disabledBackgroundColor: Color(0xFF616161),
-          disabledForegroundColor: Color(0xFF9E9E9E),
+          disabledBackgroundColor: const Color(0xFF616161),
+          disabledForegroundColor: const Color(0xFF9E9E9E),
           textStyle: AppTypography.buttonMedium,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -326,7 +331,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primaryLight,
-          disabledForegroundColor: Color(0xFF757575),
+          disabledForegroundColor: const Color(0xFF757575),
           textStyle: AppTypography.buttonMedium,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -350,7 +355,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Color(0xFF262626),
+        fillColor: const Color(0xFF262626),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.md,
@@ -375,18 +380,18 @@ class AppTheme {
           borderRadius: AppRadius.borderMD,
           borderSide: BorderSide(color: AppColors.error, width: 2),
         ),
-        hintStyle: AppTypography.bodyMedium.copyWith(color: Color(0xFF9E9E9E)),
+        hintStyle: AppTypography.bodyMedium.copyWith(
+          color: const Color(0xFF9E9E9E),
+        ),
         labelStyle: AppTypography.bodyMedium.copyWith(
-          color: Color(0xFFBDBDBD),
+          color: const Color(0xFFBDBDBD),
         ),
-        errorStyle: AppTypography.bodySmall.copyWith(
-          color: AppColors.error,
-        ),
+        errorStyle: AppTypography.bodySmall.copyWith(color: AppColors.error),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: Color(0xFF262626),
+        backgroundColor: const Color(0xFF262626),
         selectedColor: AppColors.primaryLight.withValues(alpha: 0.12),
-        disabledColor: Color(0xFF424242),
+        disabledColor: const Color(0xFF424242),
         labelStyle: AppTypography.labelMedium,
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.sm,
@@ -397,7 +402,12 @@ class AppTheme {
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: AppColors.black,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.borderTopXL),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(AppRadius.xl),
+            topRight: Radius.circular(AppRadius.xl),
+          ),
+        ),
         dragHandleColor: Color(0xFF757575),
         dragHandleSize: Size(32, 4),
         showDragHandle: true,
@@ -411,12 +421,12 @@ class AppTheme {
           color: AppColors.white,
         ),
         contentTextStyle: AppTypography.bodyMedium.copyWith(
-          color: Color(0xFFBDBDBD),
+          color: const Color(0xFFBDBDBD),
         ),
       ),
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primaryLight,
-        unselectedLabelColor: Color(0xFFBDBDBD),
+        unselectedLabelColor: const Color(0xFFBDBDBD),
         labelStyle: AppTypography.labelLarge,
         unselectedLabelStyle: AppTypography.labelLarge,
         indicatorColor: AppColors.primaryLight,
@@ -438,13 +448,13 @@ class AppTheme {
           if (states.contains(WidgetState.selected)) {
             return AppColors.primaryLight;
           }
-          return Color(0xFF9E9E9E);
+          return const Color(0xFF9E9E9E);
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return AppColors.primaryLight.withValues(alpha: 0.3);
           }
-          return Color(0xFF616161);
+          return const Color(0xFF616161);
         }),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
