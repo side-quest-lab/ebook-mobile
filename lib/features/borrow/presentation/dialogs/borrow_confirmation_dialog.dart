@@ -425,19 +425,19 @@ class _FormatBadge extends StatelessWidget {
         return _FormatConfig(
           label: 'Physical Copy',
           icon: PhosphorIcons.book(PhosphorIconsStyle.regular),
-          color: AppColors.physicalBook,
+          color: AppColors.primary,
         );
       case BookFormat.pdf:
         return _FormatConfig(
           label: 'PDF eBook',
           icon: PhosphorIcons.filePdf(PhosphorIconsStyle.regular),
-          color: AppColors.pdfBook,
+          color: AppColors.accent,
         );
       case BookFormat.audiobook:
         return _FormatConfig(
           label: 'Audiobook',
           icon: PhosphorIcons.headphones(PhosphorIconsStyle.regular),
-          color: AppColors.audioBook,
+          color: AppColors.secondary,
         );
     }
   }
@@ -601,7 +601,7 @@ class _BorrowLimitsInfo extends StatelessWidget {
             child: Text(
               '$remaining of $max ${remaining == 1 ? "borrow" : "borrows"} remaining',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.successDark,
+                color: AppColors.success,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -648,7 +648,7 @@ class _LimitReachedWarning extends StatelessWidget {
               Text(
                 'Borrow Limit Reached',
                 style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.warningDark,
+                  color: AppColors.warning,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -856,7 +856,7 @@ class _QRCodeSection extends StatelessWidget {
             width: 200,
             height: 200,
             decoration: BoxDecoration(
-              color: AppColors.grey100,
+              color: Color(0xFFF5F5F5),
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: qrCodeUrl != null
@@ -887,12 +887,12 @@ class _QRCodeSection extends StatelessWidget {
           Icon(
             PhosphorIcons.qrCode(PhosphorIconsStyle.light),
             size: 80,
-            color: AppColors.grey600,
+            color: Color(0xFF757575),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'QR Code',
-            style: AppTypography.bodySmall.copyWith(color: AppColors.grey600),
+            style: AppTypography.bodySmall.copyWith(color: Color(0xFF757575)),
           ),
         ],
       ),
@@ -921,7 +921,7 @@ class _ReaderActionSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Text(
           'Available until ${DateFormat('MMM dd').format(borrow.dueDate)}',
-          style: AppTypography.bodySmall.copyWith(color: AppColors.grey600),
+          style: AppTypography.bodySmall.copyWith(color: Color(0xFF757575)),
         ),
       ],
     );
@@ -946,13 +946,13 @@ class _PlayerActionSection extends StatelessWidget {
           width: 120,
           height: 120,
           decoration: BoxDecoration(
-            color: AppColors.audioBook.withValues(alpha: 0.15),
+            color: AppColors.secondary.withValues(alpha: 0.15),
             shape: BoxShape.circle,
           ),
           child: Icon(
             PhosphorIcons.play(PhosphorIconsStyle.fill),
             size: 50,
-            color: AppColors.audioBook,
+            color: AppColors.secondary,
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -965,7 +965,7 @@ class _PlayerActionSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Text(
           'Available until ${DateFormat('MMM dd').format(borrow.dueDate)}',
-          style: AppTypography.bodySmall.copyWith(color: AppColors.grey600),
+          style: AppTypography.bodySmall.copyWith(color: Color(0xFF757575)),
         ),
       ],
     );

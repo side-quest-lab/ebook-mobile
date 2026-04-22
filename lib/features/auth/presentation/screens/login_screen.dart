@@ -59,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
         width: size.width,
         height: size.height,
         decoration: BoxDecoration(
-          color: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+          color: isDark ? AppColors.black : AppColors.white,
         ),
         child: Stack(
           children: [
@@ -112,8 +112,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             'Continue your reading adventure',
                             style: AppTypography.bodyLarge.copyWith(
                               color: isDark
-                                  ? AppColors.grey200
-                                  : AppColors.grey800,
+                                  ? Color(0xFFEEEEEE)
+                                  : Color(0xFF424242),
                             ),
                           ),
                         ],
@@ -194,8 +194,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                             color: _rememberMe
                                                 ? AppColors.primary
                                                 : (isDark
-                                                      ? AppColors.grey600
-                                                      : AppColors.grey400),
+                                                      ? Color(0xFF757575)
+                                                      : Color(0xFFBDBDBD)),
                                             width: 1.5,
                                           ),
                                         ),
@@ -213,8 +213,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                         style: AppTypography.bodyMedium
                                             .copyWith(
                                               color: isDark
-                                                  ? AppColors.grey400
-                                                  : AppColors.grey600,
+                                                  ? Color(0xFFBDBDBD)
+                                                  : Color(0xFF757575),
                                             ),
                                       ),
                                     ],
@@ -251,7 +251,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         "Don't have an account? ",
                         style: AppTypography.bodyMedium.copyWith(
-                          color: isDark ? AppColors.grey400 : AppColors.grey600,
+                          color: isDark ? Color(0xFFBDBDBD) : Color(0xFF757575),
                         ),
                       ),
                       GestureDetector(

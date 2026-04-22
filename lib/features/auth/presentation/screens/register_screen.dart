@@ -178,7 +178,7 @@ class _RegisterScreenState extends State<RegisterScreen>
                     currentStep: _currentStep,
                     axis: Axis.horizontal,
                     theme: const StepProgressThemeData(
-                      defaultForegroundColor: AppColors.grey400,
+                      defaultForegroundColor: Color(0xFFBDBDBD),
                       activeForegroundColor: AppColors.primary,
                       stepLineStyle: StepLineStyle(lineThickness: 4),
                     ),

@@ -229,12 +229,12 @@ class AppTypography {
   }
 
   static TextTheme get lightTextTheme => textTheme.apply(
-    bodyColor: AppColors.onSurfaceLight,
-    displayColor: AppColors.onSurfaceLight,
+    bodyColor: AppColors.black,
+    displayColor: AppColors.black,
   );
 
   static TextTheme get darkTextTheme => textTheme.apply(
-    bodyColor: AppColors.onSurfaceDark,
-    displayColor: AppColors.onSurfaceDark,
+    bodyColor: AppColors.white,
+    displayColor: AppColors.white,
   );
 }

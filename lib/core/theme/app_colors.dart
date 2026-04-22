@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+@immutable
 class AppColors {
-  AppColors._();
+  const AppColors._();
 
   static const Color primary = Color(0xFF00522C);
   static const Color primaryLight = Color(0xFF1A6B45);
@@ -16,73 +17,19 @@ class AppColors {
   static const Color accentDark = Color(0xFFD4901F);
 
   static const Color success = Color(0xFF27AE60);
-  static const Color successLight = Color(0xFFD4EFDF);
-  static const Color successDark = Color(0xFF1E8449);
-
   static const Color warning = Color(0xFFF39C12);
-  static const Color warningLight = Color(0xFFFCF3CF);
-  static const Color warningDark = Color(0xFFD68910);
-
   static const Color error = Color(0xFFE74C3C);
-  static const Color errorLight = Color(0xFFFADBD8);
-  static const Color errorDark = Color(0xFFC0392B);
-
   static const Color info = Color(0xFF3498DB);
-  static const Color infoLight = Color(0xFFD4E6F1);
-  static const Color infoDark = Color(0xFF2874A6);
 
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color black = Color(0xFF000000);
-
-  static const Color grey50 = Color(0xFFFAFAFA);
-  static const Color grey100 = Color(0xFFF5F5F5);
-  static const Color grey200 = Color(0xFFEEEEEE);
-  static const Color grey300 = Color(0xFFE0E0E0);
-  static const Color grey400 = Color(0xFFBDBDBD);
-  static const Color grey500 = Color(0xFF9E9E9E);
-  static const Color grey600 = Color(0xFF757575);
-  static const Color grey700 = Color(0xFF616161);
-  static const Color grey800 = Color(0xFF424242);
-  static const Color grey900 = Color(0xFF212121);
-
-  static const Color backgroundLight = Color(0xFFFFFFFF);
-  static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceVariantLight = Color(0xFFF0F2F5);
-  static const Color onSurfaceLight = Color(0xFF1A1C1E);
-  static const Color onSurfaceVariantLight = Color(0xFF44474E);
-  static const Color outlineLight = Color(0xFF74777F);
-  static const Color outlineVariantLight = Color(0xFFC4C6D0);
-
-  static const Color backgroundDark = Color(0xFF1A1A2E);
-  static const Color surfaceDark = Color(0xFF252538);
-  static const Color surfaceVariantDark = Color(0xFF2D2D44);
-  static const Color onSurfaceDark = Color(0xFFE3E2E6);
-  static const Color onSurfaceVariantDark = Color(0xFFC4C6D0);
-  static const Color outlineDark = Color(0xFF8E9099);
-  static const Color outlineVariantDark = Color(0xFF44474E);
+  static const Color white = Colors.white;
+  static const Color black = Colors.black;
+  static const Color transparent = Colors.transparent;
+  static const MaterialColor grey = Colors.grey;
 
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [primary, secondary],
-  );
-
-  static const LinearGradient accentGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [accent, accentLight],
-  );
-
-  static const LinearGradient darkOverlay = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Colors.transparent, Color(0xCC000000)],
-  );
-
-  static const LinearGradient lightOverlay = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0x00FFFFFF), Color(0xCCFFFFFF)],
   );
 
   static const LinearGradient goldGradient = LinearGradient(
@@ -91,12 +38,11 @@ class AppColors {
     colors: [Color(0xFFFFD700), Color(0xFFFFA500), Color(0xFFFF8C00)],
   );
 
-  static const Color physicalBook = Color(0xFF8B4513);
-  static const Color pdfBook = Color(0xFF2196F3);
-  static const Color audioBook = Color(0xFF9C27B0);
-
-  static const Color available = success;
-  static const Color borrowed = info;
-  static const Color overdue = error;
-  static const Color reserved = warning;
+  static LinearGradient overlay({required bool isDark}) => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: isDark
+        ? [transparent, const Color(0xCC000000)]
+        : [const Color(0x00FFFFFF), const Color(0xCCFFFFFF)],
+  );
 }

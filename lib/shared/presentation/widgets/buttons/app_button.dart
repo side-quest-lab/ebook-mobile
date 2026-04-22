@@ -129,16 +129,16 @@ class _AppButtonState extends State<AppButton> {
           background: AppColors.primary,
           foreground: AppColors.white,
           border: AppColors.primary,
-          disabledBg: AppColors.grey300,
-          disabledFg: AppColors.grey500,
+          disabledBg: Color(0xFFE0E0E0),
+          disabledFg: Color(0xFF9E9E9E),
         );
       case AppButtonVariant.secondary:
         return _ButtonColors(
           background: AppColors.secondary,
           foreground: AppColors.white,
           border: AppColors.secondary,
-          disabledBg: AppColors.grey300,
-          disabledFg: AppColors.grey500,
+          disabledBg: Color(0xFFE0E0E0),
+          disabledFg: Color(0xFF9E9E9E),
         );
       case AppButtonVariant.outlined:
         return _ButtonColors(
@@ -146,7 +146,7 @@ class _AppButtonState extends State<AppButton> {
           foreground: AppColors.primary,
           border: AppColors.primary,
           disabledBg: Colors.transparent,
-          disabledFg: AppColors.grey500,
+          disabledFg: Color(0xFF9E9E9E),
         );
       case AppButtonVariant.ghost:
         return _ButtonColors(
@@ -154,15 +154,15 @@ class _AppButtonState extends State<AppButton> {
           foreground: AppColors.primary,
           border: Colors.transparent,
           disabledBg: Colors.transparent,
-          disabledFg: AppColors.grey500,
+          disabledFg: Color(0xFF9E9E9E),
         );
       case AppButtonVariant.accent:
         return _ButtonColors(
           background: AppColors.accent,
           foreground: AppColors.white,
           border: AppColors.accent,
-          disabledBg: AppColors.grey300,
-          disabledFg: AppColors.grey500,
+          disabledBg: Color(0xFFE0E0E0),
+          disabledFg: Color(0xFF9E9E9E),
         );
     }
   }

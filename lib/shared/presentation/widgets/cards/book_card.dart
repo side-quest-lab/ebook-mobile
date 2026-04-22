@@ -281,13 +281,13 @@ class _FormatBadge extends StatelessWidget {
     switch (format) {
       case BookFormat.physical:
         icon = Icons.menu_book_rounded;
-        color = AppColors.physicalBook;
+        color = AppColors.primary;
       case BookFormat.pdf:
         icon = Icons.picture_as_pdf_rounded;
-        color = AppColors.pdfBook;
+        color = AppColors.accent;
       case BookFormat.audiobook:
         icon = Icons.headphones_rounded;
-        color = AppColors.audioBook;
+        color = AppColors.secondary;
     }
 
     return Container(

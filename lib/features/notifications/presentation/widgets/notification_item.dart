@@ -250,7 +250,7 @@ _NotificationTypeStyle _typeStyle(NotificationType type) {
       ),
     NotificationType.systemAnnouncement => _NotificationTypeStyle(
         icon: PhosphorIcons.megaphone(PhosphorIconsStyle.fill),
-        color: AppColors.grey600,
+        color: Color(0xFF757575),
       ),
   };
 }

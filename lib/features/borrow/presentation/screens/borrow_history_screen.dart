@@ -296,7 +296,7 @@ class _BorrowCard extends StatelessWidget {
                                 ? 'Due tomorrow'
                                 : '$daysRemaining days left',
                             style: AppTypography.caption.copyWith(
-                              color: AppColors.warningDark,
+                              color: AppColors.warning,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -328,22 +328,22 @@ class _BorrowCard extends StatelessWidget {
     switch (formatType.toLowerCase()) {
       case 'physical':
         icon = PhosphorIcons.book(PhosphorIconsStyle.regular);
-        color = AppColors.physicalBook;
+        color = AppColors.primary;
         label = 'Physical';
         break;
       case 'pdf':
         icon = PhosphorIcons.filePdf(PhosphorIconsStyle.regular);
-        color = AppColors.pdfBook;
+        color = AppColors.accent;
         label = 'PDF';
         break;
       case 'audiobook':
         icon = PhosphorIcons.headphones(PhosphorIconsStyle.regular);
-        color = AppColors.audioBook;
+        color = AppColors.secondary;
         label = 'Audio';
         break;
       default:
         icon = PhosphorIcons.book(PhosphorIconsStyle.regular);
-        color = AppColors.grey600;
+        color = Color(0xFF757575);
         label = formatType;
     }
 

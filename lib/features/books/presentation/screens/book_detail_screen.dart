@@ -690,11 +690,11 @@ class _FormatSelector extends StatelessWidget {
   Color _formatColor(BookFormat format) {
     switch (format) {
       case BookFormat.physical:
-        return AppColors.physicalBook;
+        return AppColors.primary;
       case BookFormat.pdf:
-        return AppColors.pdfBook;
+        return AppColors.accent;
       case BookFormat.audiobook:
-        return AppColors.audioBook;
+        return AppColors.secondary;
     }
   }
 
@@ -814,7 +814,7 @@ class _AvailabilityBanner extends StatelessWidget {
         return _BannerConfig(
           icon: PhosphorIcons.filePdf(PhosphorIconsStyle.fill),
           message: 'Digital copy — borrow for up to 21 days',
-          color: AppColors.pdfBook,
+          color: AppColors.accent,
         );
       case BookFormat.audiobook:
         return _BannerConfig(
@@ -822,7 +822,7 @@ class _AvailabilityBanner extends StatelessWidget {
           message: book.formattedDuration.isNotEmpty
               ? 'Stream audiobook · ${book.formattedDuration}'
               : 'Stream audiobook',
-          color: AppColors.audioBook,
+          color: AppColors.secondary,
         );
     }
   }

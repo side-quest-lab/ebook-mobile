@@ -192,7 +192,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
     final isDark = theme.brightness == Brightness.dark;
 
     return TransparentStatusBarScaffold(
-      backgroundColor: isDark ? AppColors.grey900 : AppColors.grey100,
+      backgroundColor: isDark ? Color(0xFF212121) : Color(0xFFF5F5F5),
       body: SafeArea(
         child: Stack(
           children: [
@@ -278,17 +278,17 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
           Icon(
             PhosphorIcons.filePdf(PhosphorIconsStyle.duotone),
             size: 80,
-            color: AppColors.grey500,
+            color: Color(0xFF9E9E9E),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
             'PDF Not Available',
-            style: AppTypography.titleMedium.copyWith(color: AppColors.grey600),
+            style: AppTypography.titleMedium.copyWith(color: Color(0xFF757575)),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'This book does not have a PDF file associated with it.',
-            style: AppTypography.bodyMedium.copyWith(color: AppColors.grey500),
+            style: AppTypography.bodyMedium.copyWith(color: Color(0xFF9E9E9E)),
             textAlign: TextAlign.center,
           ),
         ],
@@ -400,8 +400,8 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                       LinearProgressIndicator(
                         value: _readingProgress,
                         backgroundColor: isDark
-                            ? AppColors.grey700
-                            : AppColors.grey300,
+                            ? Color(0xFF616161)
+                            : Color(0xFFE0E0E0),
                         valueColor: const AlwaysStoppedAnimation<Color>(
                           AppColors.primary,
                         ),
@@ -525,7 +525,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
           const SizedBox(height: AppSpacing.md),
           Text(
             'Loading PDF...',
-            style: AppTypography.bodyMedium.copyWith(color: AppColors.grey600),
+            style: AppTypography.bodyMedium.copyWith(color: Color(0xFF757575)),
           ),
         ],
       ),
@@ -553,7 +553,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
             Text(
               _errorMessage ?? 'An unknown error occurred',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.grey600,
+                color: Color(0xFF757575),
               ),
               textAlign: TextAlign.center,
             ),
@@ -622,7 +622,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                     ? PhosphorIcons.sun(PhosphorIconsStyle.regular)
                     : PhosphorIcons.sunDim(PhosphorIconsStyle.regular),
                 size: 48,
-                color: AppColors.grey600,
+                color: Color(0xFF757575),
               ),
               const SizedBox(height: AppSpacing.md),
               Slider(
