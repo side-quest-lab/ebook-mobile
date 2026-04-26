@@ -10,7 +10,6 @@ import 'package:e_book_library/shared/domain/entities/entities.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
-/// Profile screen with user info and settings
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -22,7 +21,6 @@ class ProfileScreen extends StatelessWidget {
     return TransparentStatusBarScaffold(
       body: CustomScrollView(
         slivers: [
-          // App bar
           SliverAppBar(
             floating: true,
             backgroundColor: theme.scaffoldBackgroundColor,
@@ -42,14 +40,12 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
 
-          // Profile header
           SliverToBoxAdapter(
             child: _ProfileHeader(
               user: user,
             ).animate().fadeIn().slideY(begin: 0.1, end: 0),
           ),
 
-          // Membership card
           SliverToBoxAdapter(
             child: _MembershipCard(tier: user.tier)
                 .animate(delay: const Duration(milliseconds: 100))
@@ -57,7 +53,6 @@ class ProfileScreen extends StatelessWidget {
                 .slideY(begin: 0.1, end: 0),
           ),
 
-          // Quick stats
           SliverToBoxAdapter(
             child: _QuickStats(user: user)
                 .animate(delay: const Duration(milliseconds: 150))
@@ -65,7 +60,6 @@ class ProfileScreen extends StatelessWidget {
                 .slideY(begin: 0.1, end: 0),
           ),
 
-          // Menu sections
           SliverToBoxAdapter(
             child:
                 _MenuSection(
@@ -189,7 +183,6 @@ class ProfileScreen extends StatelessWidget {
                     .slideY(begin: 0.1, end: 0),
           ),
 
-          // Sign out button
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
@@ -202,7 +195,6 @@ class ProfileScreen extends StatelessWidget {
             ).animate(delay: const Duration(milliseconds: 350)).fadeIn(),
           ),
 
-          // Bottom padding
           const SliverToBoxAdapter(child: SizedBox(height: 100)),
         ],
       ),
@@ -210,7 +202,6 @@ class ProfileScreen extends StatelessWidget {
   }
 
   void _showSettings(BuildContext context) {
-    // Navigate to settings
   }
 
   void _showSignOutDialog(BuildContext context) {
@@ -227,7 +218,6 @@ class ProfileScreen extends StatelessWidget {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              // Handle sign out
             },
             child: const Text(
               'Sign Out',
@@ -253,7 +243,6 @@ class _ProfileHeader extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         children: [
-          // Avatar
           Hero(
             tag: 'profile_avatar',
             child: Container(
@@ -285,7 +274,6 @@ class _ProfileHeader extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.lg),
 
-          // Info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -331,7 +319,6 @@ class _ProfileHeader extends StatelessWidget {
             ),
           ),
 
-          // Edit button
           AppIconButton(
             icon: PhosphorIcons.pencilSimple(PhosphorIconsStyle.regular),
             onPressed: () {},
@@ -363,94 +350,302 @@ class _MembershipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPremium =
         tier == MembershipTier.premium || tier == MembershipTier.vip;
+    final isVip = tier == MembershipTier.vip;
+    final now = DateTime.now();
+    final renewalDate = now.add(const Duration(days: 30));
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      height: 180,
       decoration: BoxDecoration(
-        gradient: isPremium
-            ? const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
-              )
-            : null,
-        color: isPremium
-            ? null
-            : Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: isPremium
-            ? [
-                BoxShadow(
-                  color: const Color(0xFFFFD700).withValues(alpha: 0.3),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ]
-            : null,
+        gradient: _getCardGradient(isPremium, isVip),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
+        boxShadow: _getCardShadow(isPremium, isVip),
       ),
-      child: Row(
+      child: Stack(
         children: [
-          // Badge
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: isPremium
-                  ? Colors.white.withValues(alpha: 0.3)
-                  : AppColors.primary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(AppRadius.sm),
-            ),
-            child: Center(
-              child: Icon(
-                isPremium
-                    ? PhosphorIcons.crown(PhosphorIconsStyle.fill)
-                    : PhosphorIcons.bookOpen(PhosphorIconsStyle.fill),
-                size: 24,
-                color: isPremium ? Colors.white : AppColors.primary,
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.md),
+          if (isPremium) _buildCardPattern(context),
 
-          // Info
-          Expanded(
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(AppRadius.full),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.3),
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _getTierIcon(isPremium, isVip),
+                            size: 14,
+                            color: isPremium ? Colors.white : AppColors.primary,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            _getTierName(isPremium, isVip),
+                            style: AppTypography.labelSmall.copyWith(
+                              color: isPremium
+                                  ? Colors.white
+                                  : AppColors.primary,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      PhosphorIcons.dotsThree(PhosphorIconsStyle.bold),
+                      size: 20,
+                      color: isPremium
+                          ? Colors.white.withValues(alpha: 0.7)
+                          : AppColors.primary.withValues(alpha: 0.7),
+                    ),
+                  ],
+                ),
+                const Spacer(),
+
                 Text(
-                  isPremium ? 'Premium Member' : 'Free Member',
-                  style: AppTypography.titleSmall.copyWith(
-                    color: isPremium ? Colors.white : null,
-                    fontWeight: FontWeight.w700,
+                  _getCardTitle(isPremium, isVip),
+                  style: AppTypography.headlineSmall.copyWith(
+                    color: isPremium ? Colors.white : AppColors.primary,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
+
                 Text(
-                  isPremium
-                      ? 'Enjoy unlimited access to all books'
-                      : 'Upgrade to unlock more features',
+                  _getBenefitsText(isPremium, isVip),
                   style: AppTypography.bodySmall.copyWith(
                     color: isPremium
-                        ? Colors.white.withValues(alpha: 0.9)
-                        : Theme.of(context).colorScheme.onSurfaceVariant,
+                        ? Colors.white.withValues(alpha: 0.85)
+                        : AppColors.primary.withValues(alpha: 0.8),
                   ),
+                ),
+
+                const Spacer(),
+
+                Row(
+                  children: [
+                    _buildStat(
+                      context,
+                      label: 'Active Since',
+                      value: 'Jan 2024',
+                      isPremium: isPremium,
+                    ),
+                    Container(
+                      width: 1,
+                      height: 24,
+                      color: isPremium
+                          ? Colors.white.withValues(alpha: 0.2)
+                          : AppColors.primary.withValues(alpha: 0.2),
+                      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                    ),
+                    _buildStat(
+                      context,
+                      label: 'Renews',
+                      value: _formatDate(renewalDate),
+                      isPremium: isPremium,
+                    ),
+                    if (!isPremium) ...[
+                      Container(
+                        width: 1,
+                        height: 24,
+                        color: AppColors.primary.withValues(alpha: 0.2),
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                        ),
+                      ),
+                      Expanded(
+                        child: AppButton(
+                          text: 'Upgrade',
+                          size: AppButtonSize.small,
+                          variant: AppButtonVariant.primary,
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ],
             ),
           ),
-
-          // Action
-          if (!isPremium)
-            AppButton(
-              text: 'Upgrade',
-              size: AppButtonSize.small,
-              onPressed: () {},
-            ),
         ],
       ),
     );
   }
+
+  Widget _buildCardPattern(BuildContext context) {
+    return Positioned.fill(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
+        child: Opacity(
+          opacity: 0.05,
+          child: CustomPaint(
+            size: Size.infinite,
+            painter: _CardPatternPainter(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStat(
+    BuildContext context, {
+    required String label,
+    required String value,
+    required bool isPremium,
+  }) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            value,
+            style: AppTypography.titleSmall.copyWith(
+              color: isPremium ? Colors.white : AppColors.primary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: AppTypography.caption.copyWith(
+              color: isPremium
+                  ? Colors.white.withValues(alpha: 0.7)
+                  : AppColors.primary.withValues(alpha: 0.7),
+              fontSize: 10,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  LinearGradient _getCardGradient(bool isPremium, bool isVip) {
+    if (isVip) {
+      return const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [AppColors.primary, AppColors.primaryDark],
+      );
+    } else if (isPremium) {
+      return const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFF5A67D8), Color(0xFF4C51BF)],
+      );
+    } else {
+      return LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          AppColors.primaryLight.withValues(alpha: 0.15),
+          AppColors.primary.withValues(alpha: 0.08),
+        ],
+      );
+    }
+  }
+
+  List<BoxShadow> _getCardShadow(bool isPremium, bool isVip) {
+    if (isVip) {
+      return [
+        BoxShadow(
+          color: AppColors.primary.withValues(alpha: 0.3),
+          blurRadius: 20,
+          offset: const Offset(0, 6),
+        ),
+      ];
+    } else if (isPremium) {
+      return [
+        BoxShadow(
+          color: const Color(0xFF5A67D8).withValues(alpha: 0.25),
+          blurRadius: 20,
+          offset: const Offset(0, 6),
+        ),
+      ];
+    } else {
+      return [
+        BoxShadow(
+          color: AppColors.primary.withValues(alpha: 0.08),
+          blurRadius: 12,
+          offset: const Offset(0, 4),
+        ),
+      ];
+    }
+  }
+
+  IconData _getTierIcon(bool isPremium, bool isVip) {
+    if (isVip) return PhosphorIcons.diamond(PhosphorIconsStyle.fill);
+    if (isPremium) return PhosphorIcons.crown(PhosphorIconsStyle.fill);
+    return PhosphorIcons.bookOpen(PhosphorIconsStyle.fill);
+  }
+
+  String _getTierName(bool isPremium, bool isVip) {
+    if (isVip) return 'VIP';
+    if (isPremium) return 'PREMIUM';
+    return 'FREE';
+  }
+
+  String _getCardTitle(bool isPremium, bool isVip) {
+    if (isVip) return 'VIP Member';
+    if (isPremium) return 'Premium Member';
+    return 'Free Member';
+  }
+
+  String _getBenefitsText(bool isPremium, bool isVip) {
+    if (isVip) return 'Unlimited access • Priority support • Early access';
+    if (isPremium) return 'Unlimited access to all books & features';
+    return 'Limited access • Upgrade to unlock premium features';
+  }
+
+  String _formatDate(DateTime date) {
+    return '${date.day} ${_getMonthName(date.month)}';
+  }
+
+  String _getMonthName(int month) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    return months[month - 1];
+  }
+}
+
+class _CardPatternPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill;
+
+    const spacing = 24.0;
+    for (double x = 0; x < size.width; x += spacing) {
+      for (double y = 0; y < size.height; y += spacing) {
+        canvas.drawCircle(Offset(x, y), 1.5, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _QuickStats extends StatelessWidget {
