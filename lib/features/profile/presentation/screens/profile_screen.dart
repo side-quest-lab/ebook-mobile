@@ -2,21 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/router/app_router.dart';
+import 'package:e_book_library/app.dart';
 import 'package:e_book_library/shared/domain/entities/entities.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final user = MockData.currentUser;
+    final themeMode = ref.watch(themeModeProvider);
+    final isDarkMode = themeMode == ThemeMode.dark;
 
     return TransparentStatusBarScaffold(
       body: CustomScrollView(
@@ -125,11 +129,19 @@ class ProfileScreen extends StatelessWidget {
                           icon: PhosphorIcons.moon(PhosphorIconsStyle.regular),
                           title: 'Dark Mode',
                           trailing: Switch.adaptive(
-                            value: false,
-                            onChanged: (_) {},
+                            value: isDarkMode,
+                            onChanged: (value) {
+                              ref.read(themeModeProvider.notifier).setThemeMode(
+                                value ? ThemeMode.dark : ThemeMode.light,
+                              );
+                            },
                             activeThumbColor: AppColors.primary,
                           ),
-                          onTap: () {},
+                          onTap: () {
+                            ref.read(themeModeProvider.notifier).setThemeMode(
+                              isDarkMode ? ThemeMode.light : ThemeMode.dark,
+                            );
+                          },
                         ),
                         _MenuItem(
                           icon: PhosphorIcons.translate(
@@ -243,33 +255,26 @@ class _ProfileHeader extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         children: [
-          Hero(
-            tag: 'profile_avatar',
-            child: Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  colors: [AppColors.primary, AppColors.secondary],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.3),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+          Container(
+            width: 80,
+            height: 80,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: const LinearGradient(
+                colors: [AppColors.primary, AppColors.secondary],
               ),
-              child: user.avatarUrl != null
-                  ? ClipOval(
-                      child: Image.network(
-                        user.avatarUrl!,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => _buildInitials(user),
-                      ),
-                    )
-                  : _buildInitials(user),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary.withValues(alpha: 0.3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.person,
+              size: 40,
+              color: Colors.white,
             ),
           ),
           const SizedBox(width: AppSpacing.lg),
@@ -324,18 +329,6 @@ class _ProfileHeader extends StatelessWidget {
             onPressed: () {},
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildInitials(User user) {
-    return Center(
-      child: Text(
-        user.initials,
-        style: AppTypography.titleLarge.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     );
   }
