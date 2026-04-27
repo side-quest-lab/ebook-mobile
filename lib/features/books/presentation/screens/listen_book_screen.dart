@@ -362,11 +362,11 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
             return ColoredBox(
-              color: Color(0xFFE0E0E0),
+              color: const Color(0xFFE0E0E0),
               child: Icon(
                 PhosphorIcons.bookOpen(PhosphorIconsStyle.bold),
                 size: 64,
-                color: Color(0xFF9E9E9E),
+                color: const Color(0xFF9E9E9E),
               ),
             );
           },
@@ -390,7 +390,9 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           const SizedBox(height: AppSpacing.sm),
           Text(
             'by ${widget.book.author}',
-            style: AppTypography.bodyLarge.copyWith(color: Color(0xFF757575)),
+            style: AppTypography.bodyLarge.copyWith(
+              color: const Color(0xFF757575),
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -398,7 +400,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
             Text(
               'Narrated by ${widget.book.narrator}',
               style: AppTypography.bodyMedium.copyWith(
-                color: Color(0xFF9E9E9E),
+                color: const Color(0xFF9E9E9E),
               ),
               textAlign: TextAlign.center,
             ),
@@ -413,7 +415,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
       child: SliderTheme(
         data: SliderThemeData(
           activeTrackColor: AppColors.primary,
-          inactiveTrackColor: Color(0xFFE0E0E0),
+          inactiveTrackColor: const Color(0xFFE0E0E0),
           thumbColor: AppColors.primary,
           thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
           overlayColor: AppColors.primary.withValues(alpha: 0.2),
@@ -441,11 +443,15 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
         children: [
           Text(
             _formatDuration(_currentPosition),
-            style: AppTypography.labelMedium.copyWith(color: Color(0xFF757575)),
+            style: AppTypography.labelMedium.copyWith(
+              color: const Color(0xFF757575),
+            ),
           ),
           Text(
             _formatDuration(_totalDuration),
-            style: AppTypography.labelMedium.copyWith(color: Color(0xFF757575)),
+            style: AppTypography.labelMedium.copyWith(
+              color: const Color(0xFF757575),
+            ),
           ),
         ],
       ),
@@ -546,7 +552,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
                 Text(
                   'Current Chapter',
                   style: AppTypography.labelSmall.copyWith(
-                    color: Color(0xFF9E9E9E),
+                    color: const Color(0xFF9E9E9E),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -563,7 +569,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           ),
           Icon(
             PhosphorIcons.caretRight(PhosphorIconsStyle.bold),
-            color: Color(0xFFBDBDBD),
+            color: const Color(0xFFBDBDBD),
             size: 20,
           ),
         ],
@@ -617,7 +623,9 @@ class _ControlButton extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             label,
-            style: AppTypography.labelSmall.copyWith(color: Color(0xFF757575)),
+            style: AppTypography.labelSmall.copyWith(
+              color: const Color(0xFF757575),
+            ),
           ),
         ],
       ),
@@ -685,7 +693,9 @@ class _SecondaryControlButton extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             label,
-            style: AppTypography.labelSmall.copyWith(color: Color(0xFF757575)),
+            style: AppTypography.labelSmall.copyWith(
+              color: const Color(0xFF757575),
+            ),
           ),
         ],
       ),
@@ -754,7 +764,7 @@ class _SpeedSelectorBottomSheet extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: isSelected
                               ? AppColors.primary
-                              : Color(0xFFF5F5F5),
+                              : const Color(0xFFF5F5F5),
                           borderRadius: AppRadius.borderMD,
                         ),
                         child: Text(
@@ -913,7 +923,7 @@ class _SleepTimerOption extends StatelessWidget {
           vertical: AppSpacing.md,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Color(0xFFF5F5F5),
+          color: isSelected ? AppColors.primary : const Color(0xFFF5F5F5),
           borderRadius: AppRadius.borderMD,
         ),
         child: Text(
@@ -1012,7 +1022,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                 Text(
                   '${widget.chapters.length} chapters',
                   style: AppTypography.bodyMedium.copyWith(
-                    color: Color(0xFF757575),
+                    color: const Color(0xFF757575),
                   ),
                 ),
               ],
@@ -1037,7 +1047,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                     decoration: BoxDecoration(
                       color: isCurrent
                           ? AppColors.primary.withValues(alpha: 0.1)
-                          : Color(0xFFF5F5F5),
+                          : const Color(0xFFF5F5F5),
                       borderRadius: AppRadius.borderMD,
                       border: isCurrent
                           ? Border.all(color: AppColors.primary, width: 2)
@@ -1051,7 +1061,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                           decoration: BoxDecoration(
                             color: isCurrent
                                 ? AppColors.primary
-                                : Color(0xFFE0E0E0),
+                                : const Color(0xFFE0E0E0),
                             shape: BoxShape.circle,
                           ),
                           child: Center(
@@ -1062,7 +1072,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                                     ),
                                     color: isCurrent
                                         ? AppColors.white
-                                        : Color(0xFF757575),
+                                        : const Color(0xFF757575),
                                     size: 20,
                                   )
                                 : Text(
@@ -1070,7 +1080,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                                     style: AppTypography.labelMedium.copyWith(
                                       color: isCurrent
                                           ? AppColors.white
-                                          : Color(0xFF616161),
+                                          : const Color(0xFF616161),
                                     ),
                                   ),
                           ),
@@ -1095,7 +1105,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                               Text(
                                 _formatChapterDuration(chapter.duration),
                                 style: AppTypography.labelSmall.copyWith(
-                                  color: Color(0xFF9E9E9E),
+                                  color: const Color(0xFF9E9E9E),
                                 ),
                               ),
                             ],

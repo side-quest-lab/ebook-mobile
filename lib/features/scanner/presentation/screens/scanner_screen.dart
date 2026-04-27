@@ -117,7 +117,7 @@ class _ScannerScreenState extends State<ScannerScreen>
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: Color(0xFFF5F5F5),
+                  color: const Color(0xFFF5F5F5),
                   borderRadius: BorderRadius.circular(AppRadius.lg),
                 ),
                 child: Row(
@@ -133,7 +133,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                         errorBuilder: (_, _, _) => Container(
                           width: 60,
                           height: 90,
-                          color: Color(0xFFE0E0E0),
+                          color: const Color(0xFFE0E0E0),
                           child: const Icon(
                             Icons.book,
                             color: Color(0xFF9E9E9E),
@@ -159,7 +159,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                           Text(
                             book.author,
                             style: AppTypography.bodySmall.copyWith(
-                              color: Color(0xFF757575),
+                              color: const Color(0xFF757575),
                             ),
                           ),
                           const SizedBox(height: AppSpacing.sm),

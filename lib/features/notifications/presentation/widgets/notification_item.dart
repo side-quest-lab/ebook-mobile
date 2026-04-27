@@ -49,10 +49,7 @@ class NotificationItem extends StatelessWidget {
           ),
         ],
       ),
-      child: _NotificationTile(
-        notification: notification,
-        onTap: onTap,
-      )
+      child: _NotificationTile(notification: notification, onTap: onTap)
           .animate(delay: Duration(milliseconds: index * 40))
           .fadeIn(duration: AppAnimations.durationNormal)
           .slideX(begin: 0.05, end: 0, curve: AppAnimations.decelerate),
@@ -68,10 +65,7 @@ class _NotificationTile extends StatelessWidget {
   final AppNotification notification;
   final VoidCallback onTap;
 
-  const _NotificationTile({
-    required this.notification,
-    required this.onTap,
-  });
+  const _NotificationTile({required this.notification, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -149,21 +143,22 @@ class _NotificationTile extends StatelessWidget {
             if (isUnread)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary,
-                    shape: BoxShape.circle,
-                  ),
-                )
-                    .animate(onPlay: (c) => c.repeat(reverse: true))
-                    .scaleXY(
-                      begin: 0.85,
-                      end: 1.15,
-                      duration: const Duration(milliseconds: 900),
-                      curve: Curves.easeInOut,
-                    ),
+                child:
+                    Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primary,
+                            shape: BoxShape.circle,
+                          ),
+                        )
+                        .animate(onPlay: (c) => c.repeat(reverse: true))
+                        .scaleXY(
+                          begin: 0.85,
+                          end: 1.15,
+                          duration: const Duration(milliseconds: 900),
+                          curve: Curves.easeInOut,
+                        ),
               )
             else
               const SizedBox(width: 8),
@@ -205,11 +200,7 @@ class _TypeIcon extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: Center(
-        child: Icon(
-          typeStyle.icon,
-          size: 22,
-          color: typeStyle.color,
-        ),
+        child: Icon(typeStyle.icon, size: 22, color: typeStyle.color),
       ),
     );
   }
@@ -229,28 +220,28 @@ class _NotificationTypeStyle {
 _NotificationTypeStyle _typeStyle(NotificationType type) {
   return switch (type) {
     NotificationType.bookAvailable => _NotificationTypeStyle(
-        icon: PhosphorIcons.bookOpen(PhosphorIconsStyle.fill),
-        color: AppColors.success,
-      ),
+      icon: PhosphorIcons.bookOpen(PhosphorIconsStyle.fill),
+      color: AppColors.success,
+    ),
     NotificationType.dueSoon => _NotificationTypeStyle(
-        icon: PhosphorIcons.clockCountdown(PhosphorIconsStyle.fill),
-        color: AppColors.warning,
-      ),
+      icon: PhosphorIcons.clockCountdown(PhosphorIconsStyle.fill),
+      color: AppColors.warning,
+    ),
     NotificationType.overdue => _NotificationTypeStyle(
-        icon: PhosphorIcons.warningCircle(PhosphorIconsStyle.fill),
-        color: AppColors.error,
-      ),
+      icon: PhosphorIcons.warningCircle(PhosphorIconsStyle.fill),
+      color: AppColors.error,
+    ),
     NotificationType.reservationConfirmed => _NotificationTypeStyle(
-        icon: PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
-        color: AppColors.info,
-      ),
+      icon: PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
+      color: AppColors.info,
+    ),
     NotificationType.newArrival => _NotificationTypeStyle(
-        icon: PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-        color: AppColors.secondary,
-      ),
+      icon: PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+      color: AppColors.secondary,
+    ),
     NotificationType.systemAnnouncement => _NotificationTypeStyle(
-        icon: PhosphorIcons.megaphone(PhosphorIconsStyle.fill),
-        color: Color(0xFF757575),
-      ),
+      icon: PhosphorIcons.megaphone(PhosphorIconsStyle.fill),
+      color: const Color(0xFF757575),
+    ),
   };
 }

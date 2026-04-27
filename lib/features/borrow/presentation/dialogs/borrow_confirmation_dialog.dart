@@ -9,7 +9,8 @@ import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/shared/presentation/widgets/buttons/app_button.dart';
-import 'package:e_book_library/shared/domain/entities/entities.dart' show Book, BookFormat;
+import 'package:e_book_library/shared/domain/entities/entities.dart'
+    show Book, BookFormat;
 import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
 import 'package:e_book_library/features/borrow/presentation/providers/borrow_providers.dart';
 import 'package:e_book_library/core/router/app_router.dart';
@@ -856,7 +857,7 @@ class _QRCodeSection extends StatelessWidget {
             width: 200,
             height: 200,
             decoration: BoxDecoration(
-              color: Color(0xFFF5F5F5),
+              color: const Color(0xFFF5F5F5),
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: qrCodeUrl != null
@@ -887,12 +888,14 @@ class _QRCodeSection extends StatelessWidget {
           Icon(
             PhosphorIcons.qrCode(PhosphorIconsStyle.light),
             size: 80,
-            color: Color(0xFF757575),
+            color: const Color(0xFF757575),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'QR Code',
-            style: AppTypography.bodySmall.copyWith(color: Color(0xFF757575)),
+            style: AppTypography.bodySmall.copyWith(
+              color: const Color(0xFF757575),
+            ),
           ),
         ],
       ),
@@ -921,7 +924,9 @@ class _ReaderActionSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Text(
           'Available until ${DateFormat('MMM dd').format(borrow.dueDate)}',
-          style: AppTypography.bodySmall.copyWith(color: Color(0xFF757575)),
+          style: AppTypography.bodySmall.copyWith(
+            color: const Color(0xFF757575),
+          ),
         ),
       ],
     );
@@ -965,7 +970,9 @@ class _PlayerActionSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Text(
           'Available until ${DateFormat('MMM dd').format(borrow.dueDate)}',
-          style: AppTypography.bodySmall.copyWith(color: Color(0xFF757575)),
+          style: AppTypography.bodySmall.copyWith(
+            color: const Color(0xFF757575),
+          ),
         ),
       ],
     );

@@ -343,7 +343,7 @@ class _BorrowCard extends StatelessWidget {
         break;
       default:
         icon = PhosphorIcons.book(PhosphorIconsStyle.regular);
-        color = Color(0xFF757575);
+        color = const Color(0xFF757575);
         label = formatType;
     }
 
