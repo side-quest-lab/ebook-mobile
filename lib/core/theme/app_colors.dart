@@ -4,9 +4,22 @@ import 'package:flutter/material.dart';
 class AppColors {
   const AppColors._();
 
-  static const Color primary = Color(0xFF00522C);
-  static const Color primaryLight = Color(0xFF1A6B45);
-  static const Color primaryDark = Color(0xFF003D20);
+  static const MaterialColor primary = MaterialColor(0xFF00BC7D, {
+    50:  Color(0xFFEAFFF5),
+    100: Color(0xFFCDFEE5),
+    200: Color(0xFFA0FAD0),
+    300: Color(0xFF63F2B9),
+    400: Color(0xFF25E29C),
+    500: Color(0xFF00BC7D),
+    600: Color(0xFF00A470),
+    700: Color(0xFF00835D),
+    800: Color(0xFF00674A),
+    900: Color(0xFF00553E),
+    950: Color(0xFF003024),
+  });
+
+  static const Color primaryLight = Color(0xFF25E29C);
+  static const Color primaryDark = Color(0xFF00A470);
 
   static const Color secondary = Color(0xFF009B53);
   static const Color secondaryLight = Color(0xFF33AF75);
