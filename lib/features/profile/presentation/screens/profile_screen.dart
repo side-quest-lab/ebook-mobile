@@ -20,7 +20,9 @@ class ProfileScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final user = MockData.currentUser;
     final themeMode = ref.watch(themeModeProvider);
-    final isDarkMode = themeMode == ThemeMode.dark;
+    final isDarkMode = themeMode == ThemeMode.dark ||
+        (themeMode == ThemeMode.system &&
+            MediaQuery.of(context).platformBrightness == Brightness.dark);
 
     return TransparentStatusBarScaffold(
       body: CustomScrollView(
@@ -217,26 +219,91 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   void _showSignOutDialog(BuildContext context) {
-    showDialog(
+    showModalBottomSheet(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Sign Out'),
-        content: const Text('Are you sure you want to sign out?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+      backgroundColor: Colors.transparent,
+      showDragHandle: false,
+      builder: (context) => const _SignOutBottomSheet(),
+    );
+  }
+}
+
+class _SignOutBottomSheet extends StatelessWidget {
+  const _SignOutBottomSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppRadius.xl),
+        ),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.md,
+            AppSpacing.lg,
+            bottomPadding + AppSpacing.lg,
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: const Text(
-              'Sign Out',
-              style: TextStyle(color: AppColors.error),
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: AppColors.error.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  PhosphorIcons.signOut(PhosphorIconsStyle.regular),
+                  size: 28,
+                  color: AppColors.error,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+
+              Text(
+                'Sign Out?',
+                style: AppTypography.headlineSmall.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+
+              Text(
+                'You will need to sign in again to access your library, bookmarks, and reading progress.',
+                style: AppTypography.bodyMedium.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+
+              AppButton(
+                text: 'Sign Out',
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                isFullWidth: true,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+
+              AppButton(
+                text: 'Cancel',
+                variant: AppButtonVariant.outlined,
+                onPressed: () => Navigator.pop(context),
+                isFullWidth: true,
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
