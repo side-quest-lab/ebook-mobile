@@ -25,10 +25,15 @@ class HomeScreen extends ConsumerWidget {
       slivers: [
         SliverAppBar(
           floating: true,
+          snap: true,
+          pinned: false,
           backgroundColor: theme.scaffoldBackgroundColor,
           elevation: 0,
           toolbarHeight: 70,
+          centerTitle: false,
+          titleSpacing: AppSpacing.md,
           title: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
@@ -80,27 +85,29 @@ class HomeScreen extends ConsumerWidget {
 
         if (MockData.continueReading.isNotEmpty)
           SliverToBoxAdapter(
-            child: BookSection(
-              title: 'Continue Reading',
-              books: MockData.continueReading,
-              showProgress: true,
-              collectionId: 'continue-reading',
-            )
-                .animate(delay: const Duration(milliseconds: 100))
-                .fadeIn()
-                .slideY(begin: 0.05, end: 0),
+            child:
+                BookSection(
+                      title: 'Continue Reading',
+                      books: MockData.continueReading,
+                      showProgress: true,
+                      collectionId: 'continue-reading',
+                    )
+                    .animate(delay: const Duration(milliseconds: 100))
+                    .fadeIn()
+                    .slideY(begin: 0.05, end: 0),
           ),
 
         SliverToBoxAdapter(
-          child: const BookSection(
-            title: 'Trending Now',
-            emoji: '🔥',
-            books: MockData.trendingBooks,
-            collectionId: 'trending',
-          )
-              .animate(delay: const Duration(milliseconds: 150))
-              .fadeIn()
-              .slideY(begin: 0.05, end: 0),
+          child:
+              const BookSection(
+                    title: 'Trending Now',
+                    icon: Icons.local_fire_department_rounded,
+                    books: MockData.trendingBooks,
+                    collectionId: 'trending',
+                  )
+                  .animate(delay: const Duration(milliseconds: 150))
+                  .fadeIn()
+                  .slideY(begin: 0.05, end: 0),
         ),
 
         SliverToBoxAdapter(
@@ -111,15 +118,16 @@ class HomeScreen extends ConsumerWidget {
         ),
 
         SliverToBoxAdapter(
-          child: const BookSection(
-            title: 'Staff Picks',
-            emoji: '⭐',
-            books: MockData.featuredBooks,
-            collectionId: 'staff-picks',
-          )
-              .animate(delay: const Duration(milliseconds: 250))
-              .fadeIn()
-              .slideY(begin: 0.05, end: 0),
+          child:
+              const BookSection(
+                    title: 'Staff Picks',
+                    icon: Icons.star_rounded,
+                    books: MockData.featuredBooks,
+                    collectionId: 'staff-picks',
+                  )
+                  .animate(delay: const Duration(milliseconds: 250))
+                  .fadeIn()
+                  .slideY(begin: 0.05, end: 0),
         ),
 
         const SliverToBoxAdapter(child: SizedBox(height: 100)),

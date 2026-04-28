@@ -15,23 +15,19 @@ class CategoriesSection extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.lg),
       child: Column(
+        spacing: AppSpacing.md,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            child: SectionHeader(
-              title: 'Categories',
-              actionLabel: 'Browse All',
-              onAction: () => context.push(
-                '/see-all/categories?title=${Uri.encodeComponent('All Categories')}',
-              ),
+          SectionHeader(
+            title: 'Categories',
+            actionLabel: 'Browse All',
+            onAction: () => context.push(
+              '/see-all/categories?title=${Uri.encodeComponent('All Categories')}',
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
           SizedBox(
             height: 40,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               itemCount: categories.length,
               separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
               itemBuilder: (context, index) {

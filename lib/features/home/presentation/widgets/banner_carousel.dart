@@ -18,6 +18,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      spacing: AppSpacing.md,
       children: [
         SizedBox(
           height: 180,
@@ -38,7 +39,6 @@ class _BannerCarouselState extends State<BannerCarousel> {
             },
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
         PageIndicator(
           count: MockData.banners.length,
           currentIndex: _currentPage,

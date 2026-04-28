@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// A scaffold wrapper that ensures transparent status bar across all screens.
-/// 
+///
 /// Usage:
 /// ```dart
 /// TransparentStatusBarScaffold(
@@ -38,19 +38,24 @@ class TransparentStatusBarScaffold extends StatelessWidget {
     this.extendBodyBehindAppBar = true,
     this.floatingActionButtonLocation,
     this.resizeToAvoidBottomInset,
-  }) : assert(body != null || child != null, 'Either body or child must be provided');
+  }) : assert(
+         body != null || child != null,
+         'Either body or child must be provided',
+       );
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        systemNavigationBarIconBrightness: isDark
+            ? Brightness.light
+            : Brightness.dark,
       ),
       child: Scaffold(
         extendBody: extendBody,
@@ -68,7 +73,6 @@ class TransparentStatusBarScaffold extends StatelessWidget {
   }
 }
 
-/// Extension to easily get status bar height
 extension StatusBarContext on BuildContext {
   double get statusBarHeight => MediaQuery.of(this).padding.top;
   double get bottomPadding => MediaQuery.of(this).padding.bottom;

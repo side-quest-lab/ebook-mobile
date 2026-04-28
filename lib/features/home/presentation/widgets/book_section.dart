@@ -7,7 +7,7 @@ import 'package:e_book_library/shared/presentation/widgets/common/common_widgets
 
 class BookSection extends StatelessWidget {
   final String title;
-  final String? emoji;
+  final IconData? icon;
   final List<Book> books;
   final bool showProgress;
   final String collectionId;
@@ -15,7 +15,7 @@ class BookSection extends StatelessWidget {
   const BookSection({
     super.key,
     required this.title,
-    this.emoji,
+    this.icon,
     required this.books,
     this.showProgress = false,
     required this.collectionId,
@@ -27,27 +27,23 @@ class BookSection extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpacing.lg),
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            child: SectionHeader(
-              title: title,
-              emoji: emoji,
-              actionLabel: 'See All',
-              actionIcon: Icons.arrow_forward_ios_rounded,
-              onAction: () {
-                final displayTitle = emoji != null ? '$title $emoji' : title;
-                context.push(
-                  '/see-all/$collectionId?title=${Uri.encodeComponent(displayTitle)}',
-                );
-              },
-            ),
+          SectionHeader(
+            title: title,
+            icon: icon,
+            actionLabel: 'See All',
+            actionIcon: Icons.arrow_forward_ios_rounded,
+            onAction: () {
+              context.push(
+                '/see-all/$collectionId?title=${Uri.encodeComponent(title)}',
+              );
+            },
           ),
           const SizedBox(height: AppSpacing.md),
           SizedBox(
             height: 310,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              // padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               itemCount: books.length,
               separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
               itemBuilder: (context, index) => BookCard(
