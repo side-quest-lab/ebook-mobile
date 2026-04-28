@@ -21,21 +21,13 @@
 - Xcode (for iOS development, macOS only)
 
 ```bash
-# Verify Flutter installation
 flutter doctor
 ```
 
 ## Setup
 
-1. Install dependencies:
-
 ```bash
 flutter pub get
-```
-
-2. Run on device/emulator:
-
-```bash
 flutter run
 ```
 
@@ -45,27 +37,43 @@ flutter run
 | ------------------- | --------------------- |
 | `flutter run`       | Run app in debug mode |
 | `flutter test`      | Run all tests         |
-| `flutter build apk` | Build Android APK     |
 | `flutter analyze`   | Run static analysis   |
+| `flutter build apk` | Build Android APK     |
 
 ## Project Structure
 
 ```
-mobile/
-├── lib/
-│   ├── core/           # Core functionality
-│   ├── features/       # Feature modules (auth, home, books, etc.)
-│   ├── shared/         # Shared widgets and models
-│   ├── app.dart
-│   └── main.dart
-├── assets/             # Images, icons, fonts
-├── test/               # Tests
-└── pubspec.yaml        # Dependencies
+lib/
+├── main.dart                        # App entry point
+├── app.dart                         # MaterialApp config, theme provider (@riverpod)
+├── main_shell.dart                  # Bottom navigation shell (wraps all tabs)
+├── core/
+│   ├── animations/                  # Animation constants (AppAnimations)
+│   ├── constants/                   # App-wide constants (AppConstants, StorageKeys, ApiConstants)
+│   ├── router/                      # GoRouter config (AppRoutes)
+│   └── theme/                       # Design system (AppColors, AppTypography, AppSpacing, AppTheme)
+├── features/
+│   ├── auth/                        # Splash, onboarding, login, register, interest selection
+│   ├── home/                        # Home tab (banner carousel, book sections, categories)
+│   ├── books/                       # Book detail, PDF reader, audiobook player, see-all
+│   ├── library/                     # Library browsing with categories
+│   ├── search/                      # Book search
+│   ├── borrow/                      # Borrow history, confirmation dialogs
+│   ├── notifications/               # Notification list with filters
+│   ├── profile/                     # User profile, settings, sign-out
+│   ├── reader/                      # PDF reader screen
+│   ├── scanner/                     # QR code scanner
+│   └── stats/                       # Reading statistics
+└── shared/
+    ├── data/models/                 # Mock data for development
+    ├── domain/entities/             # Core entities (Book, User, Category, etc.)
+    └── presentation/widgets/        # Reusable widgets (AppButton, BookCard, ShimmerLoading, etc.)
 ```
 
 ## Design System
 
-- Primary: `#00522C` (Dark green)
+- Primary: `#00BC7D` (Green MaterialColor swatch)
 - Accent: `#F5A623` (Warm amber)
-- Fonts: Inter, Poppins, Merriweather
+- Fonts: Inter (body), Poppins (headings), Merriweather (reader)
+- All tokens centralized in `core/theme/` — never hardcode values
 - WCAG AA accessibility
