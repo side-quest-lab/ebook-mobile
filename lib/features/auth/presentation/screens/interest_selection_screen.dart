@@ -1,3 +1,4 @@
+import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -94,7 +95,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
 
     if (mounted) {
       setState(() => _isLoading = false);
-      context.go('/home');
+      context.go(AppRoutes.home);
     }
   }
 
@@ -116,7 +117,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       TextButton(
-                        onPressed: () => context.go('/home'),
+                        onPressed: () => context.go(AppRoutes.home),
                         child: Text(
                           'Skip',
                           style: AppTypography.labelLarge.copyWith(

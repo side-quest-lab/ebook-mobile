@@ -1,3 +1,4 @@
+import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
@@ -42,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (mounted) {
       setState(() => _isLoading = false);
-      context.go('/home');
+      context.go(AppRoutes.home);
     }
   }
 

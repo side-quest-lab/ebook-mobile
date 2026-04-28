@@ -1,3 +1,4 @@
+import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -33,10 +34,10 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _navigateToNext() async {
-    await Future.delayed(const Duration(milliseconds: 2500));
+    await Future.delayed(const Duration(seconds: 2));
     if (mounted) {
       // TODO: Check onboarding/auth status
-      context.go('/onboarding');
+      context.go(AppRoutes.onboarding);
     }
   }
 

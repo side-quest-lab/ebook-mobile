@@ -7,7 +7,7 @@ import 'package:e_book_library/features/auth/presentation/screens/onboarding_scr
 import 'package:e_book_library/features/auth/presentation/screens/login_screen.dart';
 import 'package:e_book_library/features/auth/presentation/screens/register_screen.dart';
 import 'package:e_book_library/features/auth/presentation/screens/interest_selection_screen.dart';
-import 'package:e_book_library/features/home/presentation/screens/main_shell.dart';
+import 'package:e_book_library/main_shell.dart';
 import 'package:e_book_library/features/search/presentation/screens/search_screen.dart';
 import 'package:e_book_library/features/books/presentation/screens/book_detail_screen.dart';
 import 'package:e_book_library/features/books/presentation/screens/listen_book_screen.dart';
@@ -19,14 +19,13 @@ import 'package:e_book_library/shared/data/models/mock_data.dart';
 
 part 'app_router.g.dart';
 
-/// Route path constants
 abstract class AppRoutes {
-  static const String splash = '/';
+  static const String home = '/';
+  static const String splash = '/splash';
   static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String register = '/register';
   static const String interests = '/interests';
-  static const String home = '/home';
   static const String search = '/search';
   static const String bookDetail = '/books/:id';
   static const String bookSummary = '/books/:id/summary';
@@ -45,62 +44,54 @@ GoRouter router(Ref ref) {
     initialLocation: AppRoutes.splash,
     debugLogDiagnostics: true,
     routes: [
-      // Splash
       GoRoute(
         path: AppRoutes.splash,
         name: 'splash',
         builder: (context, state) => const SplashScreen(),
       ),
 
-      // Onboarding
       GoRoute(
         path: AppRoutes.onboarding,
         name: 'onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
 
-      // Login
       GoRoute(
         path: AppRoutes.login,
         name: 'login',
         builder: (context, state) => const LoginScreen(),
       ),
 
-      // Register
       GoRoute(
         path: AppRoutes.register,
         name: 'register',
         builder: (context, state) => const RegisterScreen(),
       ),
 
-      // Interest selection
       GoRoute(
         path: AppRoutes.interests,
         name: 'interests',
         builder: (context, state) => const InterestSelectionScreen(),
       ),
 
-      // Main app (with bottom nav)
       GoRoute(
         path: AppRoutes.home,
         name: 'home',
         builder: (context, state) => const MainShell(),
       ),
 
-      // Search
       GoRoute(
         path: AppRoutes.search,
         name: 'search',
         builder: (context, state) => const SearchScreen(),
       ),
 
-      // Book detail
       GoRoute(
         path: AppRoutes.bookDetail,
         name: 'bookDetail',
         builder: (context, state) {
           final id = state.pathParameters['id']!;
-          // Find book from all mock data sources including QR books
+
           final book = MockData.allBooks
               .followedBy(MockData.continueReading)
               .firstWhere(
@@ -111,13 +102,12 @@ GoRouter router(Ref ref) {
         },
       ),
 
-      // PDF Reader
       GoRoute(
         path: AppRoutes.reader,
         name: 'reader',
         builder: (context, state) {
           final id = state.pathParameters['id']!;
-          // Find book from mock data
+
           final book =
               [
                 ...MockData.featuredBooks,
@@ -127,19 +117,18 @@ GoRouter router(Ref ref) {
                 (b) => b.id == id,
                 orElse: () => MockData.featuredBooks.first,
               );
-          // In a real app, pdfUrl would come from the API
+
           final pdfUrl = state.uri.queryParameters['pdfUrl'];
           return PDFReaderScreen(book: book, pdfUrl: pdfUrl);
         },
       ),
 
-      // Audio Book Player
       GoRoute(
         path: AppRoutes.audio,
         name: 'audio',
         builder: (context, state) {
           final id = state.pathParameters['id']!;
-          // Find book from mock data
+
           final book =
               [
                 ...MockData.featuredBooks,
@@ -149,27 +138,24 @@ GoRouter router(Ref ref) {
                 (b) => b.id == id,
                 orElse: () => MockData.featuredBooks.first,
               );
-          // Use Atomic Habits chapters as default, in a real app these would come from the API
+
           const chapters = MockData.atomicHabitsChapters;
           return ListenBookScreen(book: book, chapters: chapters);
         },
       ),
 
-      // Notifications
       GoRoute(
         path: AppRoutes.notifications,
         name: 'notifications',
         builder: (context, state) => const NotificationsScreen(),
       ),
 
-      // Borrow History
       GoRoute(
         path: AppRoutes.borrowHistory,
         name: 'borrowHistory',
         builder: (context, state) => const BorrowHistoryScreen(),
       ),
 
-      // See All
       GoRoute(
         path: AppRoutes.seeAll,
         name: 'seeAll',
@@ -181,7 +167,6 @@ GoRouter router(Ref ref) {
       ),
     ],
 
-    // Error page
     errorBuilder: (context, state) => Scaffold(
       body: Center(
         child: Column(

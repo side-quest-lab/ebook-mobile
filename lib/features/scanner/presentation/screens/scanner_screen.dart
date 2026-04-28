@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -334,7 +335,7 @@ class _ScannerScreenState extends State<ScannerScreen>
             // Close button
             _CircleButton(
               icon: PhosphorIcons.x(PhosphorIconsStyle.bold),
-              onTap: () => context.go('/home'),
+              onTap: () => context.go(AppRoutes.home),
             ),
 
             // Title

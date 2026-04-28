@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:go_router/go_router.dart';
+import 'package:e_book_library/core/router/app_router.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/features/home/presentation/widgets/banner_carousel.dart';
+import 'package:e_book_library/features/home/presentation/widgets/book_section.dart';
+import 'package:e_book_library/features/home/presentation/widgets/categories_section.dart';
+import 'package:e_book_library/features/notifications/presentation/providers/notifications_provider.dart';
+
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final unreadCount = ref.watch(unreadNotificationsCountProvider);
+
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          floating: true,
+          backgroundColor: theme.scaffoldBackgroundColor,
+          elevation: 0,
+          toolbarHeight: 70,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Hello, Alex',
+                    style: AppTypography.bodyMedium.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  const Text(
+                    '👋',
+                    style: TextStyle(fontFamily: '.SF UI Text', fontSize: 14),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                'Find your next read',
+                style: AppTypography.titleLarge.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            AppIconButton(
+              icon: PhosphorIcons.magnifyingGlass(PhosphorIconsStyle.regular),
+              onPressed: () => context.push(AppRoutes.search),
+            ),
+            AppIconButton(
+              icon: PhosphorIcons.bell(PhosphorIconsStyle.regular),
+              onPressed: () => context.push(AppRoutes.notifications),
+              hasBadge: unreadCount > 0,
+              badgeCount: unreadCount,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+          ],
+        ),
+
+        SliverToBoxAdapter(
+          child: const BannerCarousel().animate().fadeIn().slideY(
+            begin: 0.1,
+            end: 0,
+          ),
+        ),
+
+        if (MockData.continueReading.isNotEmpty)
+          SliverToBoxAdapter(
+            child: BookSection(
+              title: 'Continue Reading',
+              books: MockData.continueReading,
+              showProgress: true,
+              collectionId: 'continue-reading',
+            )
+                .animate(delay: const Duration(milliseconds: 100))
+                .fadeIn()
+                .slideY(begin: 0.05, end: 0),
+          ),
+
+        SliverToBoxAdapter(
+          child: const BookSection(
+            title: 'Trending Now',
+            emoji: '🔥',
+            books: MockData.trendingBooks,
+            collectionId: 'trending',
+          )
+              .animate(delay: const Duration(milliseconds: 150))
+              .fadeIn()
+              .slideY(begin: 0.05, end: 0),
+        ),
+
+        SliverToBoxAdapter(
+          child: const CategoriesSection()
+              .animate(delay: const Duration(milliseconds: 200))
+              .fadeIn()
+              .slideY(begin: 0.05, end: 0),
+        ),
+
+        SliverToBoxAdapter(
+          child: const BookSection(
+            title: 'Staff Picks',
+            emoji: '⭐',
+            books: MockData.featuredBooks,
+            collectionId: 'staff-picks',
+          )
+              .animate(delay: const Duration(milliseconds: 250))
+              .fadeIn()
+              .slideY(begin: 0.05, end: 0),
+        ),
+
+        const SliverToBoxAdapter(child: SizedBox(height: 100)),
+      ],
+    );
+  }
+}
