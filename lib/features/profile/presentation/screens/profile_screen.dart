@@ -7,7 +7,7 @@ import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/router/app_router.dart';
-import 'package:e_book_library/app.dart';
+import 'package:e_book_library/main.dart';
 import 'package:e_book_library/shared/domain/entities/entities.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';

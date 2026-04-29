@@ -213,7 +213,7 @@ final class FilteredNotificationsProvider
 }
 
 String _$filteredNotificationsHash() =>
-    r'8501f370446858ce05b515b874552dae0d66449d';
+    r'5e0a6a226b81f1c042ead3f2c4ab180024bafb0a';
 
 /// Count of unread notifications — used by the bell badge in the app bar
 
@@ -260,7 +260,7 @@ final class UnreadNotificationsCountProvider
 }
 
 String _$unreadNotificationsCountHash() =>
-    r'89001439c5e89afb01292ebef9e3021426c74971';
+    r'96e8509639c717dcfa11b5875b2237dc3e8e9d1e';
 
 /// Groups the filtered list into date buckets: Today / Yesterday / Earlier
 
