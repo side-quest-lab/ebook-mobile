@@ -30,9 +30,6 @@ dependencies:
 
   go_router: ^17.1.0
 
-  get_it: ^9.2.1
-  injectable: ^2.4.4
-
   dartz: ^0.10.1
   equatable: ^2.0.5
 
@@ -44,6 +41,7 @@ dependencies:
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.4
   path_provider: ^2.1.5
 
   mobile_scanner: ^7.2.0
@@ -52,10 +50,6 @@ dependencies:
 
   just_audio: ^0.10.5
   audio_service: ^0.18.18
-
-  firebase_core: ^4.6.0
-  firebase_auth: ^6.3.0
-  google_sign_in: ^7.2.0
 
   intl: ^0.20.1
   url_launcher: ^6.3.1
@@ -72,7 +66,6 @@ dev_dependencies:
   json_serializable: ^6.9.2
   riverpod_generator: ^4.0.0+1
   freezed: ^3.2.3
-  injectable_generator: ^2.6.2
 
 flutter:
   uses-material-design: true
