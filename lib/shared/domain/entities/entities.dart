@@ -95,7 +95,8 @@ class Book extends Equatable {
 /// User entity
 class User extends Equatable {
   final String id;
-  final String name;
+  final String firstName;
+  final String lastName;
   final String email;
   final String? avatarUrl;
   final MembershipTier tier;
@@ -107,7 +108,8 @@ class User extends Equatable {
 
   const User({
     required this.id,
-    required this.name,
+    required this.firstName,
+    required this.lastName,
     required this.email,
     this.avatarUrl,
     this.tier = MembershipTier.free,
@@ -118,12 +120,20 @@ class User extends Equatable {
     this.totalReadingTime = Duration.zero,
   });
 
+  /// Full name for display — backward compatible with old `name` field
+  String get name => '$firstName $lastName';
+
   String get initials {
-    final parts = name.split(' ');
-    if (parts.length >= 2) {
-      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    if (firstName.isNotEmpty && lastName.isNotEmpty) {
+      return '${firstName[0]}${lastName[0]}'.toUpperCase();
     }
-    return name.substring(0, 2).toUpperCase();
+    if (firstName.isNotEmpty) {
+      return firstName.substring(0, 2).toUpperCase();
+    }
+    if (lastName.isNotEmpty) {
+      return lastName.substring(0, 2).toUpperCase();
+    }
+    return '??';
   }
 
   @override

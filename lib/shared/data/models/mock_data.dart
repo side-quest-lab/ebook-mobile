@@ -5,7 +5,8 @@ class MockData {
 
   static User get currentUser => User(
     id: 'user-1',
-    name: 'Alex Chen',
+    firstName: 'Alex',
+    lastName: 'Chen',
     email: 'alex.chen@example.com',
     avatarUrl: 'https://i.pravatar.cc/150?u=alex',
     tier: MembershipTier.premium,
