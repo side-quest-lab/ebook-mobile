@@ -2,21 +2,22 @@ import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
-/// Splash screen with animated branding
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
@@ -35,9 +36,31 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _navigateToNext() async {
     await Future.delayed(const Duration(seconds: 2));
-    if (mounted) {
-      // TODO: Check onboarding/auth status
-      context.go(AppRoutes.onboarding);
+    if (!mounted) return;
+
+    final tokenStorage = ref.read(tokenStorageProvider);
+    final isOnboardingComplete = tokenStorage.isOnboardingComplete();
+
+    if (!isOnboardingComplete) {
+      if (mounted) context.go(AppRoutes.onboarding);
+      return;
+    }
+
+    await ref.read(authProvider.notifier).checkAuth();
+
+    if (!mounted) return;
+
+    final authState = ref
+        .read(authProvider)
+        .when(
+          data: (state) => state,
+          loading: () => null,
+          error: (err, st) => null,
+        );
+    if (authState?.isAuthenticated ?? false) {
+      context.go(AppRoutes.home);
+    } else {
+      context.go(AppRoutes.login);
     }
   }
 

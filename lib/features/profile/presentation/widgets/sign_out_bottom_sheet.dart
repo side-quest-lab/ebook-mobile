@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
-class SignOutBottomSheet extends StatelessWidget {
+class SignOutBottomSheet extends ConsumerWidget {
   const SignOutBottomSheet({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final bottomPadding = MediaQuery.of(context).padding.bottom;
 
@@ -65,8 +69,11 @@ class SignOutBottomSheet extends StatelessWidget {
 
               AppButton(
                 text: 'Sign Out',
-                onPressed: () {
-                  Navigator.pop(context);
+                onPressed: () async {
+                  await ref.read(authProvider.notifier).logout();
+                  if (context.mounted) {
+                    context.go(AppRoutes.login);
+                  }
                 },
                 isFullWidth: true,
               ),

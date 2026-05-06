@@ -1,23 +1,26 @@
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
-class InterestSelectionScreen extends StatefulWidget {
+class InterestSelectionScreen extends ConsumerStatefulWidget {
   const InterestSelectionScreen({super.key});
 
   @override
-  State<InterestSelectionScreen> createState() =>
+  ConsumerState<InterestSelectionScreen> createState() =>
       _InterestSelectionScreenState();
 }
 
-class _InterestSelectionScreenState extends State<InterestSelectionScreen>
+class _InterestSelectionScreenState
+    extends ConsumerState<InterestSelectionScreen>
     with SingleTickerProviderStateMixin {
   final Set<String> _selectedInterests = {};
   bool _isLoading = false;
@@ -90,8 +93,7 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
     setState(() => _isLoading = true);
     _confettiController.forward();
 
-    // Simulate saving preferences
-    await Future.delayed(const Duration(seconds: 1));
+    await ref.read(tokenStorageProvider).setOnboardingComplete(value: true);
 
     if (mounted) {
       setState(() => _isLoading = false);
@@ -107,12 +109,10 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
       body: SafeArea(
         child: Column(
           children: [
-            // Header
             Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 children: [
-                  // Skip button row
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -130,7 +130,6 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
 
                   const SizedBox(height: AppSpacing.md),
 
-                  // Animated icon
                   Container(
                         padding: const EdgeInsets.all(AppSpacing.lg),
                         decoration: BoxDecoration(
@@ -179,7 +178,6 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
 
                   const SizedBox(height: AppSpacing.md),
 
-                  // Selection counter
                   AnimatedContainer(
                     duration: AppAnimations.durationNormal,
                     padding: const EdgeInsets.symmetric(
@@ -230,7 +228,6 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
               ),
             ),
 
-            // Interest grid
             Expanded(
               child: GridView.builder(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -260,7 +257,6 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
               ),
             ),
 
-            // Bottom section
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
@@ -278,7 +274,6 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Hint text
                     if (_selectedInterests.length < 3)
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -324,7 +319,6 @@ class _InterestSelectionScreenState extends State<InterestSelectionScreen>
   }
 }
 
-// Interest item model
 class _InterestItem {
   final String id;
   final String name;
@@ -334,7 +328,6 @@ class _InterestItem {
   const _InterestItem(this.id, this.name, this.emoji, this.color);
 }
 
-// Interest chip widget
 class _InterestChip extends StatelessWidget {
   final _InterestItem interest;
   final bool isSelected;
@@ -381,7 +374,6 @@ class _InterestChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Emoji
             AnimatedContainer(
               duration: AppAnimations.durationFast,
               child: Text(
@@ -391,7 +383,6 @@ class _InterestChip extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.sm),
 
-            // Name
             Flexible(
               child: Text(
                 interest.name,
@@ -406,7 +397,6 @@ class _InterestChip extends StatelessWidget {
               ),
             ),
 
-            // Check icon
             if (isSelected) ...[
               const SizedBox(width: AppSpacing.xs),
               SizedBox(

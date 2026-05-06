@@ -7,6 +7,8 @@ import 'package:e_book_library/features/auth/presentation/screens/onboarding_scr
 import 'package:e_book_library/features/auth/presentation/screens/login_screen.dart';
 import 'package:e_book_library/features/auth/presentation/screens/register_screen.dart';
 import 'package:e_book_library/features/auth/presentation/screens/interest_selection_screen.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
+import 'package:e_book_library/features/auth/domain/auth_state.dart';
 import 'package:e_book_library/main_shell.dart';
 import 'package:e_book_library/features/search/presentation/screens/search_screen.dart';
 import 'package:e_book_library/features/books/presentation/screens/book_detail_screen.dart';
@@ -40,9 +42,32 @@ abstract class AppRoutes {
 
 @riverpod
 GoRouter router(Ref ref) {
+  final authAsync = ref.watch(authProvider);
+
   return GoRouter(
     initialLocation: AppRoutes.splash,
     debugLogDiagnostics: true,
+    redirect: (context, state) {
+      if (state.matchedLocation == AppRoutes.splash) return null;
+
+      if (authAsync.isLoading) return null;
+
+      final isAuthenticated = authAsync.when(
+        data: (state) => state.status == AuthStatus.authenticated,
+        loading: () => false,
+        error: (err, st) => false,
+      );
+      final isAuthRoute = [
+        AppRoutes.onboarding,
+        AppRoutes.login,
+        AppRoutes.register,
+        AppRoutes.interests,
+      ].contains(state.matchedLocation);
+
+      if (isAuthenticated && isAuthRoute) return AppRoutes.home;
+      if (!isAuthenticated && !isAuthRoute) return AppRoutes.login;
+      return null;
+    },
     routes: [
       GoRoute(
         path: AppRoutes.splash,

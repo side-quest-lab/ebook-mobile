@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:step_progress/step_progress.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:go_router/go_router.dart';
@@ -8,16 +9,19 @@ import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
+import 'package:e_book_library/core/router/app_router.dart';
+import 'package:e_book_library/features/auth/domain/auth_exceptions.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 
-class RegisterScreen extends StatefulWidget {
+class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  ConsumerState<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen>
+class _RegisterScreenState extends ConsumerState<RegisterScreen>
     with TickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _fullNameController = TextEditingController();
@@ -75,16 +79,32 @@ class _RegisterScreenState extends State<RegisterScreen>
     }
   }
 
-  void _handleRegister() async {
+  Future<void> _handleRegister() async {
     if (!_formKey.currentState!.validate() || !_acceptTerms) return;
 
     setState(() => _isLoading = true);
 
-    await Future.delayed(const Duration(seconds: 2));
+    final nameParts = _fullNameController.text.trim().split(' ');
+    final firstName = nameParts.first;
+    final lastName =
+        nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
 
-    if (mounted) {
-      setState(() => _isLoading = false);
-      context.go('/interests');
+    try {
+      await ref.read(authProvider.notifier).register(
+            firstName,
+            lastName,
+            _emailController.text.trim(),
+            _passwordController.text,
+          );
+      if (mounted) context.go(AppRoutes.interests);
+    } on AuthException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 

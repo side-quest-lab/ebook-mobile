@@ -1,22 +1,31 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:e_book_library/main.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
+import 'package:e_book_library/features/auth/presentation/screens/login_screen.dart';
 
 void main() {
-  testWidgets('E-Book Library App smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const ProviderScope(child: EBookLibraryApp()));
+  setUpAll(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
-    // Verify that the app title is displayed
-    expect(find.text('E-Book Library'), findsOneWidget);
-    expect(find.text('Coming soon...'), findsOneWidget);
+  testWidgets('LoginScreen renders with auth providers', (
+    WidgetTester tester,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+          child: const MaterialApp(home: LoginScreen()),
+        ),
+      );
+
+      expect(find.text('Welcome Back'), findsOneWidget);
+      expect(find.text('Sign in'), findsOneWidget);
+    });
   });
 }

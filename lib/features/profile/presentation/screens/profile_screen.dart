@@ -8,6 +8,7 @@ import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/main.dart';
+import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 import 'package:e_book_library/features/profile/presentation/widgets/profile_header.dart';
@@ -22,7 +23,12 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final user = MockData.currentUser;
+    final authState = ref.watch(authProvider);
+    final user = authState.when(
+      data: (state) => state.user ?? MockData.currentUser,
+      loading: () => MockData.currentUser,
+      error: (err, st) => MockData.currentUser,
+    );
     final themeMode = ref.watch(themeModeProvider);
     final isDarkMode =
         themeMode == ThemeMode.dark ||
