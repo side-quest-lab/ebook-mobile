@@ -58,4 +58,25 @@ class TokenStorage {
   Future<void> clearUserId() async {
     await _prefs.remove(StorageKeys.userId);
   }
+
+  Future<void> saveTokenExpiry({
+    required int expiresIn,
+    required int refreshExpiresIn,
+  }) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await _prefs.setInt(StorageKeys.accessTokenExpiresAt, now + expiresIn * 1000);
+    await _prefs.setInt(StorageKeys.refreshTokenExpiresAt, now + refreshExpiresIn * 1000);
+  }
+
+  /// Whether the access token is expired or within 60 seconds of expiry.
+  Future<bool> isAccessTokenExpired() async {
+    final expiresAt = _prefs.getInt(StorageKeys.accessTokenExpiresAt);
+    if (expiresAt == null) return true;
+    return DateTime.now().millisecondsSinceEpoch >= expiresAt - 60000;
+  }
+
+  Future<void> clearExpiry() async {
+    await _prefs.remove(StorageKeys.accessTokenExpiresAt);
+    await _prefs.remove(StorageKeys.refreshTokenExpiresAt);
+  }
 }

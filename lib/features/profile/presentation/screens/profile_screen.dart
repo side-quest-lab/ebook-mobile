@@ -8,8 +8,9 @@ import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/main.dart';
+import 'package:e_book_library/features/auth/domain/auth_exceptions.dart';
 import 'package:e_book_library/features/auth/presentation/providers/auth_providers.dart';
-import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/shared/domain/entities/entities.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 import 'package:e_book_library/features/profile/presentation/widgets/profile_header.dart';
 import 'package:e_book_library/features/profile/presentation/widgets/membership_card.dart';
@@ -22,13 +23,67 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final authState = ref.watch(authProvider);
-    final user = authState.when(
-      data: (state) => state.user ?? MockData.currentUser,
-      loading: () => MockData.currentUser,
-      error: (err, st) => MockData.currentUser,
+    final authAsync = ref.watch(authProvider);
+
+    return authAsync.when(
+      data: (state) {
+        final user = state.user;
+        if (user == null) return _buildNotSignedIn(context);
+        return _buildProfileContent(context, ref, user);
+      },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, st) => _buildError(context, err, ref),
     );
+  }
+
+  Widget _buildNotSignedIn(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            PhosphorIcons.userCircle(PhosphorIconsStyle.regular),
+            size: 80,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            'Not signed in',
+            style: AppTypography.titleMedium,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildError(BuildContext context, Object err, WidgetRef ref) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            PhosphorIcons.warning(PhosphorIconsStyle.regular),
+            size: 64,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            err is AuthException ? err.message : 'Something went wrong',
+            style: AppTypography.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AppButton(
+            text: 'Retry',
+            onPressed: () => ref.invalidate(authProvider),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProfileContent(BuildContext context, WidgetRef ref, User user) {
+    final theme = Theme.of(context);
     final themeMode = ref.watch(themeModeProvider);
     final isDarkMode =
         themeMode == ThemeMode.dark ||

@@ -81,6 +81,7 @@ class AuthRepository {
     }
     await _tokenStorage.clearTokens();
     await _tokenStorage.clearUserId();
+    await _tokenStorage.clearExpiry();
   }
 
   Future<User?> getCurrentUser() async {
@@ -88,6 +89,8 @@ class AuthRepository {
     if (token == null || token.isEmpty) {
       return null;
     }
+
+    await _ensureValidToken();
 
     try {
       final response = await _apiService.getCurrentUser();
@@ -115,6 +118,18 @@ class AuthRepository {
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
     );
+    await _tokenStorage.saveTokenExpiry(
+      expiresIn: tokens.expiresIn,
+      refreshExpiresIn: tokens.refreshExpiresIn,
+    );
+  }
+
+  /// Proactively refresh the access token if it is near expiry.
+  Future<void> _ensureValidToken() async {
+    final isExpired = await _tokenStorage.isAccessTokenExpired();
+    if (isExpired) {
+      await refreshTokens();
+    }
   }
 
   User _mapUserResponse(UserResponse response) {
