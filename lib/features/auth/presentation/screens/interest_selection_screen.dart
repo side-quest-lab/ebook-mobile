@@ -2,7 +2,7 @@ import 'package:e_book_library/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -143,8 +143,8 @@ class _InterestSelectionScreenState
                             ),
                           ],
                         ),
-                        child: Icon(
-                          PhosphorIcons.heartStraight(PhosphorIconsStyle.fill),
+                        child: const Icon(
+                          LucideIcons.heart,
                           color: Colors.white,
                           size: 40,
                         ),
@@ -200,12 +200,8 @@ class _InterestSelectionScreenState
                       children: [
                         Icon(
                           _selectedInterests.length >= 3
-                              ? PhosphorIcons.checkCircle(
-                                  PhosphorIconsStyle.fill,
-                                )
-                              : PhosphorIcons.circle(
-                                  PhosphorIconsStyle.regular,
-                                ),
+                              ? LucideIcons.circleCheck
+                              : LucideIcons.circle,
                           size: 18,
                           color: _selectedInterests.length >= 3
                               ? AppColors.success
@@ -281,7 +277,7 @@ class _InterestSelectionScreenState
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              PhosphorIcons.info(PhosphorIconsStyle.regular),
+                              LucideIcons.info,
                               size: 16,
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
@@ -306,7 +302,7 @@ class _InterestSelectionScreenState
                       isLoading: _isLoading,
                       isFullWidth: true,
                       size: AppButtonSize.large,
-                      icon: PhosphorIcons.arrowRight(PhosphorIconsStyle.bold),
+                      icon: LucideIcons.arrowRight,
                     ),
                   ],
                 ),
@@ -403,7 +399,7 @@ class _InterestChip extends StatelessWidget {
                     width: 18,
                     height: 18,
                     child: Icon(
-                      PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
+                      LucideIcons.circleCheck,
                       color: interest.color,
                       size: 18,
                     ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
@@ -60,7 +60,7 @@ class _LibraryScreenState extends State<LibraryScreen>
                 onChanged: (value) => setState(() => _isGridView = value),
               ),
               AppIconButton(
-                icon: PhosphorIcons.funnelSimple(PhosphorIconsStyle.regular),
+                icon: LucideIcons.filter,
                 onPressed: () => _showFilterSheet(context),
               ),
               const SizedBox(width: AppSpacing.sm),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -58,8 +58,7 @@ class MembershipCard extends StatelessWidget {
                           Icon(
                             _getTierIcon(isPremium, isVip),
                             size: 14,
-                            color:
-                                isPremium ? Colors.white : AppColors.primary,
+                            color: isPremium ? Colors.white : AppColors.primary,
                           ),
                           const SizedBox(width: AppSpacing.xs),
                           Text(
@@ -76,7 +75,7 @@ class MembershipCard extends StatelessWidget {
                       ),
                     ),
                     Icon(
-                      PhosphorIcons.dotsThree(PhosphorIconsStyle.bold),
+                      LucideIcons.ellipsis,
                       size: 20,
                       color: isPremium
                           ? Colors.white.withValues(alpha: 0.7)
@@ -260,9 +259,9 @@ class MembershipCard extends StatelessWidget {
   }
 
   IconData _getTierIcon(bool isPremium, bool isVip) {
-    if (isVip) return PhosphorIcons.diamond(PhosphorIconsStyle.fill);
-    if (isPremium) return PhosphorIcons.crown(PhosphorIconsStyle.fill);
-    return PhosphorIcons.bookOpen(PhosphorIconsStyle.fill);
+    if (isVip) return LucideIcons.gem;
+    if (isPremium) return LucideIcons.award;
+    return LucideIcons.bookOpen;
   }
 
   String _getTierName(bool isPremium, bool isVip) {

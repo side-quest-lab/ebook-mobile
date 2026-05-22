@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:io';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -277,11 +277,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            PhosphorIcons.filePdf(PhosphorIconsStyle.duotone),
-            size: 80,
-            color: const Color(0xFF9E9E9E),
-          ),
+          const Icon(LucideIcons.fileText, size: 80, color: Color(0xFF9E9E9E)),
           const SizedBox(height: AppSpacing.md),
           Text(
             'PDF Not Available',
@@ -322,10 +318,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
             children: [
               // Back button
               IconButton(
-                icon: Icon(
-                  PhosphorIcons.arrowLeft(PhosphorIconsStyle.regular),
-                  size: 24,
-                ),
+                icon: const Icon(LucideIcons.arrowLeft, size: 24),
                 onPressed: () => Navigator.of(context).pop(),
                 tooltip: 'Back',
               ),
@@ -359,9 +352,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
               // Fullscreen toggle
               IconButton(
                 icon: Icon(
-                  _isFullscreen
-                      ? PhosphorIcons.arrowsIn(PhosphorIconsStyle.regular)
-                      : PhosphorIcons.arrowsOut(PhosphorIconsStyle.regular),
+                  _isFullscreen ? LucideIcons.minimize : LucideIcons.maximize,
                   size: 24,
                 ),
                 onPressed: _toggleFullscreen,
@@ -442,10 +433,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                   children: [
                     // Previous page
                     IconButton(
-                      icon: Icon(
-                        PhosphorIcons.caretLeft(PhosphorIconsStyle.regular),
-                        size: 28,
-                      ),
+                      icon: const Icon(LucideIcons.chevronLeft, size: 28),
                       onPressed: _currentPage > 0 ? _previousPage : null,
                       tooltip: 'Previous Page',
                     ),
@@ -475,9 +463,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                               ),
                               const SizedBox(width: AppSpacing.xs),
                               Icon(
-                                PhosphorIcons.caretDown(
-                                  PhosphorIconsStyle.regular,
-                                ),
+                                LucideIcons.chevronDown,
                                 size: 16,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -489,10 +475,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                     const SizedBox(width: AppSpacing.sm),
                     // Next page
                     IconButton(
-                      icon: Icon(
-                        PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
-                        size: 28,
-                      ),
+                      icon: const Icon(LucideIcons.chevronRight, size: 28),
                       onPressed: _currentPage < _totalPages - 1
                           ? _nextPage
                           : null,
@@ -503,8 +486,8 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
                     IconButton(
                       icon: Icon(
                         _brightness > 0.5
-                            ? PhosphorIcons.sun(PhosphorIconsStyle.regular)
-                            : PhosphorIcons.sunDim(PhosphorIconsStyle.regular),
+                            ? LucideIcons.sun
+                            : LucideIcons.sunMedium,
                         size: 24,
                       ),
                       onPressed: _showBrightnessDialog,
@@ -547,8 +530,8 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              PhosphorIcons.warningCircle(PhosphorIconsStyle.regular),
+            const Icon(
+              LucideIcons.alertCircle,
               size: 64,
               color: AppColors.error,
             ),
@@ -568,7 +551,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
             const SizedBox(height: AppSpacing.lg),
             ElevatedButton.icon(
               onPressed: () => Navigator.of(context).pop(),
-              icon: Icon(PhosphorIcons.arrowLeft(PhosphorIconsStyle.regular)),
+              icon: const Icon(LucideIcons.arrowLeft),
               label: const Text('Go Back'),
             ),
           ],
@@ -626,9 +609,7 @@ class _PDFReaderScreenState extends State<PDFReaderScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                _brightness > 0.5
-                    ? PhosphorIcons.sun(PhosphorIconsStyle.regular)
-                    : PhosphorIcons.sunDim(PhosphorIconsStyle.regular),
+                _brightness > 0.5 ? LucideIcons.sun : LucideIcons.sunMedium,
                 size: 48,
                 color: const Color(0xFF757575),
               ),

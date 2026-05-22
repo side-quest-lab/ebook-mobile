@@ -93,8 +93,7 @@ class _AppTextFieldState extends State<AppTextField> {
         errorText: widget.errorText?.isNotEmpty == true
             ? widget.errorText
             : null,
-        prefixIcon:
-            widget.prefixIcon != null ? Icon(widget.prefixIcon) : null,
+        prefixIcon: widget.prefixIcon != null ? Icon(widget.prefixIcon) : null,
         suffixIcon: _suffixIcon,
       ),
     );
@@ -155,16 +154,16 @@ class _AppSearchBarState extends State<AppSearchBar> {
   }
 
   List<Widget> get _trailing => [
-        if (_hasText && widget.onClear != null)
-          IconButton(
-            icon: const Icon(Icons.close_rounded),
-            onPressed: () {
-              _controller.clear();
-              widget.onClear?.call();
-            },
-          ).animate().scale(duration: AppAnimations.durationFast),
-        ...?widget.trailing,
-      ];
+    if (_hasText && widget.onClear != null)
+      IconButton(
+        icon: const Icon(Icons.close_rounded),
+        onPressed: () {
+          _controller.clear();
+          widget.onClear?.call();
+        },
+      ).animate().scale(duration: AppAnimations.durationFast),
+    ...?widget.trailing,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -206,9 +205,8 @@ class AppChip extends StatelessWidget {
       showCheckmark: false,
       color: selectedColor != null
           ? WidgetStateProperty.resolveWith(
-              (states) => states.contains(WidgetState.selected)
-                  ? selectedColor
-                  : null,
+              (states) =>
+                  states.contains(WidgetState.selected) ? selectedColor : null,
             )
           : null,
     );

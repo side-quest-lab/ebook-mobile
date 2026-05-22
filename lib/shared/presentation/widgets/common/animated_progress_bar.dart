@@ -26,10 +26,7 @@ class AnimatedProgressBar extends StatelessWidget {
 
     return Container(
       height: height,
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: radius,
-      ),
+      decoration: BoxDecoration(color: bgColor, borderRadius: radius),
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Stack(

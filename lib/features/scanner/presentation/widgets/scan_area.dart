@@ -7,7 +7,11 @@ class ScanArea extends StatelessWidget {
   final AnimationController controller;
   final bool isScanning;
 
-  const ScanArea({required this.controller, required this.isScanning, super.key});
+  const ScanArea({
+    required this.controller,
+    required this.isScanning,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -61,15 +65,15 @@ class ScanArea extends StatelessWidget {
 
   Widget _buildCorner(Alignment alignment, double rotation) {
     return Align(
-      alignment: alignment,
-      child: Transform.rotate(
-        angle: rotation,
-        child: CustomPaint(
-          size: const Size(40, 40),
-          painter: _CornerPainter(),
-        ),
-      ),
-    )
+          alignment: alignment,
+          child: Transform.rotate(
+            angle: rotation,
+            child: CustomPaint(
+              size: const Size(40, 40),
+              painter: _CornerPainter(),
+            ),
+          ),
+        )
         .animate(onComplete: (controller) => controller.repeat(reverse: true))
         .scaleXY(
           begin: 1,

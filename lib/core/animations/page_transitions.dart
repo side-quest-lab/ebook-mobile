@@ -9,7 +9,7 @@ class AppPageTransitions {
   // ============================================
   // FADE THROUGH (Navigation rail, tabs)
   // ============================================
-  
+
   /// Fade through transition for navigation changes
   static Widget fadeThroughTransition(
     Widget child,
@@ -117,10 +117,7 @@ class AppPageTransitions {
       opaque: false,
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeScaleTransition(
-          animation: animation,
-          child: child,
-        );
+        return FadeScaleTransition(animation: animation, child: child);
       },
       transitionDuration: AppAnimations.durationNormal,
       reverseTransitionDuration: AppAnimations.durationFast,
@@ -137,28 +134,21 @@ class AppPageTransitions {
       opaque: false,
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final offsetAnimation = Tween<Offset>(
-          begin: const Offset(0, 1),
-          end: Offset.zero,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: AppAnimations.emphasized,
-        ));
+        final offsetAnimation =
+            Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero).animate(
+              CurvedAnimation(
+                parent: animation,
+                curve: AppAnimations.emphasized,
+              ),
+            );
 
-        final fadeAnimation = Tween<double>(
-          begin: 0.0,
-          end: 1.0,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: const Interval(0.0, 0.5),
-        ));
+        final fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+          CurvedAnimation(parent: animation, curve: const Interval(0.0, 0.5)),
+        );
 
         return FadeTransition(
           opacity: fadeAnimation,
-          child: SlideTransition(
-            position: offsetAnimation,
-            child: child,
-          ),
+          child: SlideTransition(position: offsetAnimation, child: child),
         );
       },
       transitionDuration: AppAnimations.durationMedium,
@@ -171,28 +161,28 @@ class AppPageTransitions {
     return PageRouteBuilder<T>(
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final offsetAnimation = Tween<Offset>(
-          begin: const Offset(1, 0),
-          end: Offset.zero,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: AppAnimations.emphasized,
-        ));
+        final offsetAnimation =
+            Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero).animate(
+              CurvedAnimation(
+                parent: animation,
+                curve: AppAnimations.emphasized,
+              ),
+            );
 
-        final secondaryOffset = Tween<Offset>(
-          begin: Offset.zero,
-          end: const Offset(-0.3, 0),
-        ).animate(CurvedAnimation(
-          parent: secondaryAnimation,
-          curve: AppAnimations.emphasized,
-        ));
+        final secondaryOffset =
+            Tween<Offset>(
+              begin: Offset.zero,
+              end: const Offset(-0.3, 0),
+            ).animate(
+              CurvedAnimation(
+                parent: secondaryAnimation,
+                curve: AppAnimations.emphasized,
+              ),
+            );
 
         return SlideTransition(
           position: secondaryOffset,
-          child: SlideTransition(
-            position: offsetAnimation,
-            child: child,
-          ),
+          child: SlideTransition(position: offsetAnimation, child: child),
         );
       },
       transitionDuration: AppAnimations.pageTransition,
@@ -201,25 +191,20 @@ class AppPageTransitions {
   }
 
   /// Hero-like expand transition
-  static Route<T> expand<T>(Widget page, {Alignment alignment = Alignment.center}) {
+  static Route<T> expand<T>(
+    Widget page, {
+    Alignment alignment = Alignment.center,
+  }) {
     return PageRouteBuilder<T>(
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final scaleAnimation = Tween<double>(
-          begin: 0.8,
-          end: 1.0,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: AppAnimations.emphasized,
-        ));
+        final scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+          CurvedAnimation(parent: animation, curve: AppAnimations.emphasized),
+        );
 
-        final fadeAnimation = Tween<double>(
-          begin: 0.0,
-          end: 1.0,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: const Interval(0.0, 0.6),
-        ));
+        final fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+          CurvedAnimation(parent: animation, curve: const Interval(0.0, 0.6)),
+        );
 
         return FadeTransition(
           opacity: fadeAnimation,
@@ -245,7 +230,9 @@ extension NavigationExtensions on BuildContext {
 
   /// Navigate with shared axis horizontal
   Future<T?> pushSharedAxisHorizontal<T>(Widget page) {
-    return Navigator.of(this).push(AppPageTransitions.sharedAxisHorizontal(page));
+    return Navigator.of(
+      this,
+    ).push(AppPageTransitions.sharedAxisHorizontal(page));
   }
 
   /// Navigate with shared axis vertical
@@ -264,7 +251,12 @@ extension NavigationExtensions on BuildContext {
   }
 
   /// Navigate with expand animation
-  Future<T?> pushExpand<T>(Widget page, {Alignment alignment = Alignment.center}) {
-    return Navigator.of(this).push(AppPageTransitions.expand(page, alignment: alignment));
+  Future<T?> pushExpand<T>(
+    Widget page, {
+    Alignment alignment = Alignment.center,
+  }) {
+    return Navigator.of(
+      this,
+    ).push(AppPageTransitions.expand(page, alignment: alignment));
   }
 }

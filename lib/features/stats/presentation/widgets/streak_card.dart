@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 
@@ -32,20 +32,16 @@ class StreakCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            child: Center(
-              child: Icon(
-                PhosphorIcons.fire(PhosphorIconsStyle.fill),
-                size: 32,
-                color: Colors.white,
-              ),
-            ),
-          )
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: const Center(
+                  child: Icon(LucideIcons.flame, size: 32, color: Colors.white),
+                ),
+              )
               .animate(
                 onComplete: (controller) => controller.repeat(reverse: true),
               )

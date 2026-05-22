@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -41,7 +41,7 @@ class NotificationItem extends StatelessWidget {
             onPressed: (_) => onDismiss(),
             backgroundColor: AppColors.error,
             foregroundColor: Colors.white,
-            icon: PhosphorIcons.trash(PhosphorIconsStyle.bold),
+            icon: LucideIcons.trash2,
             label: 'Delete',
             borderRadius: const BorderRadius.horizontal(
               right: Radius.circular(AppRadius.md),
@@ -219,29 +219,29 @@ class _NotificationTypeStyle {
 
 _NotificationTypeStyle _typeStyle(NotificationType type) {
   return switch (type) {
-    NotificationType.bookAvailable => _NotificationTypeStyle(
-      icon: PhosphorIcons.bookOpen(PhosphorIconsStyle.fill),
+    NotificationType.bookAvailable => const _NotificationTypeStyle(
+      icon: LucideIcons.bookOpen,
       color: AppColors.success,
     ),
-    NotificationType.dueSoon => _NotificationTypeStyle(
-      icon: PhosphorIcons.clockCountdown(PhosphorIconsStyle.fill),
+    NotificationType.dueSoon => const _NotificationTypeStyle(
+      icon: LucideIcons.clock,
       color: AppColors.warning,
     ),
-    NotificationType.overdue => _NotificationTypeStyle(
-      icon: PhosphorIcons.warningCircle(PhosphorIconsStyle.fill),
+    NotificationType.overdue => const _NotificationTypeStyle(
+      icon: LucideIcons.circleAlert,
       color: AppColors.error,
     ),
-    NotificationType.reservationConfirmed => _NotificationTypeStyle(
-      icon: PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
+    NotificationType.reservationConfirmed => const _NotificationTypeStyle(
+      icon: LucideIcons.circleCheck,
       color: AppColors.info,
     ),
-    NotificationType.newArrival => _NotificationTypeStyle(
-      icon: PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+    NotificationType.newArrival => const _NotificationTypeStyle(
+      icon: LucideIcons.sparkles,
       color: AppColors.secondary,
     ),
-    NotificationType.systemAnnouncement => _NotificationTypeStyle(
-      icon: PhosphorIcons.megaphone(PhosphorIconsStyle.fill),
-      color: const Color(0xFF757575),
+    NotificationType.systemAnnouncement => const _NotificationTypeStyle(
+      icon: LucideIcons.megaphone,
+      color: Color(0xFF757575),
     ),
   };
 }

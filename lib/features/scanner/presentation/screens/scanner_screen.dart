@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -88,7 +88,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CircleButton(
-                    icon: PhosphorIcons.x(PhosphorIconsStyle.bold),
+                    icon: LucideIcons.x,
                     onTap: () => context.go(AppRoutes.home),
                   ),
                   Text(
@@ -99,9 +99,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                     ),
                   ),
                   CircleButton(
-                    icon: _isFlashOn
-                        ? PhosphorIcons.lightningSlash(PhosphorIconsStyle.fill)
-                        : PhosphorIcons.lightning(PhosphorIconsStyle.fill),
+                    icon: _isFlashOn ? LucideIcons.zapOff : LucideIcons.zap,
                     onTap: _toggleFlash,
                     isActive: _isFlashOn,
                   ),
@@ -130,26 +128,27 @@ class _ScannerScreenState extends State<ScannerScreen>
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.8),
+                  ],
                 ),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   ActionButton(
-                    icon: PhosphorIcons.image(PhosphorIconsStyle.regular),
+                    icon: LucideIcons.image,
                     label: 'Gallery',
                     onTap: () {},
                   ),
                   ActionButton(
-                    icon: PhosphorIcons.clockCounterClockwise(
-                      PhosphorIconsStyle.regular,
-                    ),
+                    icon: LucideIcons.history,
                     label: 'History',
                     onTap: () {},
                   ),
                   ActionButton(
-                    icon: PhosphorIcons.question(PhosphorIconsStyle.regular),
+                    icon: LucideIcons.circleHelp,
                     label: 'Help',
                     onTap: () => showModalBottomSheet(
                       context: context,

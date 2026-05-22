@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -42,46 +42,46 @@ class _StatsScreenState extends State<StatsScreen> {
               ),
             ),
             actions: [
-              AppIconButton(
-                icon: PhosphorIcons.share(PhosphorIconsStyle.regular),
-                onPressed: () {},
-              ),
+              AppIconButton(icon: LucideIcons.share2, onPressed: () {}),
               const SizedBox(width: AppSpacing.sm),
             ],
           ),
 
           SliverToBoxAdapter(
-            child: StreakCard(streak: user.currentStreak)
-                .animate()
-                .fadeIn()
-                .slideY(begin: 0.1, end: 0),
+            child: StreakCard(
+              streak: user.currentStreak,
+            ).animate().fadeIn().slideY(begin: 0.1, end: 0),
           ),
 
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.md,
-              ),
-              child: Row(
-                children: _periods.map((period) {
-                  final isSelected = period == _selectedPeriod;
-                  return Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: AppChip(
-                        label: period,
-                        isSelected: isSelected,
-                        onTap: () => setState(() => _selectedPeriod = period),
+            child:
+                Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                        vertical: AppSpacing.md,
                       ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            )
-                .animate(delay: AppAnimations.staggerDelay * 2)
-                .fadeIn()
-                .slideY(begin: 0.1, end: 0),
+                      child: Row(
+                        children: _periods.map((period) {
+                          final isSelected = period == _selectedPeriod;
+                          return Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: AppChip(
+                                label: period,
+                                isSelected: isSelected,
+                                onTap: () =>
+                                    setState(() => _selectedPeriod = period),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    )
+                    .animate(delay: AppAnimations.staggerDelay * 2)
+                    .fadeIn()
+                    .slideY(begin: 0.1, end: 0),
           ),
 
           SliverToBoxAdapter(

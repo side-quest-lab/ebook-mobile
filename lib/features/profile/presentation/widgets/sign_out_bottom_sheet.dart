@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -42,8 +42,8 @@ class SignOutBottomSheet extends ConsumerWidget {
                   color: AppColors.error.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  PhosphorIcons.signOut(PhosphorIconsStyle.regular),
+                child: const Icon(
+                  LucideIcons.logOut,
                   size: 28,
                   color: AppColors.error,
                 ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -74,8 +74,8 @@ class _ActiveBorrowsTab extends ConsumerWidget {
       child: borrowsAsync.when(
         data: (borrows) {
           if (borrows.isEmpty) {
-            return _EmptyState(
-              icon: PhosphorIcons.books(PhosphorIconsStyle.light),
+            return const _EmptyState(
+              icon: LucideIcons.bookOpen,
               message: 'No active borrows',
               subtext: 'Browse the library to find your next read',
             );
@@ -128,8 +128,8 @@ class _HistoryBorrowsTab extends ConsumerWidget {
     return borrowsAsync.when(
       data: (borrows) {
         if (borrows.isEmpty) {
-          return _EmptyState(
-            icon: PhosphorIcons.clockCounterClockwise(PhosphorIconsStyle.light),
+          return const _EmptyState(
+            icon: LucideIcons.history,
             message: 'No borrow history',
             subtext: 'Your returned books will appear here',
           );
@@ -220,10 +220,7 @@ class _BorrowCard extends StatelessWidget {
                   width: 60,
                   height: 90,
                   color: AppColors.primary,
-                  child: Icon(
-                    PhosphorIcons.book(PhosphorIconsStyle.light),
-                    color: Colors.white54,
-                  ),
+                  child: const Icon(LucideIcons.book, color: Colors.white54),
                 ),
               ),
             ),
@@ -283,8 +280,8 @@ class _BorrowCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            PhosphorIcons.warning(PhosphorIconsStyle.regular),
+                          const Icon(
+                            LucideIcons.alertTriangle,
                             size: 12,
                             color: AppColors.warning,
                           ),
@@ -310,7 +307,7 @@ class _BorrowCard extends StatelessWidget {
 
             // Arrow
             Icon(
-              PhosphorIcons.caretRight(PhosphorIconsStyle.bold),
+              LucideIcons.chevronRight,
               color: theme.colorScheme.onSurfaceVariant,
               size: 16,
             ),
@@ -327,22 +324,22 @@ class _BorrowCard extends StatelessWidget {
 
     switch (formatType.toLowerCase()) {
       case 'physical':
-        icon = PhosphorIcons.book(PhosphorIconsStyle.regular);
+        icon = LucideIcons.book;
         color = AppColors.primary;
         label = 'Physical';
         break;
       case 'pdf':
-        icon = PhosphorIcons.filePdf(PhosphorIconsStyle.regular);
+        icon = LucideIcons.fileText;
         color = AppColors.accent;
         label = 'PDF';
         break;
       case 'audiobook':
-        icon = PhosphorIcons.headphones(PhosphorIconsStyle.regular);
+        icon = LucideIcons.headphones;
         color = AppColors.secondary;
         label = 'Audio';
         break;
       default:
-        icon = PhosphorIcons.book(PhosphorIconsStyle.regular);
+        icon = LucideIcons.book;
         color = const Color(0xFF757575);
         label = formatType;
     }
@@ -394,9 +391,7 @@ class _BorrowCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            isOverdue
-                ? PhosphorIcons.warningCircle(PhosphorIconsStyle.regular)
-                : PhosphorIcons.calendarBlank(PhosphorIconsStyle.regular),
+            isOverdue ? LucideIcons.alertCircle : LucideIcons.calendar,
             size: 12,
             color: isOverdue ? AppColors.error : AppColors.info,
           ),
@@ -426,8 +421,8 @@ class _BorrowCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            PhosphorIcons.checkCircle(PhosphorIconsStyle.regular),
+          const Icon(
+            LucideIcons.circleCheck,
             size: 12,
             color: AppColors.success,
           ),
@@ -500,34 +495,32 @@ class _BorrowDetailsSheet extends StatelessWidget {
 
             // Book info
             _DetailRow(
-              icon: PhosphorIcons.book(PhosphorIconsStyle.regular),
+              icon: LucideIcons.book,
               label: 'Book',
               value: borrow.bookTitle,
             ),
             const SizedBox(height: AppSpacing.md),
             _DetailRow(
-              icon: PhosphorIcons.user(PhosphorIconsStyle.regular),
+              icon: LucideIcons.user,
               label: 'Author',
               value: borrow.bookAuthor,
             ),
             const SizedBox(height: AppSpacing.md),
             _DetailRow(
-              icon: PhosphorIcons.calendarBlank(PhosphorIconsStyle.regular),
+              icon: LucideIcons.calendar,
               label: 'Borrowed',
               value: DateFormat('MMM dd, yyyy').format(borrow.borrowedDate),
             ),
             const SizedBox(height: AppSpacing.md),
             _DetailRow(
-              icon: PhosphorIcons.calendarCheck(PhosphorIconsStyle.regular),
+              icon: LucideIcons.calendarCheck,
               label: 'Due Date',
               value: DateFormat('MMM dd, yyyy').format(borrow.dueDate),
               valueColor: borrow.isOverdue ? AppColors.error : null,
             ),
             const SizedBox(height: AppSpacing.md),
             _DetailRow(
-              icon: PhosphorIcons.arrowCounterClockwise(
-                PhosphorIconsStyle.regular,
-              ),
+              icon: LucideIcons.rotateCcw,
               label: 'Renewals',
               value: '${borrow.renewalCount ?? 0} of 2',
             ),
@@ -539,9 +532,7 @@ class _BorrowDetailsSheet extends StatelessWidget {
               if (borrow.isRenewable)
                 AppButton(
                   text: 'Renew Borrow',
-                  icon: PhosphorIcons.arrowCounterClockwise(
-                    PhosphorIconsStyle.regular,
-                  ),
+                  icon: LucideIcons.rotateCcw,
                   onPressed: () {},
                 ),
               const SizedBox(height: AppSpacing.sm),
@@ -680,8 +671,8 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              PhosphorIcons.warningCircle(PhosphorIconsStyle.regular),
+            const Icon(
+              LucideIcons.alertCircle,
               size: 64,
               color: AppColors.error,
             ),
@@ -703,9 +694,7 @@ class _ErrorState extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
             AppButton(
               text: 'Try Again',
-              icon: PhosphorIcons.arrowCounterClockwise(
-                PhosphorIconsStyle.regular,
-              ),
+              icon: LucideIcons.rotateCcw,
               onPressed: onRetry,
             ),
           ],

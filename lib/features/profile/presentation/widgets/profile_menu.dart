@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -132,7 +132,7 @@ class MenuItem extends StatelessWidget {
               ),
               trailing ??
                   Icon(
-                    PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
+                    LucideIcons.chevronRight,
                     color: theme.colorScheme.onSurfaceVariant,
                     size: 20,
                   ),

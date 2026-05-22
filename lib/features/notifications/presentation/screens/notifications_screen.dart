@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -51,7 +51,7 @@ class NotificationsScreen extends ConsumerWidget {
         elevation: 0,
         scrolledUnderElevation: 1,
         leading: AppIconButton(
-          icon: PhosphorIcons.arrowLeft(PhosphorIconsStyle.bold),
+          icon: LucideIcons.arrowLeft,
           onPressed: () => context.pop(),
         ),
         actions: [
@@ -406,8 +406,8 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              PhosphorIcons.warningCircle(PhosphorIconsStyle.regular),
+            const Icon(
+              LucideIcons.circleAlert,
               size: 64,
               color: AppColors.error,
             ),
@@ -429,9 +429,7 @@ class _ErrorState extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
             AppButton(
               text: 'Try Again',
-              icon: PhosphorIcons.arrowCounterClockwise(
-                PhosphorIconsStyle.regular,
-              ),
+              icon: LucideIcons.rotateCcw,
               onPressed: onRetry,
             ),
           ],

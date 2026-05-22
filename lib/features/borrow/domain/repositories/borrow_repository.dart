@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:e_book_library/features/borrow/domain/entities/borrow_entity.dart';
-import 'package:e_book_library/shared/domain/entities/entities.dart' show BookFormat;
+import 'package:e_book_library/shared/domain/entities/entities.dart'
+    show BookFormat;
 
 /// Borrow repository interface
 abstract class BorrowRepository {

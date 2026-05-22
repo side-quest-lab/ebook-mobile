@@ -24,17 +24,17 @@ class Book extends Equatable {
   final String? publisher;
   final int? publishYear;
   final String? language;
-  
+
   // Format-specific
-  final int? pageCount;        // PDF
-  final String? fileSize;      // PDF
-  final String? pdfUrl;        // PDF - local asset or remote URL
-  final Duration? duration;    // Audiobook
-  final String? narrator;      // Audiobook
-  final String? audioUrl;      // Audiobook - local asset or remote URL
+  final int? pageCount; // PDF
+  final String? fileSize; // PDF
+  final String? pdfUrl; // PDF - local asset or remote URL
+  final Duration? duration; // Audiobook
+  final String? narrator; // Audiobook
+  final String? audioUrl; // Audiobook - local asset or remote URL
   final String? shelfLocation; // Physical
-  final int? availableCopies;  // Physical
-  final int? totalCopies;      // Physical
+  final int? availableCopies; // Physical
+  final int? totalCopies; // Physical
 
   // Status
   final BookStatus status;
@@ -79,7 +79,7 @@ class Book extends Equatable {
   bool get hasPdf => formats.contains(BookFormat.pdf);
   bool get hasAudio => formats.contains(BookFormat.audiobook);
   bool get isAvailable => status == BookStatus.available;
-  
+
   String get formattedDuration {
     if (duration == null) return '';
     final hours = duration!.inHours;
@@ -175,7 +175,7 @@ class Chapter extends Equatable {
   final int number;
   final Duration duration;
   final Duration? progress;
-  final String? audioUrl;  // Local asset or remote URL
+  final String? audioUrl; // Local asset or remote URL
 
   const Chapter({
     required this.id,

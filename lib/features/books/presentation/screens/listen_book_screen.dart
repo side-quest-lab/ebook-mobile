@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -320,8 +320,8 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
         children: [
           IconButton(
             onPressed: () => context.pop(),
-            icon: Icon(
-              PhosphorIcons.arrowLeft(PhosphorIconsStyle.bold),
+            icon: const Icon(
+              LucideIcons.arrowLeft,
               color: AppColors.white,
               size: 28,
             ),
@@ -334,8 +334,8 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
             onPressed: () {
               // Show more options
             },
-            icon: Icon(
-              PhosphorIcons.dotsThreeVertical(PhosphorIconsStyle.bold),
+            icon: const Icon(
+              LucideIcons.moreVertical,
               color: AppColors.white,
               size: 28,
             ),
@@ -361,12 +361,12 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
           widget.book.coverUrl,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return ColoredBox(
-              color: const Color(0xFFE0E0E0),
+            return const ColoredBox(
+              color: Color(0xFFE0E0E0),
               child: Icon(
-                PhosphorIcons.bookOpen(PhosphorIconsStyle.bold),
+                LucideIcons.bookOpen,
                 size: 64,
-                color: const Color(0xFF9E9E9E),
+                color: Color(0xFF9E9E9E),
               ),
             );
           },
@@ -464,7 +464,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
       children: [
         // Skip backward
         _ControlButton(
-          icon: PhosphorIcons.skipBack(PhosphorIconsStyle.bold),
+          icon: LucideIcons.skipBack,
           label: '-30s',
           onTap: _skipBackward,
         ),
@@ -476,7 +476,7 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
 
         // Skip forward
         _ControlButton(
-          icon: PhosphorIcons.skipForward(PhosphorIconsStyle.bold),
+          icon: LucideIcons.skipForward,
           label: '+30s',
           onTap: _skipForward,
         ),
@@ -491,19 +491,19 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _SecondaryControlButton(
-            icon: PhosphorIcons.list(PhosphorIconsStyle.bold),
+            icon: LucideIcons.list,
             label: 'Chapters',
             onTap: _showChapterList,
           ),
           _SecondaryControlButton(
-            icon: PhosphorIcons.gauge(PhosphorIconsStyle.bold),
+            icon: LucideIcons.gauge,
             label: '${_playbackSpeed}x',
             onTap: _showSpeedSelector,
           ),
           _SecondaryControlButton(
             icon: _sleepTimerMinutes != null
-                ? PhosphorIcons.moon(PhosphorIconsStyle.fill)
-                : PhosphorIcons.moon(PhosphorIconsStyle.bold),
+                ? LucideIcons.moon
+                : LucideIcons.moon,
             label: _sleepTimerMinutes != null
                 ? '${_sleepTimerMinutes}m'
                 : 'Sleep',
@@ -567,9 +567,9 @@ class _ListenBookScreenState extends State<ListenBookScreen> {
               ],
             ),
           ),
-          Icon(
-            PhosphorIcons.caretRight(PhosphorIconsStyle.bold),
-            color: const Color(0xFFBDBDBD),
+          const Icon(
+            LucideIcons.chevronRight,
+            color: Color(0xFFBDBDBD),
             size: 20,
           ),
         ],
@@ -652,9 +652,7 @@ class _PlayPauseButton extends StatelessWidget {
           boxShadow: AppShadows.primaryShadow,
         ),
         child: Icon(
-          isPlaying
-              ? PhosphorIcons.pause(PhosphorIconsStyle.fill)
-              : PhosphorIcons.play(PhosphorIconsStyle.fill),
+          isPlaying ? LucideIcons.pause : LucideIcons.play,
           color: AppColors.white,
           size: 36,
         ),
@@ -1067,9 +1065,7 @@ class _ChapterListBottomSheetState extends State<_ChapterListBottomSheet> {
                           child: Center(
                             child: isPast
                                 ? Icon(
-                                    PhosphorIcons.check(
-                                      PhosphorIconsStyle.bold,
-                                    ),
+                                    LucideIcons.check,
                                     color: isCurrent
                                         ? AppColors.white
                                         : const Color(0xFF757575),

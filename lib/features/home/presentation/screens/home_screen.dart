@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -63,11 +63,11 @@ class HomeScreen extends ConsumerWidget {
           ),
           actions: [
             AppIconButton(
-              icon: PhosphorIcons.magnifyingGlass(PhosphorIconsStyle.regular),
+              icon: LucideIcons.search,
               onPressed: () => context.push(AppRoutes.search),
             ),
             AppIconButton(
-              icon: PhosphorIcons.bell(PhosphorIconsStyle.regular),
+              icon: LucideIcons.bell,
               onPressed: () => context.push(AppRoutes.notifications),
               hasBadge: unreadCount > 0,
               badgeCount: unreadCount,

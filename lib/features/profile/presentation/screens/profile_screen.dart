@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -42,15 +42,12 @@ class ProfileScreen extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            PhosphorIcons.userCircle(PhosphorIconsStyle.regular),
+            LucideIcons.circleUser,
             size: 80,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
-            'Not signed in',
-            style: AppTypography.titleMedium,
-          ),
+          Text('Not signed in', style: AppTypography.titleMedium),
         ],
       ),
     );
@@ -62,7 +59,7 @@ class ProfileScreen extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            PhosphorIcons.warning(PhosphorIconsStyle.regular),
+            LucideIcons.triangleAlert,
             size: 64,
             color: Theme.of(context).colorScheme.error,
           ),
@@ -108,10 +105,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ),
           actions: [
-            AppIconButton(
-              icon: PhosphorIcons.gear(PhosphorIconsStyle.regular),
-              onPressed: () {},
-            ),
+            AppIconButton(icon: LucideIcons.settings, onPressed: () {}),
             const SizedBox(width: AppSpacing.sm),
           ],
         ),
@@ -142,36 +136,30 @@ class ProfileScreen extends ConsumerWidget {
                     title: 'Library',
                     items: [
                       MenuItem(
-                        icon: PhosphorIcons.books(PhosphorIconsStyle.regular),
+                        icon: LucideIcons.bookOpen,
                         title: 'My Books',
                         subtitle: '47 books',
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.arrowUUpLeft(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.undo2,
                         title: 'My Borrows',
                         subtitle: 'Active borrows & history',
                         onTap: () => context.push(AppRoutes.borrowHistory),
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.heart(PhosphorIconsStyle.regular),
+                        icon: LucideIcons.heart,
                         title: 'Favorites',
                         subtitle: '12 books',
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.clockCounterClockwise(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.history,
                         title: 'Reading History',
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.bookmarkSimple(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.bookmark,
                         title: 'Bookmarks',
                         onTap: () {},
                       ),
@@ -188,7 +176,7 @@ class ProfileScreen extends ConsumerWidget {
                     title: 'Preferences',
                     items: [
                       MenuItem(
-                        icon: PhosphorIcons.bell(PhosphorIconsStyle.regular),
+                        icon: LucideIcons.bell,
                         title: 'Notifications',
                         trailing: Switch.adaptive(
                           value: true,
@@ -198,7 +186,7 @@ class ProfileScreen extends ConsumerWidget {
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.moon(PhosphorIconsStyle.regular),
+                        icon: LucideIcons.moon,
                         title: 'Dark Mode',
                         trailing: Switch.adaptive(
                           value: isDarkMode,
@@ -220,9 +208,7 @@ class ProfileScreen extends ConsumerWidget {
                         },
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.translate(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.languages,
                         title: 'Language',
                         subtitle: 'English',
                         onTap: () {},
@@ -240,26 +226,22 @@ class ProfileScreen extends ConsumerWidget {
                     title: 'Support',
                     items: [
                       MenuItem(
-                        icon: PhosphorIcons.question(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.circleHelp,
                         title: 'Help Center',
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.chatCircle(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.messageCircle,
                         title: 'Contact Us',
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.star(PhosphorIconsStyle.regular),
+                        icon: LucideIcons.star,
                         title: 'Rate App',
                         onTap: () {},
                       ),
                       MenuItem(
-                        icon: PhosphorIcons.info(PhosphorIconsStyle.regular),
+                        icon: LucideIcons.info,
                         title: 'About',
                         subtitle: 'Version 1.0.0',
                         onTap: () {},

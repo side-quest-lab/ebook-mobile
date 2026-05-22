@@ -1,4 +1,13 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
 part of 'auth_providers.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
 @ProviderFor(secureStorage)
 final secureStorageProvider = SecureStorageProvider._();
@@ -36,6 +45,7 @@ final class SecureStorageProvider
     return secureStorage(ref);
   }
 
+  /// {@macro riverpod.override_with_value}
   Override overrideWithValue(FlutterSecureStorage value) {
     return $ProviderOverride(
       origin: this,
@@ -82,6 +92,7 @@ final class SharedPreferencesProvider
     return sharedPreferences(ref);
   }
 
+  /// {@macro riverpod.override_with_value}
   Override overrideWithValue(SharedPreferences value) {
     return $ProviderOverride(
       origin: this,
@@ -122,6 +133,7 @@ final class TokenStorageProvider
     return tokenStorage(ref);
   }
 
+  /// {@macro riverpod.override_with_value}
   Override overrideWithValue(TokenStorage value) {
     return $ProviderOverride(
       origin: this,
@@ -161,6 +173,7 @@ final class DioClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
     return dioClient(ref);
   }
 
+  /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Dio value) {
     return $ProviderOverride(
       origin: this,
@@ -201,6 +214,7 @@ final class AuthApiServiceProvider
     return authApiService(ref);
   }
 
+  /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AuthApiService value) {
     return $ProviderOverride(
       origin: this,
@@ -241,6 +255,7 @@ final class AuthRepositoryProvider
     return authRepository(ref);
   }
 
+  /// {@macro riverpod.override_with_value}
   Override overrideWithValue(AuthRepository value) {
     return $ProviderOverride(
       origin: this,

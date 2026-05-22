@@ -96,11 +96,7 @@ class BorrowLimit extends Equatable {
 }
 
 /// Membership tier enum
-enum MembershipTier {
-  free,
-  premium,
-  vip,
-}
+enum MembershipTier { free, premium, vip }
 
 /// Borrow fee structure
 class BorrowFee extends Equatable {

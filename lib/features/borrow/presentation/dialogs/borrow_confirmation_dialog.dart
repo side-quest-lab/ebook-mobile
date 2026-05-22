@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -96,8 +96,8 @@ class _BorrowConfirmationDialogState
                     // Header
                     Row(
                       children: [
-                        Icon(
-                          PhosphorIcons.checkCircle(PhosphorIconsStyle.regular),
+                        const Icon(
+                          LucideIcons.circleCheck,
                           color: AppColors.success,
                           size: 24,
                         ),
@@ -179,11 +179,11 @@ class _BorrowConfirmationDialogState
   IconData _getConfirmIcon() {
     switch (widget.selectedFormat) {
       case BookFormat.physical:
-        return PhosphorIcons.bookOpen(PhosphorIconsStyle.regular);
+        return LucideIcons.bookOpen;
       case BookFormat.pdf:
-        return PhosphorIcons.bookOpenText(PhosphorIconsStyle.regular);
+        return LucideIcons.bookOpen;
       case BookFormat.audiobook:
-        return PhosphorIcons.headphones(PhosphorIconsStyle.regular);
+        return LucideIcons.headphones;
     }
   }
 
@@ -311,10 +311,7 @@ class _BookPreviewCard extends StatelessWidget {
                 width: 60,
                 height: 90,
                 color: AppColors.primary,
-                child: Icon(
-                  PhosphorIcons.book(PhosphorIconsStyle.light),
-                  color: Colors.white54,
-                ),
+                child: const Icon(LucideIcons.book, color: Colors.white54),
               ),
             ),
           ),
@@ -345,8 +342,8 @@ class _BookPreviewCard extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 Row(
                   children: [
-                    Icon(
-                      PhosphorIcons.star(PhosphorIconsStyle.fill),
+                    const Icon(
+                      LucideIcons.star,
                       size: 14,
                       color: AppColors.accent,
                     ),
@@ -425,19 +422,19 @@ class _FormatBadge extends StatelessWidget {
       case BookFormat.physical:
         return _FormatConfig(
           label: 'Physical Copy',
-          icon: PhosphorIcons.book(PhosphorIconsStyle.regular),
+          icon: LucideIcons.book,
           color: AppColors.primary,
         );
       case BookFormat.pdf:
         return _FormatConfig(
           label: 'PDF eBook',
-          icon: PhosphorIcons.filePdf(PhosphorIconsStyle.regular),
+          icon: LucideIcons.fileText,
           color: AppColors.accent,
         );
       case BookFormat.audiobook:
         return _FormatConfig(
           label: 'Audiobook',
-          icon: PhosphorIcons.headphones(PhosphorIconsStyle.regular),
+          icon: LucideIcons.headphones,
           color: AppColors.secondary,
         );
     }
@@ -475,11 +472,7 @@ class _DueDateCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                PhosphorIcons.calendarBlank(PhosphorIconsStyle.regular),
-                size: 18,
-                color: AppColors.info,
-              ),
+              const Icon(LucideIcons.calendar, size: 18, color: AppColors.info),
               const SizedBox(width: AppSpacing.sm),
               Text(
                 'Due Date',
@@ -507,8 +500,8 @@ class _DueDateCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
-              Icon(
-                PhosphorIcons.warning(PhosphorIconsStyle.regular),
+              const Icon(
+                LucideIcons.alertTriangle,
                 size: 14,
                 color: AppColors.warning,
               ),
@@ -592,8 +585,8 @@ class _BorrowLimitsInfo extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            PhosphorIcons.checkCircle(PhosphorIconsStyle.regular),
+          const Icon(
+            LucideIcons.circleCheck,
             color: AppColors.success,
             size: 20,
           ),
@@ -640,8 +633,8 @@ class _LimitReachedWarning extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                PhosphorIcons.warningCircle(PhosphorIconsStyle.regular),
+              const Icon(
+                LucideIcons.alertCircle,
                 color: AppColors.warning,
                 size: 20,
               ),
@@ -729,8 +722,8 @@ class _BorrowSuccessScreen extends StatelessWidget {
                             color: AppColors.success.withValues(alpha: 0.15),
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
-                            PhosphorIcons.check(PhosphorIconsStyle.bold),
+                          child: const Icon(
+                            LucideIcons.check,
                             size: 50,
                             color: AppColors.success,
                           ),
@@ -885,11 +878,7 @@ class _QRCodeSection extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            PhosphorIcons.qrCode(PhosphorIconsStyle.light),
-            size: 80,
-            color: const Color(0xFF757575),
-          ),
+          const Icon(LucideIcons.qrCode, size: 80, color: Color(0xFF757575)),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'QR Code',
@@ -918,7 +907,7 @@ class _ReaderActionSection extends StatelessWidget {
       children: [
         AppButton(
           text: 'Open Reader',
-          icon: PhosphorIcons.bookOpenText(PhosphorIconsStyle.regular),
+          icon: LucideIcons.bookOpen,
           onPressed: onOpenReader,
         ),
         const SizedBox(height: AppSpacing.md),
@@ -954,8 +943,8 @@ class _PlayerActionSection extends StatelessWidget {
             color: AppColors.secondary.withValues(alpha: 0.15),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            PhosphorIcons.play(PhosphorIconsStyle.fill),
+          child: const Icon(
+            LucideIcons.play,
             size: 50,
             color: AppColors.secondary,
           ),
@@ -964,7 +953,7 @@ class _PlayerActionSection extends StatelessWidget {
 
         AppButton(
           text: 'Start Listening',
-          icon: PhosphorIcons.play(PhosphorIconsStyle.fill),
+          icon: LucideIcons.play,
           onPressed: onStartListening,
         ),
         const SizedBox(height: AppSpacing.md),

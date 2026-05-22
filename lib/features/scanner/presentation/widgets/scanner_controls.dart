@@ -88,19 +88,19 @@ class ScannerInstructions extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.sm,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.5),
-            borderRadius: BorderRadius.circular(AppRadius.full),
-          ),
-          child: Text(
-            'Position QR code within the frame',
-            style: AppTypography.bodyMedium.copyWith(color: Colors.white),
-          ),
-        )
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.circular(AppRadius.full),
+              ),
+              child: Text(
+                'Position QR code within the frame',
+                style: AppTypography.bodyMedium.copyWith(color: Colors.white),
+              ),
+            )
             .animate(
               onComplete: (controller) => controller.repeat(reverse: true),
             )

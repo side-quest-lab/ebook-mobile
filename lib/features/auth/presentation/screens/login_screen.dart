@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -44,16 +44,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await ref.read(authProvider.notifier).login(
-            _emailController.text.trim(),
-            _passwordController.text,
-          );
+      await ref
+          .read(authProvider.notifier)
+          .login(_emailController.text.trim(), _passwordController.text);
       if (mounted) context.go(AppRoutes.home);
     } on AuthException catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.message)));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -99,7 +98,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                         child: const Icon(
-                          PhosphorIconsFill.books,
+                          LucideIcons.bookOpen,
                           size: 40,
                           color: Colors.white,
                         ),
@@ -148,7 +147,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               focusNode: _emailFocusNode,
                               label: 'Email Address',
                               hint: 'your@email.com',
-                              prefixIcon: PhosphorIconsDuotone.envelope,
+                              prefixIcon: LucideIcons.mail,
                               keyboardType: TextInputType.emailAddress,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
@@ -168,7 +167,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               focusNode: _passwordFocusNode,
                               label: 'Password',
                               hint: '••••••••',
-                              prefixIcon: PhosphorIconsDuotone.lock,
+                              prefixIcon: LucideIcons.lock,
                               obscureText: true,
                               textInputAction: TextInputAction.done,
                               validator: (value) {

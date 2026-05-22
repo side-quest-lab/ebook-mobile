@@ -109,35 +109,29 @@ extension AnimatedWidgetExtensions on Widget {
     Color? highlightColor,
     Duration? duration,
   }) {
-    return animate(onPlay: (c) => c.repeat())
-        .shimmer(
-          duration: duration ?? const Duration(milliseconds: 1500),
-          color: highlightColor ?? Colors.white.withValues(alpha: 0.3),
-        );
+    return animate(onPlay: (c) => c.repeat()).shimmer(
+      duration: duration ?? const Duration(milliseconds: 1500),
+      color: highlightColor ?? Colors.white.withValues(alpha: 0.3),
+    );
   }
 
   /// Pulse animation for attention
-  Widget pulse({
-    double scale = 1.05,
-    Duration? duration,
-  }) {
-    return animate(onPlay: (c) => c.repeat(reverse: true))
-        .scale(
-          begin: const Offset(1, 1),
-          end: Offset(scale, scale),
-          duration: duration ?? const Duration(milliseconds: 800),
-          curve: Curves.easeInOut,
-        );
+  Widget pulse({double scale = 1.05, Duration? duration}) {
+    return animate(onPlay: (c) => c.repeat(reverse: true)).scale(
+      begin: const Offset(1, 1),
+      end: Offset(scale, scale),
+      duration: duration ?? const Duration(milliseconds: 800),
+      curve: Curves.easeInOut,
+    );
   }
 
   /// Shake animation for errors
   Widget shake({Duration? delay}) {
-    return animate(delay: delay)
-        .shake(
-          hz: 4,
-          offset: const Offset(10, 0),
-          duration: AppAnimations.durationMedium,
-        );
+    return animate(delay: delay).shake(
+      hz: 4,
+      offset: const Offset(10, 0),
+      duration: AppAnimations.durationMedium,
+    );
   }
 
   // ============================================
@@ -181,10 +175,7 @@ class AnimatedVisibilityWidget extends StatelessWidget {
       transitionBuilder: (child, animation) {
         return FadeTransition(
           opacity: animation,
-          child: SizeTransition(
-            sizeFactor: animation,
-            child: child,
-          ),
+          child: SizeTransition(sizeFactor: animation, child: child),
         );
       },
       child: visible ? child : const SizedBox.shrink(),
@@ -216,10 +207,7 @@ class AnimatedCounter extends StatelessWidget {
       duration: duration,
       curve: AppAnimations.decelerate,
       builder: (context, value, child) {
-        return Text(
-          '${prefix ?? ''}$value${suffix ?? ''}',
-          style: style,
-        );
+        return Text('${prefix ?? ''}$value${suffix ?? ''}', style: style);
       },
     );
   }
@@ -248,7 +236,8 @@ class AnimatedProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final effectiveColor = color ?? theme.colorScheme.primary;
-    final effectiveBgColor = backgroundColor ?? theme.colorScheme.surfaceContainerHighest;
+    final effectiveBgColor =
+        backgroundColor ?? theme.colorScheme.surfaceContainerHighest;
     final effectiveRadius = borderRadius ?? BorderRadius.circular(height / 2);
 
     return Container(
@@ -304,17 +293,15 @@ class AnimatedMorphIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final effectiveActiveColor = activeColor ?? theme.colorScheme.primary;
-    final effectiveInactiveColor = inactiveColor ?? theme.colorScheme.onSurfaceVariant;
+    final effectiveInactiveColor =
+        inactiveColor ?? theme.colorScheme.onSurfaceVariant;
 
     return AnimatedSwitcher(
       duration: duration,
       transitionBuilder: (child, animation) {
         return ScaleTransition(
           scale: animation,
-          child: FadeTransition(
-            opacity: animation,
-            child: child,
-          ),
+          child: FadeTransition(opacity: animation, child: child),
         );
       },
       child: Icon(

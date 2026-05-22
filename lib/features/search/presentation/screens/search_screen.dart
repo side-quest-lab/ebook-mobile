@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -68,7 +68,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Icon(
-                    PhosphorIcons.arrowLeft(PhosphorIconsStyle.regular),
+                    LucideIcons.arrowLeft,
                     color: theme.colorScheme.onSurface,
                   ),
                 ),
@@ -196,8 +196,8 @@ class _SearchScreenState extends State<SearchScreen> {
     final results = _filteredBooks;
 
     if (results.isEmpty) {
-      return EmptyState(
-        icon: PhosphorIcons.magnifyingGlass(PhosphorIconsStyle.light),
+      return const EmptyState(
+        icon: LucideIcons.search,
         title: 'No results found',
         description: 'Try searching for a different term',
       );
@@ -267,7 +267,7 @@ class _SearchChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              PhosphorIcons.clockCounterClockwise(PhosphorIconsStyle.regular),
+              LucideIcons.history,
               size: 16,
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -282,7 +282,7 @@ class _SearchChip extends StatelessWidget {
             GestureDetector(
               onTap: onDelete,
               child: Icon(
-                PhosphorIcons.x(PhosphorIconsStyle.regular),
+                LucideIcons.x,
                 size: 16,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -341,8 +341,8 @@ class _PopularSearchItem extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(child: Text(term, style: AppTypography.bodyMedium)),
-              Icon(
-                PhosphorIcons.trendUp(PhosphorIconsStyle.regular),
+              const Icon(
+                LucideIcons.trendingUp,
                 size: 18,
                 color: AppColors.success,
               ),
@@ -362,27 +362,27 @@ class _CategoryCard extends StatelessWidget {
   static IconData _iconForCategory(String name) {
     switch (name.toLowerCase()) {
       case 'fiction':
-        return PhosphorIcons.book(PhosphorIconsStyle.regular);
+        return LucideIcons.book;
       case 'non-fiction':
-        return PhosphorIcons.bookOpen(PhosphorIconsStyle.regular);
+        return LucideIcons.bookOpen;
       case 'science':
-        return PhosphorIcons.flask(PhosphorIconsStyle.regular);
+        return LucideIcons.flaskConical;
       case 'technology':
-        return PhosphorIcons.desktop(PhosphorIconsStyle.regular);
+        return LucideIcons.monitor;
       case 'business':
-        return PhosphorIcons.briefcase(PhosphorIconsStyle.regular);
+        return LucideIcons.briefcase;
       case 'self-help':
-        return PhosphorIcons.plant(PhosphorIconsStyle.regular);
+        return LucideIcons.sprout;
       case 'history':
-        return PhosphorIcons.buildings(PhosphorIconsStyle.regular);
+        return LucideIcons.building2;
       case 'biography':
-        return PhosphorIcons.user(PhosphorIconsStyle.regular);
+        return LucideIcons.user;
       case 'fantasy':
-        return PhosphorIcons.sparkle(PhosphorIconsStyle.regular);
+        return LucideIcons.sparkles;
       case 'mystery':
-        return PhosphorIcons.magnifyingGlass(PhosphorIconsStyle.regular);
+        return LucideIcons.search;
       default:
-        return PhosphorIcons.books(PhosphorIconsStyle.regular);
+        return LucideIcons.bookOpen;
     }
   }
 

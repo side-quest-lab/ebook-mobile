@@ -39,10 +39,7 @@ class UserAvatar extends StatelessWidget {
         shape: BoxShape.circle,
         color: theme.colorScheme.primaryContainer,
         image: imageUrl != null
-            ? DecorationImage(
-                image: NetworkImage(imageUrl!),
-                fit: BoxFit.cover,
-              )
+            ? DecorationImage(image: NetworkImage(imageUrl!), fit: BoxFit.cover)
             : null,
       ),
       child: imageUrl == null
@@ -71,10 +68,7 @@ class UserAvatar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: badgeColor ?? AppColors.success,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: theme.colorScheme.surface,
-                  width: 2,
-                ),
+                border: Border.all(color: theme.colorScheme.surface, width: 2),
               ),
             ),
           ),

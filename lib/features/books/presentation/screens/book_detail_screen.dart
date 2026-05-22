@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -203,17 +203,12 @@ class _BookAppBar extends StatelessWidget {
       actions: [
         // Favourite toggle
         _CircleAction(
-          icon: isFavorited
-              ? PhosphorIcons.heart(PhosphorIconsStyle.fill)
-              : PhosphorIcons.heart(PhosphorIconsStyle.regular),
+          icon: isFavorited ? LucideIcons.heart : LucideIcons.heart,
           iconColor: isFavorited ? AppColors.error : Colors.white,
           onTap: onFavoriteToggle,
         ),
         // Share
-        _CircleAction(
-          icon: PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
-          onTap: () {},
-        ),
+        _CircleAction(icon: LucideIcons.share2, onTap: () {}),
         const SizedBox(width: AppSpacing.xs),
       ],
       flexibleSpace: FlexibleSpaceBar(
@@ -327,13 +322,9 @@ class _CoverImage extends StatelessWidget {
           fit: BoxFit.cover,
           placeholder: (_, _) =>
               Container(color: AppColors.primary.withValues(alpha: 0.2)),
-          errorWidget: (_, _, _) => ColoredBox(
+          errorWidget: (_, _, _) => const ColoredBox(
             color: AppColors.primary,
-            child: Icon(
-              PhosphorIcons.book(PhosphorIconsStyle.light),
-              color: Colors.white54,
-              size: 48,
-            ),
+            child: Icon(LucideIcons.book, color: Colors.white54, size: 48),
           ),
         ),
       ),
@@ -471,12 +462,12 @@ class _BookInfoSection extends StatelessWidget {
                 ),
               if (book.pageCount != null)
                 _MetaChip(
-                  icon: PhosphorIcons.fileText(PhosphorIconsStyle.regular),
+                  icon: LucideIcons.fileText,
                   label: '${book.pageCount} pp',
                 ),
               if (book.duration != null)
                 _MetaChip(
-                  icon: PhosphorIcons.clock(PhosphorIconsStyle.regular),
+                  icon: LucideIcons.clock,
                   label: book.formattedDuration,
                 ),
             ],
@@ -679,11 +670,11 @@ class _FormatSelector extends StatelessWidget {
   IconData _formatIcon(BookFormat format) {
     switch (format) {
       case BookFormat.physical:
-        return PhosphorIcons.book(PhosphorIconsStyle.regular);
+        return LucideIcons.book;
       case BookFormat.pdf:
-        return PhosphorIcons.filePdf(PhosphorIconsStyle.regular);
+        return LucideIcons.fileText;
       case BookFormat.audiobook:
-        return PhosphorIcons.headphones(PhosphorIconsStyle.regular);
+        return LucideIcons.headphones;
     }
   }
 
@@ -798,27 +789,27 @@ class _AvailabilityBanner extends StatelessWidget {
         if (book.availableCopies == null) return null;
         if (book.availableCopies! > 0) {
           return _BannerConfig(
-            icon: PhosphorIcons.checkCircle(PhosphorIconsStyle.fill),
+            icon: LucideIcons.circleCheck,
             message:
                 '${book.availableCopies} of ${book.totalCopies ?? '?'} copies available',
             color: AppColors.success,
           );
         }
-        return _BannerConfig(
-          icon: PhosphorIcons.clock(PhosphorIconsStyle.fill),
+        return const _BannerConfig(
+          icon: LucideIcons.clock,
           message: 'All copies borrowed — join the waitlist',
           color: AppColors.warning,
           action: 'Join Waitlist',
         );
       case BookFormat.pdf:
-        return _BannerConfig(
-          icon: PhosphorIcons.filePdf(PhosphorIconsStyle.fill),
+        return const _BannerConfig(
+          icon: LucideIcons.fileText,
           message: 'Digital copy — borrow for up to 21 days',
           color: AppColors.accent,
         );
       case BookFormat.audiobook:
         return _BannerConfig(
-          icon: PhosphorIcons.headphones(PhosphorIconsStyle.fill),
+          icon: LucideIcons.headphones,
           message: book.formattedDuration.isNotEmpty
               ? 'Stream audiobook · ${book.formattedDuration}'
               : 'Stream audiobook',
@@ -882,7 +873,7 @@ class _FormatActionButtons extends StatelessWidget {
             label: 'Save to reading list',
             button: true,
             child: AppIconButton(
-              icon: PhosphorIcons.bookmarkSimple(PhosphorIconsStyle.regular),
+              icon: LucideIcons.bookmark,
               onPressed: () {},
               backgroundColor: Theme.of(
                 context,
@@ -896,7 +887,7 @@ class _FormatActionButtons extends StatelessWidget {
               label: 'Download for offline',
               button: true,
               child: AppIconButton(
-                icon: PhosphorIcons.downloadSimple(PhosphorIconsStyle.regular),
+                icon: LucideIcons.download,
                 onPressed: () {},
                 backgroundColor: Theme.of(
                   context,
@@ -922,11 +913,11 @@ class _FormatActionButtons extends StatelessWidget {
   IconData _primaryIcon(BookFormat format) {
     switch (format) {
       case BookFormat.physical:
-        return PhosphorIcons.bookOpen(PhosphorIconsStyle.regular);
+        return LucideIcons.bookOpen;
       case BookFormat.pdf:
-        return PhosphorIcons.arrowRight(PhosphorIconsStyle.regular);
+        return LucideIcons.arrowRight;
       case BookFormat.audiobook:
-        return PhosphorIcons.play(PhosphorIconsStyle.fill);
+        return LucideIcons.play;
     }
   }
 
@@ -1040,8 +1031,8 @@ class _DescriptionSection extends StatelessWidget {
                   const SizedBox(width: 4),
                   Icon(
                     isExpanded
-                        ? PhosphorIcons.caretUp(PhosphorIconsStyle.bold)
-                        : PhosphorIcons.caretDown(PhosphorIconsStyle.bold),
+                        ? LucideIcons.chevronUp
+                        : LucideIcons.chevronDown,
                     size: 14,
                     color: AppColors.primary,
                   ),
@@ -1111,8 +1102,8 @@ class _AISummarySection extends StatelessWidget {
                       color: AppColors.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
-                    child: Icon(
-                      PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+                    child: const Icon(
+                      LucideIcons.sparkles,
                       color: AppColors.primary,
                       size: 18,
                     ),
@@ -1145,8 +1136,8 @@ class _AISummarySection extends StatelessWidget {
                   ),
                   Icon(
                     isExpanded
-                        ? PhosphorIcons.caretUp(PhosphorIconsStyle.bold)
-                        : PhosphorIcons.caretDown(PhosphorIconsStyle.bold),
+                        ? LucideIcons.chevronUp
+                        : LucideIcons.chevronDown,
                     size: 16,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -1195,12 +1186,10 @@ class _AISummarySection extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 2),
+                            const Padding(
+                              padding: EdgeInsets.only(top: 2),
                               child: Icon(
-                                PhosphorIcons.checkCircle(
-                                  PhosphorIconsStyle.fill,
-                                ),
+                                LucideIcons.circleCheck,
                                 size: 16,
                                 color: AppColors.success,
                               ),
@@ -1308,7 +1297,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.publisher != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.buildings(PhosphorIconsStyle.regular),
+          icon: LucideIcons.building2,
           label: 'Publisher',
           value: book.publisher!,
         ),
@@ -1318,7 +1307,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.publishYear != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.calendar(PhosphorIconsStyle.regular),
+          icon: LucideIcons.calendar,
           label: 'Published',
           value: book.publishYear.toString(),
         ),
@@ -1328,7 +1317,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.pageCount != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.fileText(PhosphorIconsStyle.regular),
+          icon: LucideIcons.fileText,
           label: 'Pages',
           value: book.pageCount.toString(),
         ),
@@ -1338,7 +1327,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.language != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.translate(PhosphorIconsStyle.regular),
+          icon: LucideIcons.languages,
           label: 'Language',
           value: book.language!,
         ),
@@ -1348,7 +1337,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.isbn != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.barcode(PhosphorIconsStyle.regular),
+          icon: LucideIcons.scanBarcode,
           label: 'ISBN',
           value: book.isbn!,
         ),
@@ -1358,7 +1347,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.narrator != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.microphone(PhosphorIconsStyle.regular),
+          icon: LucideIcons.mic,
           label: 'Narrator',
           value: book.narrator!,
         ),
@@ -1368,7 +1357,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.fileSize != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.hardDrive(PhosphorIconsStyle.regular),
+          icon: LucideIcons.hardDrive,
           label: 'File size',
           value: book.fileSize!,
         ),
@@ -1378,7 +1367,7 @@ class _BookMetadataSection extends StatelessWidget {
     if (book.shelfLocation != null) {
       rows.add(
         _MetaRow(
-          icon: PhosphorIcons.mapPin(PhosphorIconsStyle.regular),
+          icon: LucideIcons.mapPin,
           label: 'Shelf',
           value: book.shelfLocation!,
         ),
@@ -1674,7 +1663,7 @@ class _ReviewCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      PhosphorIcons.thumbsUp(PhosphorIconsStyle.regular),
+                      LucideIcons.thumbsUp,
                       size: 14,
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -1918,11 +1907,11 @@ class _BottomActionBar extends StatelessWidget {
   IconData _ctaIcon(BookFormat format) {
     switch (format) {
       case BookFormat.physical:
-        return PhosphorIcons.bookOpen(PhosphorIconsStyle.regular);
+        return LucideIcons.bookOpen;
       case BookFormat.pdf:
-        return PhosphorIcons.arrowRight(PhosphorIconsStyle.regular);
+        return LucideIcons.arrowRight;
       case BookFormat.audiobook:
-        return PhosphorIcons.play(PhosphorIconsStyle.fill);
+        return LucideIcons.play;
     }
   }
 }

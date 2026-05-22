@@ -39,8 +39,9 @@ class ApiConstants {
   ApiConstants._();
 
   /// Android emulator uses 10.0.2.2 to reach host localhost.
-  static String get baseUrl =>
-      Platform.isAndroid ? 'http://10.0.2.2:8000/api' : 'http://localhost:8000/api';
+  static String get baseUrl => Platform.isAndroid
+      ? 'http://10.0.2.2:8000/api'
+      : 'http://localhost:8000/api';
 
   // Auth
   static const String login = '/auth/login';

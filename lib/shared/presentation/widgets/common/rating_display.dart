@@ -33,11 +33,7 @@ class RatingDisplay extends StatelessWidget {
           } else {
             icon = Icons.star_outline_rounded;
           }
-          return Icon(
-            icon,
-            size: size,
-            color: AppColors.accent,
-          );
+          return Icon(icon, size: size, color: AppColors.accent);
         }),
 
         if (showValue) ...[

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -81,7 +81,7 @@ class HistoryItem extends StatelessWidget {
                   height: 75,
                   color: theme.colorScheme.surfaceContainerHighest,
                   child: Icon(
-                    PhosphorIcons.book(PhosphorIconsStyle.light),
+                    LucideIcons.book,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),

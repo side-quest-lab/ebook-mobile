@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -70,45 +70,44 @@ class ScanButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const ScanButton({
-    super.key,
-    required this.isSelected,
-    required this.onTap,
-  });
+  const ScanButton({super.key, required this.isSelected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width: 56,
-        height: 56,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.primary, AppColors.secondary],
-          ),
-          borderRadius: BorderRadius.circular(AppRadius.xxl),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.3),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Center(
-          child: Icon(
-            PhosphorIcons.qrCode(PhosphorIconsStyle.bold),
-            color: Colors.white,
-            size: 28,
-          ),
-        ),
-      ).animate(target: isSelected ? 1 : 0).scale(
-        end: const Offset(1.05, 1.05),
-        alignment: Alignment.center,
-      ),
+      child:
+          Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.primary, AppColors.secondary],
+                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.xxl),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: const Center(
+                  child: Icon(
+                    LucideIcons.qrCode,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+              )
+              .animate(target: isSelected ? 1 : 0)
+              .scale(
+                end: const Offset(1.05, 1.05),
+                alignment: Alignment.center,
+              ),
     );
   }
 }

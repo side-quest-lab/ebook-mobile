@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -47,8 +47,8 @@ class WeeklyChart extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      PhosphorIcons.trendUp(PhosphorIconsStyle.fill),
+                    const Icon(
+                      LucideIcons.trendingUp,
                       size: 14,
                       color: AppColors.success,
                     ),
@@ -93,25 +93,27 @@ class WeeklyChart extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         AnimatedContainer(
-                          duration: AppAnimations.durationMedium,
-                          height: barHeight,
-                          decoration: BoxDecoration(
-                            gradient: isToday
-                                ? const LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [
-                                      AppColors.primary,
-                                      AppColors.secondary,
-                                    ],
-                                  )
-                                : null,
-                            color: isToday
-                                ? null
-                                : AppColors.primary.withValues(alpha: 0.3),
-                            borderRadius: BorderRadius.circular(AppRadius.xs),
-                          ),
-                        )
+                              duration: AppAnimations.durationMedium,
+                              height: barHeight,
+                              decoration: BoxDecoration(
+                                gradient: isToday
+                                    ? const LinearGradient(
+                                        begin: Alignment.bottomCenter,
+                                        end: Alignment.topCenter,
+                                        colors: [
+                                          AppColors.primary,
+                                          AppColors.secondary,
+                                        ],
+                                      )
+                                    : null,
+                                color: isToday
+                                    ? null
+                                    : AppColors.primary.withValues(alpha: 0.3),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.xs,
+                                ),
+                              ),
+                            )
                             .animate(delay: AppAnimations.staggerDelay * index)
                             .scaleY(
                               begin: 0,

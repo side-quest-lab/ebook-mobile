@@ -7,29 +7,21 @@ class AnimatedCheckmark extends StatelessWidget {
   final double size;
   final Color? color;
 
-  const AnimatedCheckmark({
-    super.key,
-    this.size = 80,
-    this.color,
-  });
+  const AnimatedCheckmark({super.key, this.size = 80, this.color});
 
   @override
   Widget build(BuildContext context) {
     final checkColor = color ?? AppColors.success;
 
     return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: checkColor.withValues(alpha: 0.1),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(
-        Icons.check_rounded,
-        size: size * 0.5,
-        color: checkColor,
-      ),
-    )
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: checkColor.withValues(alpha: 0.1),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(Icons.check_rounded, size: size * 0.5, color: checkColor),
+        )
         .animate()
         .scale(
           begin: const Offset(0, 0),

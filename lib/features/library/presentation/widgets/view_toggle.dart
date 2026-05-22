@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 
@@ -7,7 +7,11 @@ class ViewToggle extends StatelessWidget {
   final bool isGridView;
   final ValueChanged<bool> onChanged;
 
-  const ViewToggle({required this.isGridView, required this.onChanged, super.key});
+  const ViewToggle({
+    required this.isGridView,
+    required this.onChanged,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +26,12 @@ class ViewToggle extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _ToggleButton(
-            icon: PhosphorIcons.squaresFour(PhosphorIconsStyle.fill),
+            icon: LucideIcons.layoutGrid,
             isSelected: isGridView,
             onTap: () => onChanged(true),
           ),
           _ToggleButton(
-            icon: PhosphorIcons.list(PhosphorIconsStyle.fill),
+            icon: LucideIcons.list,
             isSelected: !isGridView,
             onTap: () => onChanged(false),
           ),

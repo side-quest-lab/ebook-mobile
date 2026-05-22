@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 import 'package:e_book_library/core/router/app_router.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -25,7 +25,7 @@ class AllBooksTab extends StatelessWidget {
 
     if (books.isEmpty) {
       return EmptyState(
-        icon: PhosphorIcons.books(PhosphorIconsStyle.light),
+        icon: LucideIcons.bookOpen,
         title: 'No books found',
         description: 'Start exploring our collection and borrow books!',
         actionLabel: 'Browse Books',

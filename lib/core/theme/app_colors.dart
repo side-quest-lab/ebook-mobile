@@ -5,7 +5,7 @@ class AppColors {
   const AppColors._();
 
   static const MaterialColor primary = MaterialColor(0xFF00BC7D, {
-    50:  Color(0xFFEAFFF5),
+    50: Color(0xFFEAFFF5),
     100: Color(0xFFCDFEE5),
     200: Color(0xFFA0FAD0),
     300: Color(0xFF63F2B9),

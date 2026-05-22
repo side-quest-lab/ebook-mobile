@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -27,7 +27,7 @@ class StatsSummary extends StatelessWidget {
           children: [
             Expanded(
               child: StatCard(
-                icon: PhosphorIcons.book(PhosphorIconsStyle.fill),
+                icon: LucideIcons.book,
                 iconColor: AppColors.primary,
                 label: 'Books Read',
                 value: user.booksRead.toString(),
@@ -37,7 +37,7 @@ class StatsSummary extends StatelessWidget {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: StatCard(
-                icon: PhosphorIcons.fileText(PhosphorIconsStyle.fill),
+                icon: LucideIcons.fileText,
                 iconColor: AppColors.accent,
                 label: 'Pages Read',
                 value: totalPages.toString(),
@@ -47,7 +47,7 @@ class StatsSummary extends StatelessWidget {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: StatCard(
-                icon: PhosphorIcons.clock(PhosphorIconsStyle.fill),
+                icon: LucideIcons.clock,
                 iconColor: AppColors.info,
                 label: 'Reading Time',
                 value: '${totalTime.inHours}h',

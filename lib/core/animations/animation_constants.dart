@@ -57,7 +57,10 @@ class AppAnimations {
 }
 
 class StaggeredAnimation {
-  static Duration getDelay(int index, {Duration interval = AppAnimations.staggerDelay}) {
+  static Duration getDelay(
+    int index, {
+    Duration interval = AppAnimations.staggerDelay,
+  }) {
     return interval * index;
   }
 
@@ -67,10 +70,12 @@ class StaggeredAnimation {
     Duration totalDuration = AppAnimations.durationMedium,
     Duration itemDuration = AppAnimations.durationNormal,
   }) {
-    final startPercent = (index * AppAnimations.staggerDelay.inMilliseconds) /
-                         totalDuration.inMilliseconds;
-    final endPercent = startPercent +
-                       (itemDuration.inMilliseconds / totalDuration.inMilliseconds);
+    final startPercent =
+        (index * AppAnimations.staggerDelay.inMilliseconds) /
+        totalDuration.inMilliseconds;
+    final endPercent =
+        startPercent +
+        (itemDuration.inMilliseconds / totalDuration.inMilliseconds);
 
     return Interval(
       startPercent.clamp(0.0, 1.0),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/shared/presentation/widgets/common/transparent_status_bar.dart';
 import 'package:e_book_library/features/home/presentation/screens/home_screen.dart';
@@ -57,8 +57,8 @@ class _MainShellState extends State<MainShell> {
             children: [
               Expanded(
                 child: NavItem(
-                  icon: PhosphorIcons.house(PhosphorIconsStyle.regular),
-                  activeIcon: PhosphorIcons.house(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.house,
+                  activeIcon: LucideIcons.house,
                   label: 'Home',
                   isSelected: _currentIndex == 0,
                   onTap: () => setState(() => _currentIndex = 0),
@@ -66,8 +66,8 @@ class _MainShellState extends State<MainShell> {
               ),
               Expanded(
                 child: NavItem(
-                  icon: PhosphorIcons.books(PhosphorIconsStyle.regular),
-                  activeIcon: PhosphorIcons.books(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.bookOpen,
+                  activeIcon: LucideIcons.bookOpen,
                   label: 'Library',
                   isSelected: _currentIndex == 1,
                   onTap: () => setState(() => _currentIndex = 1),
@@ -83,8 +83,8 @@ class _MainShellState extends State<MainShell> {
               ),
               Expanded(
                 child: NavItem(
-                  icon: PhosphorIcons.chartLine(PhosphorIconsStyle.regular),
-                  activeIcon: PhosphorIcons.chartLine(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.lineChart,
+                  activeIcon: LucideIcons.lineChart,
                   label: 'Stats',
                   isSelected: _currentIndex == 3,
                   onTap: () => setState(() => _currentIndex = 3),
@@ -92,8 +92,8 @@ class _MainShellState extends State<MainShell> {
               ),
               Expanded(
                 child: NavItem(
-                  icon: PhosphorIcons.user(PhosphorIconsStyle.regular),
-                  activeIcon: PhosphorIcons.user(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.user,
+                  activeIcon: LucideIcons.user,
                   label: 'Profile',
                   isSelected: _currentIndex == 4,
                   onTap: () => setState(() => _currentIndex = 4),

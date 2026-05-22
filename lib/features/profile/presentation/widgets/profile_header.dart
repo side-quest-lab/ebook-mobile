@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -35,11 +35,7 @@ class ProfileHeader extends StatelessWidget {
                 ),
               ],
             ),
-            child: Icon(
-              PhosphorIcons.user(PhosphorIconsStyle.fill),
-              size: 40,
-              color: Colors.white,
-            ),
+            child: const Icon(LucideIcons.user, size: 40, color: Colors.white),
           ),
           const SizedBox(width: AppSpacing.lg),
 
@@ -88,10 +84,7 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
 
-          AppIconButton(
-            icon: PhosphorIcons.pencilSimple(PhosphorIconsStyle.regular),
-            onPressed: () {},
-          ),
+          AppIconButton(icon: LucideIcons.pencil, onPressed: () {}),
         ],
       ),
     );

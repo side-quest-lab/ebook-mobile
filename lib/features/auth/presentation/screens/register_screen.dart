@@ -3,7 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:step_progress/step_progress.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -86,11 +86,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
 
     final nameParts = _fullNameController.text.trim().split(' ');
     final firstName = nameParts.first;
-    final lastName =
-        nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+    final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
 
     try {
-      await ref.read(authProvider.notifier).register(
+      await ref
+          .read(authProvider.notifier)
+          .register(
             firstName,
             lastName,
             _emailController.text.trim(),
@@ -99,9 +100,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
       if (mounted) context.go(AppRoutes.interests);
     } on AuthException catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.message)));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -163,9 +164,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                   child: Row(
                     children: [
                       AppIconButton(
-                        icon: PhosphorIcons.arrowLeft(
-                          PhosphorIconsStyle.regular,
-                        ),
+                        icon: LucideIcons.arrowLeft,
                         onPressed: () {
                           if (_currentStep > 0) {
                             _previousStep();
@@ -271,7 +270,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
             controller: _fullNameController,
             label: 'Full Name',
             hint: 'Enter your full name',
-            prefixIcon: PhosphorIcons.user(PhosphorIconsStyle.regular),
+            prefixIcon: LucideIcons.user,
             validator: (value) {
               if (value == null || value.isEmpty) {
                 return 'Please enter your name';
@@ -285,10 +284,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           AppTextField(
             label: 'Date of Birth (Optional)',
             hint: 'Select your birth date',
-            prefixIcon: PhosphorIcons.calendar(PhosphorIconsStyle.regular),
+            prefixIcon: LucideIcons.calendar,
             readOnly: true,
-            onTap: () {
-            },
+            onTap: () {},
           ).animate().fadeIn(delay: 150.ms).slideY(begin: 0.1, end: 0),
 
           const SizedBox(height: AppSpacing.xl * 2),
@@ -301,7 +299,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
               }
             },
             isFullWidth: true,
-            icon: PhosphorIcons.arrowRight(PhosphorIconsStyle.bold),
+            icon: LucideIcons.arrowRight,
           ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.2, end: 0),
         ],
       ),
@@ -336,7 +334,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
             controller: _emailController,
             label: 'Email Address',
             hint: 'Enter your email',
-            prefixIcon: PhosphorIcons.envelope(PhosphorIconsStyle.regular),
+            prefixIcon: LucideIcons.mail,
             keyboardType: TextInputType.emailAddress,
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -355,13 +353,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
             controller: _passwordController,
             label: 'Password',
             hint: 'Create a password',
-            prefixIcon: PhosphorIcons.lock(PhosphorIconsStyle.regular),
+            prefixIcon: LucideIcons.lock,
             obscureText: _obscurePassword,
             suffixIcon: IconButton(
               icon: Icon(
-                _obscurePassword
-                    ? PhosphorIcons.eye(PhosphorIconsStyle.regular)
-                    : PhosphorIcons.eyeSlash(PhosphorIconsStyle.regular),
+                _obscurePassword ? LucideIcons.eye : LucideIcons.eyeOff,
               ),
               onPressed: () =>
                   setState(() => _obscurePassword = !_obscurePassword),
@@ -383,13 +379,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
             controller: _confirmPasswordController,
             label: 'Confirm Password',
             hint: 'Confirm your password',
-            prefixIcon: PhosphorIcons.lockKey(PhosphorIconsStyle.regular),
+            prefixIcon: LucideIcons.keyRound,
             obscureText: _obscureConfirmPassword,
             suffixIcon: IconButton(
               icon: Icon(
-                _obscureConfirmPassword
-                    ? PhosphorIcons.eye(PhosphorIconsStyle.regular)
-                    : PhosphorIcons.eyeSlash(PhosphorIconsStyle.regular),
+                _obscureConfirmPassword ? LucideIcons.eye : LucideIcons.eyeOff,
               ),
               onPressed: () => setState(
                 () => _obscureConfirmPassword = !_obscureConfirmPassword,
@@ -421,7 +415,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
               }
             },
             isFullWidth: true,
-            icon: PhosphorIcons.arrowRight(PhosphorIconsStyle.bold),
+            icon: LucideIcons.arrowRight,
           ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.2, end: 0),
         ],
       ),
@@ -464,7 +458,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
               children: [
                 _buildSummaryRow(
                   theme,
-                  icon: PhosphorIcons.user(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.user,
                   label: 'Name',
                   value: _fullNameController.text.isEmpty
                       ? 'Not provided'
@@ -473,7 +467,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                 const Divider(height: AppSpacing.xl),
                 _buildSummaryRow(
                   theme,
-                  icon: PhosphorIcons.envelope(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.mail,
                   label: 'Email',
                   value: _emailController.text.isEmpty
                       ? 'Not provided'
@@ -482,7 +476,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                 const Divider(height: AppSpacing.xl),
                 _buildSummaryRow(
                   theme,
-                  icon: PhosphorIcons.lock(PhosphorIconsStyle.fill),
+                  icon: LucideIcons.lock,
                   label: 'Password',
                   value: '••••••••',
                 ),
@@ -618,7 +612,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           ),
         ),
         Icon(
-          PhosphorIcons.pencilSimple(PhosphorIconsStyle.regular),
+          LucideIcons.pencil,
           color: theme.colorScheme.onSurfaceVariant,
           size: 18,
         ),
@@ -729,10 +723,7 @@ class _SocialButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.md),
         child: Container(
           padding: const EdgeInsets.all(AppSpacing.md),
-          child: Icon(
-            PhosphorIcons.googleLogo(PhosphorIconsStyle.fill),
-            size: 24,
-          ),
+          child: const Icon(LucideIcons.globe, size: 24),
         ),
       ),
     );

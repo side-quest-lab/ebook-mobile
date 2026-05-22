@@ -33,18 +33,14 @@ class EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                icon,
-                size: 56,
-                color: theme.colorScheme.primary,
-              ),
-            )
+                  width: 120,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 56, color: theme.colorScheme.primary),
+                )
                 .animate()
                 .fadeIn(duration: AppAnimations.durationNormal)
                 .scale(
@@ -53,34 +49,31 @@ class EmptyState extends StatelessWidget {
                 ),
             const SizedBox(height: AppSpacing.lg),
             Text(
-              title,
-              style: AppTypography.titleLarge.copyWith(
-                color: theme.colorScheme.onSurface,
-              ),
-              textAlign: TextAlign.center,
-            )
+                  title,
+                  style: AppTypography.titleLarge.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
+                  textAlign: TextAlign.center,
+                )
                 .animate(delay: const Duration(milliseconds: 100))
                 .fadeIn()
                 .slideY(begin: 0.2, end: 0),
             if (subtitle != null || description != null) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(
-                subtitle ?? description ?? '',
-                style: AppTypography.bodyMedium.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-                textAlign: TextAlign.center,
-              )
+                    subtitle ?? description ?? '',
+                    style: AppTypography.bodyMedium.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  )
                   .animate(delay: const Duration(milliseconds: 150))
                   .fadeIn()
                   .slideY(begin: 0.2, end: 0),
             ],
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              FilledButton.tonal(
-                onPressed: onAction,
-                child: Text(actionLabel!),
-              )
+              FilledButton.tonal(onPressed: onAction, child: Text(actionLabel!))
                   .animate(delay: const Duration(milliseconds: 200))
                   .fadeIn()
                   .slideY(begin: 0.2, end: 0),
