@@ -12,6 +12,7 @@ import 'package:e_book_library/features/home/presentation/widgets/banner_carouse
 import 'package:e_book_library/features/home/presentation/widgets/book_section.dart';
 import 'package:e_book_library/features/home/presentation/widgets/categories_section.dart';
 import 'package:e_book_library/features/notifications/presentation/providers/notifications_provider.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -20,6 +21,8 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final unreadCount = ref.watch(unreadNotificationsCountProvider);
+    final featuredAsync = ref.watch(featuredBooksProvider);
+    final trendingAsync = ref.watch(trendingBooksProvider);
 
     return CustomScrollView(
       slivers: [
@@ -47,7 +50,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(width: AppSpacing.xs),
                   const Text(
-                    '👋',
+                    '\u{1F44B}',
                     style: TextStyle(fontFamily: '.SF UI Text', fontSize: 14),
                   ),
                 ],
@@ -106,42 +109,49 @@ class HomeScreen extends ConsumerWidget {
         SliverPadding(
           padding: AppSpacing.paddingHorizontalMD,
           sliver: SliverToBoxAdapter(
-            child:
-                const BookSection(
-                      title: 'Trending Now',
-                      icon: Icons.local_fire_department_rounded,
-                      books: MockData.trendingBooks,
-                      collectionId: 'trending',
-                    )
-                    .animate(delay: const Duration(milliseconds: 150))
-                    .fadeIn()
-                    .slideY(begin: 0.05, end: 0),
+            child: trendingAsync.when(
+              data: (books) => BookSection(
+                title: 'Trending Now',
+                icon: Icons.local_fire_department_rounded,
+                books: books,
+                collectionId: 'trending',
+              ).animate(delay: const Duration(milliseconds: 150))
+                  .fadeIn()
+                  .slideY(begin: 0.05, end: 0),
+              loading: () => const SizedBox(
+                height: 310,
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (_, __) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+
+        const SliverPadding(
+          padding: AppSpacing.paddingHorizontalMD,
+          sliver: SliverToBoxAdapter(
+            child: CategoriesSection(),
           ),
         ),
 
         SliverPadding(
           padding: AppSpacing.paddingHorizontalMD,
           sliver: SliverToBoxAdapter(
-            child: const CategoriesSection()
-                .animate(delay: const Duration(milliseconds: 200))
-                .fadeIn()
-                .slideY(begin: 0.05, end: 0),
-          ),
-        ),
-
-        SliverPadding(
-          padding: AppSpacing.paddingHorizontalMD,
-          sliver: SliverToBoxAdapter(
-            child:
-                const BookSection(
-                      title: 'Staff Picks',
-                      icon: Icons.star_rounded,
-                      books: MockData.featuredBooks,
-                      collectionId: 'staff-picks',
-                    )
-                    .animate(delay: const Duration(milliseconds: 250))
-                    .fadeIn()
-                    .slideY(begin: 0.05, end: 0),
+            child: featuredAsync.when(
+              data: (books) => BookSection(
+                title: 'Staff Picks',
+                icon: Icons.star_rounded,
+                books: books,
+                collectionId: 'staff-picks',
+              ).animate(delay: const Duration(milliseconds: 250))
+                  .fadeIn()
+                  .slideY(begin: 0.05, end: 0),
+              loading: () => const SizedBox(
+                height: 310,
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (_, __) => const SizedBox.shrink(),
+            ),
           ),
         ),
 

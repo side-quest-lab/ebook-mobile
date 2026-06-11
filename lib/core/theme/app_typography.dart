@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTypography {
   AppTypography._();
+
+  static const String _headingFont = 'Geist';
+  static const String _bodyFont = 'Geist';
+  static const String _codeFont = 'GeistMono';
 
   static const List<String> _emojiFontFallback = [
     'Apple Color Emoji',
@@ -13,192 +16,198 @@ class AppTypography {
     'Arial',
   ];
 
-  static String? get _headingFont => GoogleFonts.poppins().fontFamily;
-  static String? get _bodyFont => GoogleFonts.inter().fontFamily;
-  static String? get _readerFont => GoogleFonts.merriweather().fontFamily;
+  static const List<String> _fontFamilyFallback = _emojiFontFallback;
 
-  static TextStyle displayLarge = TextStyle(
+  static TextStyle displayLarge = const TextStyle(
     fontFamily: _headingFont,
-    fontSize: 57,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.25,
-    height: 1.12,
+    fontSize: 64,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -1.5,
+    height: 1.05,
   );
 
-  static TextStyle displayMedium = TextStyle(
+  static TextStyle displayMedium = const TextStyle(
     fontFamily: _headingFont,
-    fontSize: 45,
-    fontWeight: FontWeight.w700,
-    letterSpacing: 0,
-    height: 1.16,
+    fontSize: 48,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -1,
+    height: 1.1,
   );
 
-  static TextStyle displaySmall = TextStyle(
+  static TextStyle displaySmall = const TextStyle(
     fontFamily: _headingFont,
     fontSize: 36,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-    height: 1.22,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.5,
+    height: 1.15,
   );
 
-  static TextStyle headlineLarge = TextStyle(
-    fontFamily: _headingFont,
-    fontSize: 32,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-    height: 1.25,
-  );
-
-  static TextStyle headlineMedium = TextStyle(
+  static TextStyle headlineLarge = const TextStyle(
     fontFamily: _headingFont,
     fontSize: 28,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-    height: 1.29,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.3,
+    height: 1.2,
   );
 
-  static TextStyle headlineSmall = TextStyle(
+  static TextStyle headlineMedium = const TextStyle(
     fontFamily: _headingFont,
-    fontSize: 24,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-    height: 1.33,
+    fontSize: 28,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.3,
+    height: 1.2,
   );
 
-  static TextStyle titleLarge = TextStyle(
+  static TextStyle headlineSmall = const TextStyle(
     fontFamily: _headingFont,
+    fontSize: 28,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.3,
+    height: 1.2,
+  );
+
+  static TextStyle titleLarge = const TextStyle(
+    fontFamily: _bodyFont,
     fontSize: 22,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     letterSpacing: 0,
-    height: 1.27,
-    fontFamilyFallback: _emojiFontFallback,
+    height: 1.3,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle titleMedium = TextStyle(
-    fontFamily: _headingFont,
+  static TextStyle titleMedium = const TextStyle(
+    fontFamily: _bodyFont,
     fontSize: 18,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.15,
-    height: 1.33,
-    fontFamilyFallback: _emojiFontFallback,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 1.4,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle titleSmall = TextStyle(
-    fontFamily: _headingFont,
-    fontSize: 14,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.1,
-    height: 1.43,
-    fontFamilyFallback: _emojiFontFallback,
+  static TextStyle titleSmall = const TextStyle(
+    fontFamily: _bodyFont,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 1.4,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle bodyLarge = TextStyle(
+  static TextStyle bodyLarge = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 16,
     fontWeight: FontWeight.w400,
-    letterSpacing: 0.5,
-    height: 1.5,
-    fontFamilyFallback: _emojiFontFallback,
+    letterSpacing: 0,
+    height: 1.55,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle bodyMedium = TextStyle(
+  static TextStyle bodyMedium = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 14,
     fontWeight: FontWeight.w400,
-    letterSpacing: 0.25,
-    height: 1.43,
-    fontFamilyFallback: _emojiFontFallback,
+    letterSpacing: 0,
+    height: 1.55,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle bodySmall = TextStyle(
+  static TextStyle bodySmall = const TextStyle(
     fontFamily: _bodyFont,
-    fontSize: 12,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0.4,
-    height: 1.33,
-    fontFamilyFallback: _emojiFontFallback,
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 1.4,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle labelLarge = TextStyle(
+  static TextStyle labelLarge = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 14,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.1,
-    height: 1.43,
-    fontFamilyFallback: _emojiFontFallback,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 1,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle labelMedium = TextStyle(
+  static TextStyle labelMedium = const TextStyle(
+    fontFamily: _bodyFont,
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 1.4,
+    fontFamilyFallback: _fontFamilyFallback,
+  );
+
+  static TextStyle labelSmall = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 12,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.5,
-    height: 1.33,
-    fontFamilyFallback: _emojiFontFallback,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 1.5,
+    height: 1.4,
+    fontFamilyFallback: _fontFamilyFallback,
   );
 
-  static TextStyle labelSmall = TextStyle(
+  static TextStyle readerBody = const TextStyle(
     fontFamily: _bodyFont,
-    fontSize: 11,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.5,
-    height: 1.45,
-    fontFamilyFallback: _emojiFontFallback,
-  );
-
-  static TextStyle readerBody = TextStyle(
-    fontFamily: _readerFont,
     fontSize: 18,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
     height: 1.8,
   );
 
-  static TextStyle readerHeading = TextStyle(
-    fontFamily: _readerFont,
+  static TextStyle readerHeading = const TextStyle(
+    fontFamily: _bodyFont,
     fontSize: 24,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     letterSpacing: 0,
     height: 1.4,
   );
 
-  static TextStyle buttonLarge = TextStyle(
+  static TextStyle buttonLarge = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 16,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.5,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
     height: 1.25,
   );
 
-  static TextStyle buttonMedium = TextStyle(
+  static TextStyle buttonMedium = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 14,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.5,
-    height: 1.43,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 1,
   );
 
-  static TextStyle buttonSmall = TextStyle(
+  static TextStyle buttonSmall = const TextStyle(
     fontFamily: _bodyFont,
     fontSize: 12,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.5,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
     height: 1.33,
   );
 
-  static TextStyle caption = TextStyle(
+  static TextStyle caption = const TextStyle(
     fontFamily: _bodyFont,
-    fontSize: 10,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0.4,
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
     height: 1.4,
   );
 
-  static TextStyle overline = TextStyle(
+  static TextStyle overline = const TextStyle(
     fontFamily: _bodyFont,
-    fontSize: 10,
-    fontWeight: FontWeight.w600,
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
     letterSpacing: 1.5,
+    height: 1.4,
+  );
+
+  static TextStyle code = const TextStyle(
+    fontFamily: _codeFont,
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
     height: 1.6,
   );
 

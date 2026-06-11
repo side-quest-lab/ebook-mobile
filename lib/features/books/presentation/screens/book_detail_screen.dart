@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -13,6 +14,7 @@ import 'package:e_book_library/shared/domain/entities/entities.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
 import 'package:e_book_library/features/borrow/presentation/dialogs/borrow_confirmation_dialog.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 
 /// Comprehensive book detail screen.
 ///
@@ -28,16 +30,16 @@ import 'package:e_book_library/features/borrow/presentation/dialogs/borrow_confi
 ///   → ReviewsSection (2 preview cards + See All)
 ///   → SimilarBooks (horizontal scroll)
 ///   → BottomActionBar (sticky CTA)
-class BookDetailScreen extends StatefulWidget {
+class BookDetailScreen extends ConsumerStatefulWidget {
   final Book book;
 
   const BookDetailScreen({super.key, required this.book});
 
   @override
-  State<BookDetailScreen> createState() => _BookDetailScreenState();
+  ConsumerState<BookDetailScreen> createState() => _BookDetailScreenState();
 }
 
-class _BookDetailScreenState extends State<BookDetailScreen> {
+class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
   bool _isDescriptionExpanded = false;
   bool _isAISummaryExpanded = true;
   bool _isFavorited = false;
@@ -134,7 +136,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
 
               // ── Reviews ───────────────────────────────────────────────
               SliverToBoxAdapter(
-                child: _ReviewsSection()
+                child: _ReviewsSection(bookId: widget.book.id)
                     .animate()
                     .fadeIn(delay: 550.ms)
                     .slideY(begin: 0.08, end: 0),
@@ -142,7 +144,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
 
               // ── Similar books ─────────────────────────────────────────
               SliverToBoxAdapter(
-                child: _SimilarBooksSection()
+                child: _SimilarBooksSection(bookId: widget.book.id)
                     .animate()
                     .fadeIn(delay: 600.ms)
                     .slideY(begin: 0.08, end: 0),
@@ -1459,11 +1461,27 @@ class _MetadataRow extends StatelessWidget {
 // REVIEWS
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _ReviewsSection extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final reviews = MockData.sampleReviews;
+class _ReviewsSection extends ConsumerWidget {
+  final String bookId;
 
+  const _ReviewsSection({required this.bookId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final reviewsAsync = ref.watch(bookReviewsProvider(bookId));
+
+    return reviewsAsync.when(
+      data: (reviews) {
+        final displayReviews =
+            reviews.isNotEmpty ? reviews : MockData.sampleReviews;
+        return _buildReviews(context, displayReviews);
+      },
+      loading: () => _buildReviews(context, MockData.sampleReviews),
+      error: (_, __) => _buildReviews(context, MockData.sampleReviews),
+    );
+  }
+
+  Widget _buildReviews(BuildContext context, List<Review> reviews) {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
@@ -1478,7 +1496,6 @@ class _ReviewsSection extends StatelessWidget {
             onAction: () {},
           ),
           const SizedBox(height: AppSpacing.md),
-          // Rating summary row
           _RatingSummaryRow(reviews: reviews),
           const SizedBox(height: AppSpacing.md),
           ...reviews.take(2).map((r) => _ReviewCard(review: r)),
@@ -1697,11 +1714,29 @@ class _ReviewCard extends StatelessWidget {
 // SIMILAR BOOKS
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _SimilarBooksSection extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    const books = MockData.trendingBooks;
+class _SimilarBooksSection extends ConsumerWidget {
+  final String bookId;
 
+  const _SimilarBooksSection({required this.bookId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final similarAsync = ref.watch(similarBooksProvider(bookId));
+
+    return similarAsync.when(
+      data: (books) {
+        final displayBooks =
+            books.isNotEmpty ? books : MockData.trendingBooks;
+        return _buildSimilarBooks(context, displayBooks);
+      },
+      loading: () =>
+          _buildSimilarBooks(context, MockData.trendingBooks),
+      error: (_, __) =>
+          _buildSimilarBooks(context, MockData.trendingBooks),
+    );
+  }
+
+  Widget _buildSimilarBooks(BuildContext context, List<Book> books) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1715,16 +1750,14 @@ class _SimilarBooksSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         SizedBox(
-          // BookCard compact at width 128: cover (AspectRatio 0.67 → ~191px)
-          // + title (2 lines ~34px) + author (~17px) + rating (~16px)
-          // + spacing ≈ 272px total. 290 gives safe clearance.
           height: 290,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             physics: const BouncingScrollPhysics(),
             itemCount: books.length,
-            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
+            separatorBuilder: (_, __) =>
+                const SizedBox(width: AppSpacing.md),
             itemBuilder: (context, index) => SizedBox(
               width: 128,
               child: BookCard(

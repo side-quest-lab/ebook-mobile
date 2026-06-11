@@ -1,9 +1,7 @@
-/// Core constants for the E-Book Library app
 library;
 
 import 'dart:io' show Platform;
 
-/// App-wide constants
 class AppConstants {
   AppConstants._();
 
@@ -38,24 +36,30 @@ class StorageKeys {
 class ApiConstants {
   ApiConstants._();
 
-  /// Android emulator uses 10.0.2.2 to reach host localhost.
   static String get baseUrl => Platform.isAndroid
       ? 'http://10.0.2.2:8000/api'
       : 'http://localhost:8000/api';
 
-  // Auth
   static const String login = '/auth/login';
   static const String register = '/auth/register';
   static const String refreshToken = '/auth/refresh';
   static const String logout = '/auth/logout';
   static const String me = '/auth/me';
 
-  // Books
   static const String books = '/books';
   static const String bookDetail = '/books/{id}';
   static const String bookSummary = '/books/{id}/summary';
+  static const String featuredBooks = '/books/featured';
+  static const String trendingBooks = '/books/trending';
+  static const String searchBooks = '/books/search';
+  static const String similarBooks = '/books/{id}/similar';
+  static const String bookReviews = '/books/{id}/reviews';
+  static const String createReview = '/books/{id}/reviews';
 
-  // User
+  static const String categories = '/categories';
+
+  static const String banners = '/banners';
+
   static const String profile = '/users/profile';
   static const String borrowHistory = '/users/borrows';
   static const String readingStats = '/users/stats';

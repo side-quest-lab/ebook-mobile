@@ -1,22 +1,67 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/common/common_widgets.dart';
 
-class BannerCarousel extends StatefulWidget {
+class BannerCarousel extends ConsumerStatefulWidget {
   const BannerCarousel({super.key});
 
   @override
-  State<BannerCarousel> createState() => _BannerCarouselState();
+  ConsumerState<BannerCarousel> createState() => _BannerCarouselState();
 }
 
-class _BannerCarouselState extends State<BannerCarousel> {
+class _BannerCarouselState extends ConsumerState<BannerCarousel> {
   final PageController _controller = PageController(viewportFraction: 0.9);
   int _currentPage = 0;
 
   @override
   Widget build(BuildContext context) {
+    final bannersAsync = ref.watch(bannersProvider);
+
+    return bannersAsync.when(
+      data: (banners) {
+        if (banners.isEmpty) {
+          return _buildFallbackBanners();
+        }
+        return _buildBannerList(
+          banners
+              .map(
+                (b) => _BannerData(
+                  title: b.title,
+                  subtitle: b.subtitle ?? '',
+                  imageUrl: b.imageUrl,
+                  color: const Color(0xFF00522C),
+                ),
+              )
+              .toList(),
+        );
+      },
+      loading: () => _buildFallbackBanners(),
+      error: (_, __) => _buildFallbackBanners(),
+    );
+  }
+
+  Widget _buildFallbackBanners() {
+    return _buildBannerList(
+      MockData.banners
+          .map(
+            (b) => _BannerData(
+              title: b['title']!,
+              subtitle: b['subtitle']!,
+              imageUrl: b['image']!,
+              color: Color(
+                int.parse(b['color']!.replaceFirst('#', '0xFF')),
+              ),
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  Widget _buildBannerList(List<_BannerData> banners) {
     return Column(
       spacing: AppSpacing.md,
       children: [
@@ -25,27 +70,39 @@ class _BannerCarouselState extends State<BannerCarousel> {
           child: PageView.builder(
             controller: _controller,
             onPageChanged: (i) => setState(() => _currentPage = i),
-            itemCount: MockData.banners.length,
+            itemCount: banners.length,
             itemBuilder: (context, index) {
-              final banner = MockData.banners[index];
+              final banner = banners[index];
               return BannerCard(
-                title: banner['title']!,
-                subtitle: banner['subtitle']!,
-                imageUrl: banner['image']!,
-                color: Color(
-                  int.parse(banner['color']!.replaceFirst('#', '0xFF')),
-                ),
+                title: banner.title,
+                subtitle: banner.subtitle,
+                imageUrl: banner.imageUrl,
+                color: banner.color,
               );
             },
           ),
         ),
         PageIndicator(
-          count: MockData.banners.length,
+          count: banners.length,
           currentIndex: _currentPage,
         ),
       ],
     );
   }
+}
+
+class _BannerData {
+  final String title;
+  final String subtitle;
+  final String imageUrl;
+  final Color color;
+
+  const _BannerData({
+    required this.title,
+    required this.subtitle,
+    required this.imageUrl,
+    required this.color,
+  });
 }
 
 class BannerCard extends StatelessWidget {

@@ -1,17 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/common/common_widgets.dart';
 
-class CategoriesSection extends StatelessWidget {
+class CategoriesSection extends ConsumerWidget {
   const CategoriesSection({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final categories = MockData.categories.take(8).toList();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final categoriesAsync = ref.watch(categoriesProvider);
 
+    return categoriesAsync.when(
+      data: (categories) {
+        if (categories.isEmpty) return _buildFallback(context);
+        return _buildCategories(context, categories.take(8).toList());
+      },
+      loading: () => _buildFallback(context),
+      error: (_, __) => _buildFallback(context),
+    );
+  }
+
+  Widget _buildFallback(BuildContext context) {
+    return _buildCategories(context, MockData.categories.take(8).toList());
+  }
+
+  Widget _buildCategories(BuildContext context, List<dynamic> categories) {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.lg),
       child: Column(
@@ -29,7 +46,7 @@ class CategoriesSection extends StatelessWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: categories.length,
-              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
+              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
               itemBuilder: (context, index) {
                 final cat = categories[index];
                 return CategoryChip(

@@ -18,6 +18,7 @@ import 'package:e_book_library/features/borrow/presentation/screens/borrow_histo
 import 'package:e_book_library/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:e_book_library/features/books/presentation/screens/see_all_screen.dart';
 import 'package:e_book_library/shared/data/models/mock_data.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 
 part 'app_router.g.dart';
 
@@ -117,12 +118,23 @@ GoRouter router(Ref ref) {
         builder: (context, state) {
           final id = state.pathParameters['id']!;
 
-          final book = MockData.allBooks
-              .followedBy(MockData.continueReading)
-              .firstWhere(
-                (b) => b.id == id,
-                orElse: () => MockData.featuredBooks.first,
-              );
+          final bookAsync = ref.read(bookDetailProvider(id));
+
+          final book = bookAsync.when(
+            data: (b) => b,
+            loading: () => MockData.allBooks
+                .followedBy(MockData.continueReading)
+                .firstWhere(
+                  (b) => b.id == id,
+                  orElse: () => MockData.featuredBooks.first,
+                ),
+            error: (_, __) => MockData.allBooks
+                .followedBy(MockData.continueReading)
+                .firstWhere(
+                  (b) => b.id == id,
+                  orElse: () => MockData.featuredBooks.first,
+                ),
+          );
           return BookDetailScreen(book: book);
         },
       ),

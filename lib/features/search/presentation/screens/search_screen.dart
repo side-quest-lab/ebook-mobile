@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
@@ -7,18 +8,17 @@ import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/core/animations/animation_constants.dart';
 import 'package:e_book_library/shared/domain/entities/entities.dart';
-import 'package:e_book_library/shared/data/models/mock_data.dart';
 import 'package:e_book_library/shared/presentation/widgets/widgets.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 
-/// Search screen with animated results
-class SearchScreen extends StatefulWidget {
+class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
 
   @override
-  State<SearchScreen> createState() => _SearchScreenState();
+  ConsumerState<SearchScreen> createState() => _SearchScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class _SearchScreenState extends ConsumerState<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
   final List<String> _recentSearches = [
@@ -31,19 +31,6 @@ class _SearchScreenState extends State<SearchScreen> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
-  }
-
-  List<Book> get _filteredBooks {
-    if (_query.isEmpty) return [];
-    final lowerQuery = _query.toLowerCase();
-    return [...MockData.featuredBooks, ...MockData.trendingBooks]
-        .where(
-          (book) =>
-              book.title.toLowerCase().contains(lowerQuery) ||
-              book.author.toLowerCase().contains(lowerQuery) ||
-              book.categories.any((c) => c.toLowerCase().contains(lowerQuery)),
-        )
-        .toList();
   }
 
   @override
@@ -64,7 +51,6 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             child: Row(
               children: [
-                // Back button
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Icon(
@@ -74,7 +60,6 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 const SizedBox(width: AppSpacing.md),
 
-                // Search bar
                 Expanded(
                   child: AppSearchBar(
                     controller: _searchController,
@@ -94,18 +79,17 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       body: AnimatedSwitcher(
         duration: AppAnimations.durationNormal,
-        child: _query.isEmpty ? _buildSuggestions() : _buildResults(),
+        child: _query.isEmpty ? _buildSuggestions(theme) : _buildResults(),
       ),
     );
   }
 
-  Widget _buildSuggestions() {
+  Widget _buildSuggestions(ThemeData theme) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Recent searches
           if (_recentSearches.isNotEmpty) ...[
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -141,7 +125,6 @@ class _SearchScreenState extends State<SearchScreen> {
             const SizedBox(height: AppSpacing.xl),
           ],
 
-          // Popular searches
           Text(
             'Popular Searches',
             style: AppTypography.titleSmall.copyWith(
@@ -168,34 +151,14 @@ class _SearchScreenState extends State<SearchScreen> {
 
           const SizedBox(height: AppSpacing.xl),
 
-          // Browse categories
-          Text(
-            'Browse by Category',
-            style: AppTypography.titleSmall.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            crossAxisSpacing: AppSpacing.md,
-            mainAxisSpacing: AppSpacing.md,
-            childAspectRatio: 2.2,
-            children: MockData.categories.take(6).map((cat) {
-              return _CategoryCard(category: cat);
-            }).toList(),
-          ),
+          _CategorySuggestions(),
         ],
       ),
     ).animate().fadeIn();
   }
 
   Widget _buildResults() {
-    final results = _filteredBooks;
-
-    if (results.isEmpty) {
+    if (_query.isEmpty) {
       return const EmptyState(
         icon: LucideIcons.search,
         title: 'No results found',
@@ -203,36 +166,95 @@ class _SearchScreenState extends State<SearchScreen> {
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Text(
-            '${results.length} results for "$_query"',
-            style: AppTypography.bodySmall.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+    final searchAsync = ref.watch(searchBooksProvider(_query));
+
+    return searchAsync.when(
+      data: (results) {
+        if (results.isEmpty) {
+          return const EmptyState(
+            icon: LucideIcons.search,
+            title: 'No results found',
+            description: 'Try searching for a different term',
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Text(
+                '${results.length} results for "$_query"',
+                style: AppTypography.bodySmall.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
-          ),
-        ),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            itemCount: results.length,
-            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-            itemBuilder: (context, index) {
-              final book = results[index];
-              return BookListTile(
-                    book: book,
-                    onTap: () => context.push('/books/${book.id}'),
-                  )
-                  .animate(delay: Duration(milliseconds: index * 50))
-                  .fadeIn()
-                  .slideX(begin: 0.1, end: 0);
-            },
-          ),
-        ),
-      ],
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                itemCount: results.length,
+                separatorBuilder: (_, __) =>
+                    const SizedBox(height: AppSpacing.md),
+                itemBuilder: (context, index) {
+                  final book = results[index];
+                  return BookListTile(
+                        book: book,
+                        onTap: () => context.push('/books/${book.id}'),
+                      )
+                      .animate(delay: Duration(milliseconds: index * 50))
+                      .fadeIn()
+                      .slideX(begin: 0.1, end: 0);
+                },
+              ),
+            ),
+          ],
+        );
+      },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, __) => EmptyState(
+        icon: LucideIcons.search,
+        title: 'Search failed',
+        description: err.toString(),
+      ),
+    );
+  }
+}
+
+class _CategorySuggestions extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final categoriesAsync = ref.watch(categoriesProvider);
+
+    return categoriesAsync.when(
+      data: (categories) {
+        if (categories.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Browse by Category',
+              style: AppTypography.titleSmall.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 2,
+              crossAxisSpacing: AppSpacing.md,
+              mainAxisSpacing: AppSpacing.md,
+              childAspectRatio: 2.2,
+              children: categories.take(6).map((cat) {
+                return _CategoryCard(category: cat);
+              }).toList(),
+            ),
+          ],
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
     );
   }
 }
