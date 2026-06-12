@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/domain/entities/auth_state.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
@@ -33,20 +35,27 @@ import 'main_shell_route.dart';
 class AppRouter {
   AppRouter._();
 
-  static GoRouter build({required bool isAuthenticated}) {
+  static GoRouter build({required ValueListenable<AuthState> authListenable}) {
     return GoRouter(
       initialLocation: AppRoutes.splash,
+      refreshListenable: authListenable,
       redirect: (BuildContext context, GoRouterState state) {
+        final AuthState auth = authListenable.value;
         final String location = state.matchedLocation;
+        final bool atSplash = location == AppRoutes.splash;
         final bool atAuthScreen =
             location == AppRoutes.login || location == AppRoutes.register;
-        final bool atSplash = location == AppRoutes.splash;
+        final bool authenticated = auth is Authenticated;
+        final bool deciding =
+            auth is AuthInitial || auth is AuthLoading || (auth is AuthError);
 
-        if (atSplash) return null;
-        if (!isAuthenticated) {
+        if (atSplash && !deciding) {
+          return authenticated ? AppRoutes.home : AppRoutes.login;
+        }
+        if (!authenticated && !deciding) {
           return atAuthScreen ? null : AppRoutes.login;
         }
-        if (atAuthScreen) return AppRoutes.home;
+        if (authenticated && atAuthScreen) return AppRoutes.home;
         return null;
       },
       routes: <RouteBase>[
@@ -164,4 +173,20 @@ class AppRouter {
   }
 
   static Widget placeholder(Widget child) => MainShell(child: child);
+}
+
+class AuthListenable extends ChangeNotifier
+    implements ValueListenable<AuthState> {
+  AuthListenable(AuthState initial) : _value = initial;
+
+  AuthState _value;
+
+  @override
+  AuthState get value => _value;
+
+  void update(AuthState next) {
+    if (next == _value) return;
+    _value = next;
+    notifyListeners();
+  }
 }

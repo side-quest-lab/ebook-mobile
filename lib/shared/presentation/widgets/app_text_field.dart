@@ -18,6 +18,7 @@ class AppTextField extends StatelessWidget {
     this.onSubmitted,
     this.prefixIcon,
     this.suffixIcon,
+    this.focusNode,
     this.maxLines = 1,
   });
 
@@ -31,6 +32,7 @@ class AppTextField extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final IconData? prefixIcon;
   final IconData? suffixIcon;
+  final FocusNode? focusNode;
   final int maxLines;
 
   @override
@@ -46,6 +48,7 @@ class AppTextField extends StatelessWidget {
         ],
         TextField(
           controller: controller,
+          focusNode: focusNode,
           obscureText: obscureText,
           keyboardType: keyboardType,
           textInputAction: textInputAction,

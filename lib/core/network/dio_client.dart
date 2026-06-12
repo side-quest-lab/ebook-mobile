@@ -46,10 +46,15 @@ class DioClient {
     if (body is! Map<String, dynamic>) {
       throw const UnknownFailure(message: 'Malformed response body');
     }
-    final ApiEnvelope<T> envelope = ApiEnvelope<T>.fromJson(body, parseData);
-    if (envelope.status.code != 'SUCCESS') {
-      throw _failureFromEnvelope(envelope);
+    final String? code = (body['status'] as Map?)?['code'] as String?;
+    final ApiEnvelope<dynamic> rawEnvelope = ApiEnvelope<dynamic>.fromJson(
+      body,
+      (dynamic raw) => raw,
+    );
+    if (code != 'SUCCESS') {
+      throw _failureFromEnvelope(rawEnvelope);
     }
+    final ApiEnvelope<T> envelope = ApiEnvelope<T>.fromJson(body, parseData);
     return envelope;
   }
 
