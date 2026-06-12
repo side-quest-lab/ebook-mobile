@@ -1,6 +1,6 @@
 name: e_book_library
 description: E-Book Library Mobile App - Flutter
-publish_to: 'none'
+publish_to: "none"
 version: 1.0.0+1
 
 environment:
@@ -27,6 +27,8 @@ dependencies:
 
   flutter_riverpod: ^3.1.0
   riverpod_annotation: ^4.0.0
+  json_annotation: ^4.10.0
+  freezed_annotation: ^3.1.0
 
   go_router: ^17.1.0
 
@@ -35,8 +37,6 @@ dependencies:
 
   dio: ^5.7.0
   retrofit: ^4.4.1
-  json_annotation: ^4.9.0
-  freezed_annotation: ^3.1.0
 
   hive: ^2.2.3
   hive_flutter: ^1.1.0
@@ -56,16 +56,19 @@ dependencies:
   connectivity_plus: ^7.1.0
   flutter_screenutil: ^5.9.3
 
+  fl_chart: ^1.2.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
 
-  build_runner: ^2.4.13
-  json_serializable: ^6.9.2
+  build_runner: ^2.5.0
+  json_serializable: ^6.10.0
   riverpod_generator: ^4.0.0+1
   freezed: ^3.2.3
+  mocktail: ^1.0.4
 
 flutter:
   uses-material-design: true
@@ -74,8 +77,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/animations/
-    - assets/samples/pdfs/
-    - assets/samples/audio/
+    - assets/config/
 
   fonts:
     - family: Geist
