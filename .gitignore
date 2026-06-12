@@ -46,3 +46,6 @@ app.*.map.json
 
 .github
 CLAUDE.md
+
+# Per-developer config overrides (real prod URLs, secrets)
+assets/config/app_config.local.json
