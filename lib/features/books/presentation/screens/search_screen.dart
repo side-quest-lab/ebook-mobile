@@ -1,13 +1,192 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../shared/presentation/widgets/placeholder_screen.dart';
+import 'package:e_book_library/core/router/app_routes.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/core/network/pagination.dart';
+import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
+import 'package:e_book_library/shared/presentation/widgets/book_tile.dart';
+import 'package:e_book_library/shared/presentation/widgets/empty_state.dart';
+import 'package:e_book_library/shared/presentation/widgets/shimmer_loading.dart';
 
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => const PlaceholderScreen(
-    title: 'Search',
-    subtitle: 'Server-side search across title, author, ISBN.',
-  );
+  ConsumerState<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends ConsumerState<SearchScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController.addListener(_onControllerChanged);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _searchController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onControllerChanged() {
+    _onSearchChanged(_searchController.text);
+  }
+
+  void _onSearchChanged(String query) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      ref.read(searchQueryProvider.notifier).update(query);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String query = ref.watch(searchQueryProvider);
+    final AsyncValue<Paged<BookListItem>> results =
+        ref.watch(searchResultsProvider);
+
+    return Scaffold(
+      backgroundColor: AppColors.canvas,
+      appBar: AppBar(
+        backgroundColor: AppColors.canvas,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.ink),
+          onPressed: () => context.pop(),
+        ),
+        titleSpacing: 0,
+        title: TextField(
+          controller: _searchController,
+          autofocus: true,
+          style: AppTypography.bodyMd,
+          decoration: InputDecoration(
+            hintText: 'Search books, authors...',
+            hintStyle: AppTypography.bodyMd.copyWith(
+              color: AppColors.mutedSoft,
+            ),
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: AppSpacing.sm,
+            ),
+          ),
+        ),
+      ),
+      body: query.isEmpty
+          ? const EmptyState(
+              icon: Icons.search,
+              title: 'Search Books',
+              message: 'Type to search by title, author, or ISBN',
+            )
+          : results.when(
+              loading: () => ListView.builder(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                ),
+                itemCount: 6,
+                itemBuilder: (BuildContext context, int index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.sm,
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        const ShimmerLoading(
+                          width: 60,
+                          height: 80,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              const ShimmerLoading(
+                                width: double.infinity,
+                                height: 16,
+                              ),
+                              const SizedBox(height: AppSpacing.xs),
+                              ShimmerLoading(
+                                width: MediaQuery.of(context).size.width * 0.5,
+                                height: 14,
+                              ),
+                              const SizedBox(height: AppSpacing.xxs),
+                              ShimmerLoading(
+                                width:
+                                    MediaQuery.of(context).size.width * 0.3,
+                                height: 12,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              error: (Object error, StackTrace stackTrace) =>
+                  ErrorStateView(
+                title: 'Search failed',
+                message: error.toString(),
+                onRetry: () =>
+                    ref.invalidate(searchResultsProvider),
+              ),
+              data: (Paged<BookListItem> paged) {
+                if (paged.items.isEmpty) {
+                  return const EmptyState(
+                    icon: Icons.search_off,
+                    title: 'No results',
+                    message: 'Try a different search term',
+                  );
+                }
+
+                return ListView.builder(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
+                  itemCount:
+                      paged.items.length + (paged.hasMore ? 1 : 0),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (index >= paged.items.length) {
+                      return const Padding(
+                        padding: EdgeInsets.all(AppSpacing.md),
+                        child: Center(
+                          child: SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.muted,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    final BookListItem item = paged.items[index];
+                    return BookTile(
+                      book: item,
+                      onTap: () =>
+                          context.push(AppRoutes.bookDetail(item.id)),
+                    );
+                  },
+                );
+              },
+            ),
+    );
+  }
 }
