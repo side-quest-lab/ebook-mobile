@@ -1,0 +1,18 @@
+{
+  "dev": {
+    "apiBaseUrl": "http://10.0.2.2:8000",
+    "presignedHostAllowlist": ["localhost:9000", "10.0.2.2:9000"]
+  },
+  "ios-dev": {
+    "apiBaseUrl": "http://localhost:8000",
+    "presignedHostAllowlist": ["localhost:9000"]
+  },
+  "staging": {
+    "apiBaseUrl": "https://staging.api.ebook.app",
+    "presignedHostAllowlist": ["staging-cdn.ebook.app"]
+  },
+  "prod": {
+    "apiBaseUrl": "https://api.ebook.app",
+    "presignedHostAllowlist": ["cdn.ebook.app"]
+  }
+}
