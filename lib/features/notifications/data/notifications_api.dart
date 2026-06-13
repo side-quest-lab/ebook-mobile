@@ -1,0 +1,59 @@
+import 'package:e_book_library/core/constants/api_constants.dart';
+import 'package:e_book_library/core/network/api_envelope.dart';
+import 'package:e_book_library/core/network/dio_client.dart';
+import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
+
+class NotificationsApi {
+  NotificationsApi(this._dio);
+
+  final DioClient _dio;
+
+  Future<ApiEnvelope<List<Notification>>> list({
+    bool unread = false,
+    int offset = 0,
+    int limit = 20,
+  }) {
+    final Map<String, dynamic> params = <String, dynamic>{
+      'unread': unread,
+      'offset': offset,
+      'limit': limit,
+    };
+    return _dio.send<List<Notification>>(
+      () => _dio.raw.get<dynamic>(
+        ApiConstants.notifications,
+        queryParameters: params,
+      ),
+      parseData: (dynamic raw) {
+        if (raw is List) {
+          return raw
+              .map((dynamic e) =>
+                  Notification.fromJson((e as Map).cast<String, dynamic>()))
+              .toList();
+        }
+        return <Notification>[];
+      },
+    );
+  }
+
+  Future<ApiEnvelope<Notification>> markRead(String id) {
+    return _dio.send<Notification>(
+      () => _dio.raw.patch<dynamic>(ApiConstants.notificationRead(id)),
+      parseData: (dynamic raw) =>
+          Notification.fromJson((raw as Map).cast<String, dynamic>()),
+    );
+  }
+
+  Future<ApiEnvelope<void>> markAllRead() {
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(ApiConstants.readAllNotifications),
+      parseData: (_) {},
+    );
+  }
+
+  Future<ApiEnvelope<void>> delete(String id) {
+    return _dio.send<void>(
+      () => _dio.raw.delete<dynamic>(ApiConstants.notificationDelete(id)),
+      parseData: (_) {},
+    );
+  }
+}
