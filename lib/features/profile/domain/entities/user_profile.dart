@@ -45,24 +45,24 @@ class UserProfile extends Equatable {
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'id': id,
-      'first_name': firstName,
-      'last_name': lastName,
+      'firstName': firstName,
+      'lastName': lastName,
       'email': email,
-      'avatar_url': avatarUrl,
+      'avatarUrl': avatarUrl,
       'bio': bio,
       'phone': phone,
-      'favorite_genres': favoriteGenres.join(','),
-      'books_read': booksRead,
-      'current_streak': currentStreak,
-      'longest_streak': longestStreak,
-      'total_reading_time_minutes': totalReadingTimeMinutes,
-      'join_date': joinDate,
+      'favoriteGenres': favoriteGenres.join(','),
+      'booksRead': booksRead,
+      'currentStreak': currentStreak,
+      'longestStreak': longestStreak,
+      'totalReadingTimeMinutes': totalReadingTimeMinutes,
+      'joinDate': joinDate,
       'tier': tier,
     };
   }
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
-    final dynamic rawGenres = json['favorite_genres'];
+    final dynamic rawGenres = json['favoriteGenres'];
     final List<String> genres = rawGenres is List
         ? rawGenres.map((dynamic e) => e.toString()).toList()
         : rawGenres is String
@@ -75,19 +75,19 @@ class UserProfile extends Equatable {
 
     return UserProfile(
       id: (json['id'] as String?) ?? '',
-      firstName: (json['first_name'] as String?) ?? '',
-      lastName: (json['last_name'] as String?) ?? '',
+      firstName: (json['firstName'] as String?) ?? '',
+      lastName: (json['lastName'] as String?) ?? '',
       email: (json['email'] as String?) ?? '',
-      avatarUrl: json['avatar_url'] as String?,
+      avatarUrl: json['avatarUrl'] as String?,
       bio: json['bio'] as String?,
       phone: json['phone'] as String?,
       favoriteGenres: genres,
-      booksRead: (json['books_read'] as num?)?.toInt() ?? 0,
-      currentStreak: (json['current_streak'] as num?)?.toInt() ?? 0,
-      longestStreak: (json['longest_streak'] as num?)?.toInt() ?? 0,
+      booksRead: (json['booksRead'] as num?)?.toInt() ?? 0,
+      currentStreak: (json['currentStreak'] as num?)?.toInt() ?? 0,
+      longestStreak: (json['longestStreak'] as num?)?.toInt() ?? 0,
       totalReadingTimeMinutes:
-          (json['total_reading_time_minutes'] as num?)?.toInt() ?? 0,
-      joinDate: json['join_date'] as String?,
+          (json['totalReadingTimeMinutes'] as num?)?.toInt() ?? 0,
+      joinDate: json['joinDate'] as String?,
       tier: (json['tier'] as String?) ?? 'FREE',
     );
   }

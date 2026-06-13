@@ -22,24 +22,24 @@ class UserLibraryItem extends Equatable {
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'id': id,
-      'book_id': bookId,
-      'shelf_type': shelfType,
-      'added_at': addedAt,
+      'bookId': bookId,
+      'shelfType': shelfType,
+      'addedAt': addedAt,
       'title': title,
       'author': author,
-      'cover_url': coverUrl,
+      'coverUrl': coverUrl,
     };
   }
 
   factory UserLibraryItem.fromJson(Map<String, dynamic> json) {
     return UserLibraryItem(
       id: (json['id'] as String?) ?? '',
-      bookId: (json['book_id'] as String?) ?? '',
-      shelfType: (json['shelf_type'] as String?) ?? '',
-      addedAt: (json['added_at'] as String?) ?? '',
-      title: json['title'] as String?,
-      author: json['author'] as String?,
-      coverUrl: json['cover_url'] as String?,
+      bookId: (json['bookId'] as String?) ?? '',
+      shelfType: (json['shelfType'] as String?) ?? '',
+      addedAt: (json['addedAt'] as String?) ?? '',
+      title: (json['title'] as String?) ?? (json['bookTitle'] as String?),
+      author: (json['author'] as String?) ?? (json['bookAuthor'] as String?),
+      coverUrl: json['coverUrl'] as String?,
     );
   }
 

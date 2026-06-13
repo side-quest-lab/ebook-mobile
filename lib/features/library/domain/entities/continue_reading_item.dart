@@ -27,31 +27,31 @@ class ContinueReadingItem extends Equatable {
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
-      'book_id': bookId,
+      'bookId': bookId,
       'title': title,
       'author': author,
-      'cover_url': coverUrl,
+      'coverUrl': coverUrl,
       'description': description,
-      'progress_percent': progressPercent,
-      'current_page': currentPage,
-      'total_pages': totalPages,
-      'current_chapter': currentChapter,
-      'last_read_at': lastReadAt,
+      'progressPercent': progressPercent,
+      'currentPage': currentPage,
+      'totalPages': totalPages,
+      'currentChapter': currentChapter,
+      'lastReadAt': lastReadAt,
     };
   }
 
   factory ContinueReadingItem.fromJson(Map<String, dynamic> json) {
     return ContinueReadingItem(
-      bookId: (json['book_id'] as String?) ?? '',
-      title: (json['title'] as String?) ?? '',
-      author: (json['author'] as String?) ?? '',
-      coverUrl: json['cover_url'] as String?,
+      bookId: (json['bookId'] as String?) ?? '',
+      title: (json['title'] as String?) ?? (json['bookTitle'] as String?) ?? '',
+      author: (json['author'] as String?) ?? (json['bookAuthor'] as String?) ?? '',
+      coverUrl: json['coverUrl'] as String?,
       description: json['description'] as String?,
-      progressPercent: (json['progress_percent'] as num?)?.toDouble() ?? 0.0,
-      currentPage: (json['current_page'] as num?)?.toInt() ?? 0,
-      totalPages: (json['total_pages'] as num?)?.toInt() ?? 0,
-      currentChapter: (json['current_chapter'] as num?)?.toInt(),
-      lastReadAt: json['last_read_at'] as String?,
+      progressPercent: (json['progressPercent'] as num?)?.toDouble() ?? 0.0,
+      currentPage: (json['currentPage'] as num?)?.toInt() ?? 0,
+      totalPages: (json['totalPages'] as num?)?.toInt() ?? 0,
+      currentChapter: (json['currentChapter'] as num?)?.toInt(),
+      lastReadAt: json['lastReadAt'] as String?,
     );
   }
 

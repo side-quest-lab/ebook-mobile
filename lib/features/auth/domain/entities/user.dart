@@ -30,7 +30,7 @@ class User extends Equatable {
       firstName: (json['first_name'] as String?) ?? '',
       lastName: (json['last_name'] as String?) ?? '',
       email: (json['email'] as String?) ?? '',
-      avatarUrl: json['avatar_url'] as String?,
+      avatarUrl: json['avatarUrl'] as String?,
       tier: MembershipTierParser.fromString(json['tier'] as String?),
     );
   }
