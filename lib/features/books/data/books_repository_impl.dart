@@ -196,7 +196,11 @@ class BooksRepositoryImpl implements BooksRepository {
 
     if (cached != null && fresh) {
       _backgroundRefreshDetail(key, box, id);
-      return Book.fromJson(cached);
+      try {
+        return Book.fromJson(cached);
+      } on Object {
+        await _cache.delete(box, key);
+      }
     }
 
     try {
@@ -271,7 +275,11 @@ class BooksRepositoryImpl implements BooksRepository {
         saved != null && DateTime.now().difference(saved) < AppConstants.detailCacheTtl;
 
     if (cached != null && fresh) {
-      return BookSummary.fromJson(cached);
+      try {
+        return BookSummary.fromJson(cached);
+      } on Object {
+        await _cache.delete(box, key);
+      }
     }
 
     try {
@@ -420,8 +428,16 @@ class BooksRepositoryImpl implements BooksRepository {
     final dynamic rawItems = cached['items'];
     if (rawItems is List) {
       return rawItems
-          .map((dynamic e) =>
-              BookListItem.fromJson((e as Map).cast<String, dynamic>()))
+          .map((dynamic e) {
+            try {
+              return BookListItem.fromJson(
+                (e as Map).cast<String, dynamic>(),
+              );
+            } on Object {
+              return const BookListItem(id: '', title: '', author: '');
+            }
+          })
+          .where((BookListItem item) => item.id.isNotEmpty)
           .toList();
     }
     return <BookListItem>[];
@@ -431,8 +447,14 @@ class BooksRepositoryImpl implements BooksRepository {
     final dynamic rawItems = cached['items'];
     if (rawItems is List) {
       return rawItems
-          .map(
-              (dynamic e) => Category.fromJson((e as Map).cast<String, dynamic>()))
+          .map((dynamic e) {
+            try {
+              return Category.fromJson((e as Map).cast<String, dynamic>());
+            } on Object {
+              return const Category(id: '', name: '');
+            }
+          })
+          .where((Category item) => item.id.isNotEmpty)
           .toList();
     }
     return <Category>[];
@@ -442,8 +464,14 @@ class BooksRepositoryImpl implements BooksRepository {
     final dynamic rawItems = cached['items'];
     if (rawItems is List) {
       return rawItems
-          .map(
-              (dynamic e) => Banner.fromJson((e as Map).cast<String, dynamic>()))
+          .map((dynamic e) {
+            try {
+              return Banner.fromJson((e as Map).cast<String, dynamic>());
+            } on Object {
+              return const Banner(id: '', title: '', imageUrl: '');
+            }
+          })
+          .where((Banner item) => item.id.isNotEmpty)
           .toList();
     }
     return <Banner>[];
