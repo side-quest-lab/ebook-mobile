@@ -24,12 +24,12 @@ class ProfileApi {
     List<String>? favoriteGenres,
   }) {
     final Map<String, dynamic> body = <String, dynamic>{};
-    if (firstName != null) body['first_name'] = firstName;
-    if (lastName != null) body['last_name'] = lastName;
+    if (firstName != null) body['firstName'] = firstName;
+    if (lastName != null) body['lastName'] = lastName;
     if (bio != null) body['bio'] = bio;
     if (phone != null) body['phone'] = phone;
     if (favoriteGenres != null) {
-      body['favorite_genres'] = favoriteGenres.join(',');
+      body['favoriteGenres'] = favoriteGenres.join(',');
     }
     return _dio.send<UserProfile>(
       () => _dio.raw.patch<dynamic>(

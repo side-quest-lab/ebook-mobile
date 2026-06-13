@@ -18,7 +18,7 @@ class LibraryApi {
       'offset': offset,
       'limit': limit,
     };
-    if (shelfType != null) params['shelf_type'] = shelfType;
+    if (shelfType != null) params['shelfType'] = shelfType;
     return _dio.send<List<UserLibraryItem>>(
       () => _dio.raw.get<dynamic>(
         ApiConstants.userLibrary,
@@ -43,7 +43,7 @@ class LibraryApi {
     return _dio.send<UserLibraryItem>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.userLibraryItem(bookId),
-        data: <String, dynamic>{'shelf_type': shelfType},
+        data: <String, dynamic>{'shelfType': shelfType},
       ),
       parseData: (dynamic raw) =>
           UserLibraryItem.fromJson((raw as Map).cast<String, dynamic>()),
@@ -57,7 +57,7 @@ class LibraryApi {
     return _dio.send<void>(
       () => _dio.raw.delete<dynamic>(
         ApiConstants.userLibraryItem(bookId),
-        queryParameters: <String, dynamic>{'shelf_type': shelfType},
+        queryParameters: <String, dynamic>{'shelfType': shelfType},
       ),
       parseData: (_) {},
     );
