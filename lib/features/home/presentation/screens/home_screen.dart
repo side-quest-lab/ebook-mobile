@@ -10,6 +10,7 @@ import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/features/books/domain/entities/banner.dart' as banner_entity;
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
+import 'package:e_book_library/features/notifications/presentation/providers/notifications_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/banner_carousel.dart';
 import 'package:e_book_library/shared/presentation/widgets/book_carousel.dart';
 import 'package:e_book_library/shared/presentation/widgets/category_chip.dart';
@@ -37,6 +38,7 @@ class HomeScreen extends ConsumerWidget {
             backgroundColor: AppColors.canvas,
             title: const Text('Explore', style: AppTypography.displaySm),
             actions: <Widget>[
+              const _NotificationsBell(),
               IconButton(
                 icon: const Icon(Icons.search, color: AppColors.ink),
                 onPressed: () => context.push(AppRoutes.search),
@@ -234,6 +236,50 @@ class HomeScreen extends ConsumerWidget {
         ),
       ],
       error: (_, _) => <Widget>[const SliverToBoxAdapter(child: SizedBox.shrink())],
+    );
+  }
+}
+
+class _NotificationsBell extends ConsumerWidget {
+  const _NotificationsBell();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AsyncValue<int> countAsync = ref.watch(unreadCountProvider);
+    final int count = countAsync.value ?? 0;
+    return Stack(
+      alignment: Alignment.center,
+      children: <Widget>[
+        IconButton(
+          icon: const Icon(Icons.notifications_outlined, color: AppColors.ink),
+          onPressed: () => context.push(AppRoutes.notifications),
+        ),
+        if (count > 0)
+          Positioned(
+            top: 8,
+            right: 8,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              constraints: const BoxConstraints(
+                minWidth: 16,
+                minHeight: 16,
+              ),
+              child: Text(
+                count > 99 ? '99+' : '$count',
+                style: const TextStyle(
+                  color: AppColors.onPrimary,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
