@@ -148,7 +148,7 @@ class _ContinueReadingRow extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           SizedBox(
-            height: 160,
+            height: 200,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: items.length,
@@ -177,21 +177,18 @@ class _ContinueReadingCard extends StatelessWidget {
       onTap: () => context.push(AppRoutes.continueReading),
       borderRadius: BorderRadius.circular(AppRadii.sm),
       child: SizedBox(
-        width: 72,
+        width: 96,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Container(
-              width: 72,
-              height: 96,
-              decoration: BoxDecoration(
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadii.sm),
+              child: Container(
+                width: 96,
+                height: 128,
                 color: AppColors.surfaceCard,
-                borderRadius: BorderRadius.circular(AppRadii.sm),
-              ),
-              child: item.coverUrl != null
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(AppRadii.sm),
-                      child: Image.network(
+                child: item.coverUrl != null
+                    ? Image.network(
                         item.coverUrl!,
                         fit: BoxFit.cover,
                         errorBuilder: (
@@ -207,15 +204,15 @@ class _ContinueReadingCard extends StatelessWidget {
                             ),
                           );
                         },
+                      )
+                    : const Center(
+                        child: Icon(
+                          Icons.book,
+                          color: AppColors.muted,
+                          size: 20,
+                        ),
                       ),
-                    )
-                  : const Center(
-                      child: Icon(
-                        Icons.book,
-                        color: AppColors.muted,
-                        size: 20,
-                      ),
-                    ),
+              ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
