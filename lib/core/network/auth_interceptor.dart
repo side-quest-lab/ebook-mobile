@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 
 import '../constants/app_constants.dart';
@@ -12,7 +14,9 @@ class AuthInterceptor extends Interceptor {
 
   final SecureTokenStore _tokenStore;
   TokenRefresher? _refresher;
-  bool _refreshing = false;
+
+  Completer<bool>? _refreshCompleter;
+  final List<RequestOptions> _pendingRetries = <RequestOptions>[];
 
   void attachRefresher(TokenRefresher refresher) {
     _refresher = refresher;
@@ -35,49 +39,50 @@ class AuthInterceptor extends Interceptor {
     Response<dynamic> response,
     ResponseInterceptorHandler handler,
   ) async {
-    final dynamic data = response.data;
-    if (data is Map<String, dynamic>) {
-      final Map<String, dynamic>? status =
-          data['status'] as Map<String, dynamic>?;
-      final String? code = status?['code'] as String?;
-      if (code == 'UNAUTHORIZED') {
-        final bool refreshed = await _tryRefresh();
-        if (refreshed) {
-          final RequestOptions retryOptions = response.requestOptions;
-          final Dio dio = Dio(
-            BaseOptions(
-              baseUrl: retryOptions.baseUrl,
-              connectTimeout: AppConstants.networkConnectTimeout,
-              receiveTimeout: AppConstants.requestTimeout,
-            ),
-          );
-          try {
-            final String? token = await _tokenStore.readAccessToken();
-            if (token != null) {
-              retryOptions.headers['Authorization'] = 'Bearer $token';
-            }
-            final Response<dynamic> retried = await dio.fetch<dynamic>(
-              retryOptions,
-            );
-            return handler.resolve(retried);
-          } on DioException catch (e) {
-            return handler.reject(e);
-          }
-        }
-        return handler.reject(
-          DioException(
-            requestOptions: response.requestOptions,
-            response: response,
-            type: DioExceptionType.badResponse,
-            error: const ApiFailure(
-              code: 'UNAUTHORIZED',
-              message: 'Session expired',
-            ),
-          ),
-        );
-      }
+    final RequestOptions original = response.requestOptions;
+    if (_isAuthEndpoint(original.path)) {
+      handler.next(response);
+      return;
     }
-    handler.next(response);
+
+    final dynamic data = response.data;
+    if (data is! Map<String, dynamic> ||
+        (data['status'] as Map?)?['code'] != 'UNAUTHORIZED') {
+      handler.next(response);
+      return;
+    }
+    final bool refreshed = await _refresh();
+    if (!refreshed) {
+      return handler.reject(
+        DioException(
+          requestOptions: original,
+          response: response,
+          type: DioExceptionType.badResponse,
+          error: const ApiFailure(
+            code: 'UNAUTHORIZED',
+            message: 'Session expired',
+          ),
+        ),
+      );
+    }
+
+    _pendingRetries.add(original);
+    try {
+      final String? newToken = await _tokenStore.readAccessToken();
+      if (newToken != null) {
+        original.headers['Authorization'] = 'Bearer $newToken';
+      }
+      final Response<dynamic> retried = await _retry(original);
+      return handler.resolve(retried);
+    } on DioException catch (e) {
+      if (e.error is ApiFailure &&
+          (e.error as ApiFailure).isUnauthorized) {
+        await _tokenStore.clear();
+      }
+      return handler.reject(e);
+    } finally {
+      _pendingRetries.remove(original);
+    }
   }
 
   @override
@@ -86,21 +91,56 @@ class AuthInterceptor extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final Object? error = err.error;
-    if (error is ApiFailure && error.isUnauthorized) {
-      await _tokenStore.clear();
+    if (error is ApiFailure &&
+        error.isUnauthorized &&
+        !_isAuthEndpoint(err.requestOptions.path)) {
+      final bool isRetry = _pendingRetries.contains(err.requestOptions);
+      if (!isRetry) {
+        await _tokenStore.clear();
+      }
     }
     handler.next(err);
   }
 
-  Future<bool> _tryRefresh() async {
-    if (_refreshing) return false;
-    final TokenRefresher? refresher = _refresher;
-    if (refresher == null) return false;
-    _refreshing = true;
-    try {
-      return await refresher();
-    } finally {
-      _refreshing = false;
+  Future<bool> _refresh() {
+    final Completer<bool>? existing = _refreshCompleter;
+    if (existing != null) {
+      return existing.future;
     }
+    final TokenRefresher? refresher = _refresher;
+    if (refresher == null) {
+      return Future<bool>.value(false);
+    }
+    final Completer<bool> completer = Completer<bool>();
+    _refreshCompleter = completer;
+    refresher().then(
+      (bool ok) {
+        completer.complete(ok);
+        _refreshCompleter = null;
+      },
+      onError: (Object e, StackTrace st) {
+        completer.complete(false);
+        _refreshCompleter = null;
+      },
+    );
+    return completer.future;
+  }
+
+  Future<Response<dynamic>> _retry(RequestOptions options) {
+    final Dio dio = Dio(
+      BaseOptions(
+        baseUrl: options.baseUrl,
+        connectTimeout: AppConstants.networkConnectTimeout,
+        receiveTimeout: AppConstants.requestTimeout,
+      ),
+    );
+    return dio.fetch<dynamic>(options);
+  }
+
+  bool _isAuthEndpoint(String path) {
+    return path.contains('/api/auth/login') ||
+        path.contains('/api/auth/register') ||
+        path.contains('/api/auth/refresh') ||
+        path.contains('/api/auth/logout');
   }
 }
