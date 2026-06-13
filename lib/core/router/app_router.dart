@@ -6,6 +6,7 @@ import '../../features/auth/domain/entities/auth_state.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/borrow/domain/entities/scan_result.dart';
 import '../../features/borrow/presentation/screens/borrow_detail_screen.dart';
 import '../../features/borrow/presentation/screens/borrow_history_screen.dart';
 import '../../features/borrow/presentation/screens/borrow_limits_screen.dart';
@@ -165,7 +166,20 @@ class AppRouter {
           path: '/scan-result',
           builder: (_, GoRouterState s) {
             final Object? extra = s.extra;
-            return ScanResultScreen(code: extra is String ? extra : '');
+            if (extra is ScanResult) {
+              return ScanResultScreen(result: extra);
+            }
+            return const ScanResultScreen(
+              result: ScanResult(
+                bookId: '',
+                bookTitle: '',
+                bookAuthor: '',
+                copyId: '',
+                copyCode: '',
+                format: '',
+                status: '',
+              ),
+            );
           },
         ),
       ],

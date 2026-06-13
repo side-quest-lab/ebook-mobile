@@ -301,33 +301,46 @@ class _AddToLibrarySheet extends ConsumerStatefulWidget {
 }
 
 class _AddToLibrarySheetState extends ConsumerState<_AddToLibrarySheet> {
-  String? _selected;
+  final Set<String> _selected = <String>{};
+  bool _submitting = false;
 
-  Future<void> _add(String shelfType, String shelfName) async {
-    setState(() => _selected = shelfType);
+  void _toggle(String shelfType) {
+    if (_submitting) return;
+    setState(() {
+      if (_selected.contains(shelfType)) {
+        _selected.remove(shelfType);
+      } else {
+        _selected.add(shelfType);
+      }
+    });
+  }
+
+  Future<void> _confirm() async {
+    if (_selected.isEmpty || _submitting) return;
+    setState(() => _submitting = true);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    try {
-      await ref.read(addToLibraryProvider)(
-        bookId: widget.bookId,
-        shelfType: shelfType,
-      );
-      navigator.pop();
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text('Added to $shelfName'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } catch (e) {
-      setState(() => _selected = null);
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text('Failed to add: $e'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
+    final addToLibrary = ref.read(addToLibraryProvider);
+    final List<String> failed = <String>[];
+    for (final String shelfType in _selected) {
+      try {
+        await addToLibrary(
+          bookId: widget.bookId,
+          shelfType: shelfType,
+        );
+      } on Object {
+        failed.add(shelfType);
+      }
     }
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    navigator.pop();
+    final String msg = failed.isEmpty
+        ? 'Added to ${_selected.length} shelf${_selected.length == 1 ? '' : 's'}'
+        : 'Failed to add to ${failed.length} shelf${failed.length == 1 ? '' : 's'}';
+    messenger.showSnackBar(
+      SnackBar(content: Text(msg), duration: const Duration(seconds: 2)),
+    );
   }
 
   @override
@@ -380,13 +393,18 @@ class _AddToLibrarySheetState extends ConsumerState<_AddToLibrarySheet> {
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(12),
-                  onTap: _selected == null
-                      ? () => _add(shelf.shelfType, shelf.name)
-                      : null,
+                  onTap: _submitting ? null : () => _toggle(shelf.shelfType),
                   child: Container(
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.hairline),
+                      border: Border.all(
+                        color: _selected.contains(shelf.shelfType)
+                            ? AppColors.primary
+                            : AppColors.hairline,
+                      ),
                       borderRadius: BorderRadius.circular(12),
+                      color: _selected.contains(shelf.shelfType)
+                          ? AppColors.primary.withValues(alpha: 0.05)
+                          : null,
                     ),
                     padding: const EdgeInsets.all(AppSpacing.md),
                     child: Row(
@@ -395,25 +413,32 @@ class _AddToLibrarySheetState extends ConsumerState<_AddToLibrarySheet> {
                         const SizedBox(width: AppSpacing.md),
                         Text(shelf.name, style: AppTypography.bodyMd),
                         const Spacer(),
-                        if (_selected == shelf.shelfType)
-                          const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.primary,
-                            ),
-                          )
-                        else
-                          const Icon(
-                            Icons.chevron_right,
-                            color: AppColors.muted,
-                          ),
+                        Icon(
+                          _selected.contains(shelf.shelfType)
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
+                          color: _selected.contains(shelf.shelfType)
+                              ? AppColors.primary
+                              : AppColors.muted,
+                        ),
                       ],
                     ),
                   ),
                 ),
               ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: _submitting
+                  ? 'Adding...'
+                  : _selected.isEmpty
+                      ? 'Select a shelf'
+                      : 'Add to ${_selected.length} shelf${_selected.length == 1 ? '' : 's'}',
+              variant: AppButtonVariant.primary,
+              expand: true,
+              onPressed: (_selected.isEmpty || _submitting)
+                  ? null
+                  : () => _confirm(),
             ),
           ],
         ),
