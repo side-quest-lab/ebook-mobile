@@ -9,6 +9,7 @@ import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
+import 'package:e_book_library/features/library/presentation/providers/library_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/app_button.dart';
 import 'package:e_book_library/shared/presentation/widgets/book_carousel.dart';
 import 'package:e_book_library/shared/presentation/widgets/empty_state.dart';
@@ -267,10 +268,170 @@ class _ActionButtons extends StatelessWidget {
               );
             },
           ),
+          AppButton(
+            label: 'Add to Library',
+            variant: AppButtonVariant.secondary,
+            icon: Icons.bookmark_add_outlined,
+            onPressed: () => _showAddToLibrarySheet(context, book.id),
+          ),
         ],
       ),
     );
   }
+}
+
+void _showAddToLibrarySheet(BuildContext context, String bookId) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.canvas,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (BuildContext context) => _AddToLibrarySheet(bookId: bookId),
+  );
+}
+
+class _AddToLibrarySheet extends ConsumerStatefulWidget {
+  const _AddToLibrarySheet({required this.bookId});
+
+  final String bookId;
+
+  @override
+  ConsumerState<_AddToLibrarySheet> createState() => _AddToLibrarySheetState();
+}
+
+class _AddToLibrarySheetState extends ConsumerState<_AddToLibrarySheet> {
+  String? _selected;
+
+  Future<void> _add(String shelfType, String shelfName) async {
+    setState(() => _selected = shelfType);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    try {
+      await ref.read(addToLibraryProvider)(
+        bookId: widget.bookId,
+        shelfType: shelfType,
+      );
+      navigator.pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Added to $shelfName'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } catch (e) {
+      setState(() => _selected = null);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Failed to add: $e'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelves = <_ShelfOption>[
+      const _ShelfOption(
+        name: 'Reading',
+        shelfType: 'reading',
+        icon: Icons.menu_book,
+      ),
+      const _ShelfOption(
+        name: 'Finished',
+        shelfType: 'finished',
+        icon: Icons.check_circle_outline,
+      ),
+      const _ShelfOption(
+        name: 'Want to Read',
+        shelfType: 'want_to_read',
+        icon: Icons.bookmark_border,
+      ),
+      const _ShelfOption(
+        name: 'Favorites',
+        shelfType: 'favorites',
+        icon: Icons.favorite_border,
+      ),
+    ];
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.hairline,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            const Text('Add to Library', style: AppTypography.titleMd),
+            const SizedBox(height: AppSpacing.md),
+            ...shelves.map(
+              (shelf) => Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: _selected == null
+                      ? () => _add(shelf.shelfType, shelf.name)
+                      : null,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.hairline),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(shelf.icon, color: AppColors.ink),
+                        const SizedBox(width: AppSpacing.md),
+                        Text(shelf.name, style: AppTypography.bodyMd),
+                        const Spacer(),
+                        if (_selected == shelf.shelfType)
+                          const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
+                          )
+                        else
+                          const Icon(
+                            Icons.chevron_right,
+                            color: AppColors.muted,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShelfOption {
+  const _ShelfOption({
+    required this.name,
+    required this.shelfType,
+    required this.icon,
+  });
+
+  final String name;
+  final String shelfType;
+  final IconData icon;
 }
 
 class _Description extends StatelessWidget {
