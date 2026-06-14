@@ -88,6 +88,23 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
+  Future<void> upsertReadingProgress({
+    required String bookId,
+    int? currentPage,
+    int? currentChapter,
+    double? progressPercent,
+  }) async {
+    await _api.upsertReadingProgress(
+      bookId: bookId,
+      currentPage: currentPage,
+      currentChapter: currentChapter,
+      progressPercent: progressPercent,
+    );
+    final Box<Map<dynamic, dynamic>> box = HiveInit.continueReading;
+    await _cache.delete(box, _continueReadingKey);
+  }
+
+  @override
   Future<List<ContinueReadingItem>> getContinueReading() async {
     final Box<Map<dynamic, dynamic>> box = HiveInit.continueReading;
 

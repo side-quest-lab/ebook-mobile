@@ -19,4 +19,11 @@ abstract class LibraryRepository {
   });
 
   Future<List<ContinueReadingItem>> getContinueReading();
+
+  Future<void> upsertReadingProgress({
+    required String bookId,
+    int? currentPage,
+    int? currentChapter,
+    double? progressPercent,
+  });
 }

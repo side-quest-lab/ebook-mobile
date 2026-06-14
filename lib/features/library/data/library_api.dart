@@ -63,6 +63,25 @@ class LibraryApi {
     );
   }
 
+  Future<ApiEnvelope<void>> upsertReadingProgress({
+    required String bookId,
+    int? currentPage,
+    int? currentChapter,
+    double? progressPercent,
+  }) {
+    final Map<String, dynamic> body = <String, dynamic>{'bookId': bookId};
+    if (currentPage != null) body['currentPage'] = currentPage;
+    if (currentChapter != null) body['currentChapter'] = currentChapter;
+    if (progressPercent != null) body['progressPercent'] = progressPercent;
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(
+        ApiConstants.readingProgress,
+        data: body,
+      ),
+      parseData: (_) {},
+    );
+  }
+
   Future<ApiEnvelope<List<ContinueReadingItem>>> getContinueReading() {
     return _dio.send<List<ContinueReadingItem>>(
       () => _dio.raw.get<dynamic>(ApiConstants.continueReading),

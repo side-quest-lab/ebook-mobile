@@ -58,3 +58,32 @@ final Provider<Future<void> Function(String, {required String shelfType})>
     ref.invalidate(continueReadingProvider);
   };
 });
+
+final Provider<Future<void> Function({
+  required String bookId,
+  int? currentPage,
+  int? currentChapter,
+  double? progressPercent,
+})> upsertReadingProgressProvider =
+    Provider<Future<void> Function({
+      required String bookId,
+      int? currentPage,
+      int? currentChapter,
+      double? progressPercent,
+    })>((Ref ref) {
+  return ({
+    required String bookId,
+    int? currentPage,
+    int? currentChapter,
+    double? progressPercent,
+  }) async {
+    final LibraryRepository repo = ref.read(libraryRepositoryProvider);
+    await repo.upsertReadingProgress(
+      bookId: bookId,
+      currentPage: currentPage,
+      currentChapter: currentChapter,
+      progressPercent: progressPercent,
+    );
+    ref.invalidate(continueReadingProvider);
+  };
+});
