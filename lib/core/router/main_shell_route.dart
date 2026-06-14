@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/reader/presentation/screens/mini_player.dart';
 import 'app_routes.dart';
 
 ShellRoute mainShellRoute({
@@ -66,7 +67,12 @@ class _MainShellWrapper extends StatelessWidget {
     final int index = _indexFor(location);
 
     return Scaffold(
-      body: child,
+      body: Column(
+        children: <Widget>[
+          Expanded(child: child),
+          const MiniPlayer(),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (int i) {
