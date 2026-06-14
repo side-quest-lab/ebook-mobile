@@ -1,13 +1,190 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../shared/presentation/widgets/placeholder_screen.dart';
+import 'package:e_book_library/core/router/app_routes.dart';
+import 'package:e_book_library/core/theme/app_colors.dart';
+import 'package:e_book_library/core/theme/app_spacing.dart';
+import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/features/reader/presentation/providers/reader_providers.dart';
+import 'package:e_book_library/features/library/presentation/providers/library_providers.dart';
+import 'package:e_book_library/shared/presentation/widgets/empty_state.dart';
+import 'package:e_book_library/shared/presentation/widgets/progress_bar.dart';
 
-class PdfReaderScreen extends StatelessWidget {
+class PdfReaderScreen extends ConsumerStatefulWidget {
   const PdfReaderScreen({super.key, required this.bookId});
 
   final String bookId;
 
   @override
-  Widget build(BuildContext context) =>
-      PlaceholderScreen(title: 'PDF reader', subtitle: 'book: $bookId');
+  ConsumerState<PdfReaderScreen> createState() => _PdfReaderScreenState();
+}
+
+class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
+  int _currentPage = 0;
+  int _totalPages = 0;
+  Timer? _saveDebounce;
+
+  @override
+  void dispose() {
+    _saveDebounce?.cancel();
+    _saveFinalProgress();
+    super.dispose();
+  }
+
+  void _debounceSave(int page, int total) {
+    _saveDebounce?.cancel();
+    _saveDebounce = Timer(const Duration(seconds: 2), () {
+      _persistProgress(page, total);
+    });
+  }
+
+  void _saveFinalProgress() {
+    if (_totalPages <= 0) return;
+    _persistProgress(_currentPage, _totalPages);
+  }
+
+  void _persistProgress(int page, int total) {
+    if (total <= 0) return;
+    final double percent = ((page + 1) / total).clamp(0.0, 1.0);
+    final Future<void> Function({
+      required String bookId,
+      int? currentPage,
+      int? currentChapter,
+      double? progressPercent,
+    }) save = ref.read(upsertReadingProgressProvider);
+    unawaited(
+      save(
+        bookId: widget.bookId,
+        currentPage: page + 1,
+        progressPercent: percent,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AsyncValue<dynamic> pdfAsync = ref.watch(
+      pdfUrlProvider(widget.bookId),
+    );
+
+    return Scaffold(
+      backgroundColor: AppColors.canvas,
+      appBar: AppBar(
+        backgroundColor: AppColors.canvas,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.ink),
+          onPressed: () => context.pop(),
+        ),
+        title: const Text('Reader', style: AppTypography.titleMd),
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.headphones_outlined, color: AppColors.ink),
+            tooltip: 'Audiobook',
+            onPressed: () => context.push(AppRoutes.audioPlayer(widget.bookId)),
+          ),
+        ],
+      ),
+      body: pdfAsync.when(
+        loading: () => const Center(
+          child: CircularProgressIndicator(color: AppColors.primary),
+        ),
+        error: (Object e, StackTrace _) => ErrorStateView(
+          title: 'Could not load book',
+          message: e.toString(),
+          onRetry: () => ref.invalidate(pdfUrlProvider(widget.bookId)),
+        ),
+        data: (dynamic presigned) {
+          return Column(
+            children: <Widget>[
+              Expanded(
+                child: PDFView(
+                  filePath: presigned.url as String,
+                  enableSwipe: true,
+                  autoSpacing: true,
+                  pageFling: true,
+                  onRender: (int? pages) {
+                    if (!mounted) return;
+                    setState(() {
+                      _totalPages = pages ?? 0;
+                    });
+                  },
+                  onPageChanged: (int? page, int? total) {
+                    if (page == null) return;
+                    if (!mounted) return;
+                    setState(() {
+                      _currentPage = page;
+                    });
+                    _debounceSave(page, total ?? 0);
+                  },
+                ),
+              ),
+              _BottomBar(
+                currentPage: _currentPage,
+                totalPages: _totalPages,
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.currentPage, required this.totalPages});
+
+  final int currentPage;
+  final int totalPages;
+
+  @override
+  Widget build(BuildContext context) {
+    final double progress = totalPages > 0
+        ? (currentPage + 1) / totalPages
+        : 0.0;
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.canvas,
+        border: Border(
+          top: BorderSide(color: AppColors.hairlineSoft, width: 1),
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            ProgressBar(progress: progress),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Text(
+                  'Page ${currentPage + 1}',
+                  style: AppTypography.bodySm.copyWith(color: AppColors.muted),
+                ),
+                Text(
+                  ' / ',
+                  style: AppTypography.bodySm.copyWith(color: AppColors.muted),
+                ),
+                Text(
+                  totalPages > 0 ? '$totalPages' : '—',
+                  style: AppTypography.bodySm.copyWith(color: AppColors.muted),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
