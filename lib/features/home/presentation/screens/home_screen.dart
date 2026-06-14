@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,9 +47,18 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
           ..._buildBannerSlivers(bannersAsync, context),
-          ..._buildCategorySlivers(categoriesAsync, context),
-          ..._buildFeaturedSlivers(featuredAsync, context),
-          ..._buildTrendingSlivers(trendingAsync, context),
+          ..._buildCategorySlivers(categoriesAsync, context)
+              .animate(delay: 100.ms)
+              .fadeIn(duration: 400.ms)
+              .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
+          ..._buildFeaturedSlivers(featuredAsync, context)
+              .animate(delay: 200.ms)
+              .fadeIn(duration: 400.ms)
+              .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
+          ..._buildTrendingSlivers(trendingAsync, context)
+              .animate(delay: 300.ms)
+              .fadeIn(duration: 400.ms)
+              .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
           const SliverToBoxAdapter(
             child: SizedBox(height: AppSpacing.xl),
           ),

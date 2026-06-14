@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
@@ -44,24 +45,35 @@ class BookCarousel extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         SizedBox(
           height: 280,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            itemCount: books.length,
-            separatorBuilder: (BuildContext context, int index) {
-              return const SizedBox(width: AppSpacing.md);
-            },
-            itemBuilder: (BuildContext context, int index) {
-              return SizedBox(
-                width: 140,
-                child: BookCard(
-                  book: books[index],
-                  onTap: onBookTap != null
-                      ? () => onBookTap!(books[index])
-                      : null,
-                ),
-              );
-            },
+          child: AnimationLimiter(
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              itemCount: books.length,
+              separatorBuilder: (BuildContext context, int index) {
+                return const SizedBox(width: AppSpacing.md);
+              },
+              itemBuilder: (BuildContext context, int index) {
+                return AnimationConfiguration.staggeredList(
+                  position: index,
+                  duration: const Duration(milliseconds: 375),
+                  child: SlideAnimation(
+                    horizontalOffset: 50.0,
+                    child: FadeInAnimation(
+                      child: SizedBox(
+                        width: 140,
+                        child: BookCard(
+                          book: books[index],
+                          onTap: onBookTap != null
+                              ? () => onBookTap!(books[index])
+                              : null,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ],
