@@ -19,10 +19,6 @@ Compact guide for agents working in this repo. Read `PLAN.md` for the build road
 
 Existing entities already use the correct camelCase keys (`accessToken`, `firstName`, `coverUrl`, etc.). When adding new fields, **check what the backend actually returns**, don't trust the DB column name.
 
-Known request-body mismatches to fix before they cause silent failures:
-- `ProfileApi.updateProfile` sends `first_name`/`last_name`/`favorite_genres` — backend expects `firstName`/`lastName`/`favoriteGenres`.
-- `LibraryApi.addToLibrary` / `removeFromLibrary` send `shelf_type` — backend expects `shelfType`.
-
 ### Riverpod 3.x API quirks
 
 - `StateProvider` is **not exported** from `flutter_riverpod` 3.3.2. Use `NotifierProvider<Notifier<T>, T>` with a `Notifier<T>` subclass.
@@ -59,13 +55,16 @@ For a focused verification: `flutter analyze lib/features/<feature>/` then `flut
 
 ## Phase status
 
-See `PLAN.md` for the full roadmap. Current state (commits on `develop`):
+See `PLAN.md` for the full roadmap. All 9 phases complete on `develop`:
+
 - ✅ Phase 1 (Foundation), Phase 2 (Auth), Phase 3 (Books), Phase 4 (Profile & Library)
-- ⏳ Phase 5 (Borrow), Phase 6 (Notifications), Phase 7 (Stats), Phase 8 (File Delivery), Phase 9 (Polish)
+- ✅ Phase 5 (Borrow), Phase 6 (Notifications), Phase 7 (Stats), Phase 8 (File Delivery)
+- ✅ Phase 9 (Polish — animations, empty/error states, docs)
 
 ## Skills (local, in `.agents/skills/`)
 
 Load via the `skill` tool when a task matches. Relevant ones for typical work:
+
 - `dart-add-unit-test`, `flutter-add-widget-test` — tests
 - `dart-run-static-analysis`, `dart-fix-static-analysis-errors` — lint workflows
 - `flutter-fix-layout-issues` — overflow/render errors
