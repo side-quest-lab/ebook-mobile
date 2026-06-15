@@ -16,6 +16,7 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.textInputAction,
     this.onSubmitted,
+    this.onChanged,
     this.prefixIcon,
     this.suffixIcon,
     this.focusNode,
@@ -30,6 +31,7 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onSubmitted;
+  final ValueChanged<String>? onChanged;
   final IconData? prefixIcon;
   final IconData? suffixIcon;
   final FocusNode? focusNode;
@@ -53,6 +55,7 @@ class AppTextField extends StatelessWidget {
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           onSubmitted: onSubmitted,
+          onChanged: onChanged,
           maxLines: maxLines,
           style: AppTypography.bodyMd,
           cursorColor: AppColors.primary,

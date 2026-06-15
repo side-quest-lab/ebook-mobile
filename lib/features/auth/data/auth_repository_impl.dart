@@ -35,8 +35,8 @@ class AuthApi {
       () => _dio.raw.post<dynamic>(
         ApiConstants.register,
         data: <String, dynamic>{
-          'first_name': firstName,
-          'last_name': lastName,
+          'firstName': firstName,
+          'lastName': lastName,
           'email': email,
           'password': password,
         },

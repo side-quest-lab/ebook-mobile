@@ -27,8 +27,8 @@ class User extends Equatable {
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: (json['id'] as String?) ?? '',
-      firstName: (json['first_name'] as String?) ?? '',
-      lastName: (json['last_name'] as String?) ?? '',
+      firstName: (json['firstName'] as String?) ?? '',
+      lastName: (json['lastName'] as String?) ?? '',
       email: (json['email'] as String?) ?? '',
       avatarUrl: json['avatarUrl'] as String?,
       tier: MembershipTierParser.fromString(json['tier'] as String?),
