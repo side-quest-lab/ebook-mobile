@@ -19,25 +19,8 @@ class BorrowDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AsyncValue<List<Borrow>> active = ref.watch(activeBorrowsProvider);
-    final AsyncValue<List<Borrow>> history =
-        ref.watch(borrowHistoryProvider(null));
-
-    final AsyncValue<Borrow> combined = active.when(
-      data: (List<Borrow> items) {
-        final Borrow? match = _findById(items, borrowId);
-        if (match != null) return AsyncData<Borrow>(match);
-        return history.whenData((List<Borrow> items) {
-          final Borrow? m = _findById(items, borrowId);
-          if (m == null) {
-            throw StateError('Borrow not found');
-          }
-          return m;
-        });
-      },
-      loading: () => const AsyncLoading<Borrow>(),
-      error: (Object e, StackTrace s) => AsyncError<Borrow>(e, s),
-    );
+    final AsyncValue<Borrow> borrow =
+        ref.watch(borrowByIdProvider(borrowId));
 
     return Scaffold(
       backgroundColor: AppColors.canvas,
@@ -51,28 +34,18 @@ class BorrowDetailScreen extends ConsumerWidget {
         ),
         title: const Text('Borrow Details', style: AppTypography.titleMd),
       ),
-      body: combined.when(
+      body: borrow.when(
         loading: () => const Center(
           child: CircularProgressIndicator(color: AppColors.primary),
         ),
         error: (Object error, StackTrace _) => ErrorStateView(
-          title: 'Borrow not found',
+          title: 'Could not load borrow',
           message: error.toString(),
-          onRetry: () {
-            ref.invalidate(activeBorrowsProvider);
-            ref.invalidate(borrowHistoryProvider(null));
-          },
+          onRetry: () => ref.invalidate(borrowByIdProvider(borrowId)),
         ),
-        data: (Borrow borrow) => _BorrowDetailBody(borrow: borrow),
+        data: (Borrow b) => _BorrowDetailBody(borrow: b),
       ),
     );
-  }
-
-  static Borrow? _findById(List<Borrow> items, String id) {
-    for (final Borrow b in items) {
-      if (b.id == id) return b;
-    }
-    return null;
   }
 }
 

@@ -41,7 +41,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       case 'book':
         context.push(AppRoutes.bookDetail(notification.actionId!));
       case 'borrow':
-        context.push(AppRoutes.borrowHistory);
+        context.push(AppRoutes.borrowDetail(notification.actionId!));
       default:
         break;
     }
