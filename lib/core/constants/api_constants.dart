@@ -7,6 +7,8 @@ class ApiConstants {
   static const String refresh = '/api/auth/refresh';
   static const String logout = '/api/auth/logout';
   static const String me = '/api/auth/me';
+  static const String forgotPassword = '/api/auth/forgot-password';
+  static const String resetPassword = '/api/auth/reset-password';
 
   static const String books = '/api/books';
   static const String featuredBooks = '/api/books/featured';
@@ -27,6 +29,8 @@ class ApiConstants {
 
   static const String users = '/api/users';
   static const String userProfile = '/api/users/profile';
+  static const String userDevices = '/api/users/devices';
+  static String userDeviceById(String id) => '/api/users/devices/$id';
   static const String userLibrary = '/api/users/library';
   static String userLibraryItem(String bookId) => '/api/users/library/$bookId';
   static const String continueReading = '/api/users/continue-reading';

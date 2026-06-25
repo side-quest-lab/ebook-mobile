@@ -5,6 +5,7 @@ import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/core/storage/hive_init.dart';
 import 'package:e_book_library/features/profile/data/profile_api.dart';
+import 'package:e_book_library/features/profile/domain/entities/device.dart';
 import 'package:e_book_library/features/profile/domain/entities/user_profile.dart';
 import 'package:e_book_library/features/profile/domain/profile_repository.dart';
 import 'package:e_book_library/shared/data/cache/cache_service.dart';
@@ -73,5 +74,24 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final UserProfile profile = envelope.data!;
       _cache.writeMap(box, _cacheKey, profile.toJson());
     }).ignore();
+  }
+
+  @override
+  Future<Device> registerDevice({
+    required String platform,
+    required String token,
+    required String appVersion,
+  }) async {
+    final ApiEnvelope<Device> envelope = await _api.registerDevice(
+      platform: platform,
+      token: token,
+      appVersion: appVersion,
+    );
+    return envelope.data!;
+  }
+
+  @override
+  Future<void> deleteDevice(String id) async {
+    await _api.deleteDevice(id);
   }
 }

@@ -6,6 +6,7 @@ class StorageKeys {
   static const String accessExpiresAt = 'access_expires_at';
   static const String refreshExpiresAt = 'refresh_expires_at';
   static const String lastUserId = 'last_user_id';
+  static const String fcmDeviceId = 'fcm_device_id';
 
   static const String hiveBoxBooks = 'box_books';
   static const String hiveBoxBookDetail = 'box_book_detail';

@@ -1,3 +1,4 @@
+import 'package:e_book_library/features/profile/domain/entities/device.dart';
 import 'package:e_book_library/features/profile/domain/entities/user_profile.dart';
 
 abstract class ProfileRepository {
@@ -10,4 +11,12 @@ abstract class ProfileRepository {
     String? phone,
     List<String>? favoriteGenres,
   });
+
+  Future<Device> registerDevice({
+    required String platform,
+    required String token,
+    required String appVersion,
+  });
+
+  Future<void> deleteDevice(String id);
 }

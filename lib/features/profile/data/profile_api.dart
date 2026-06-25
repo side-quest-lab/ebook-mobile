@@ -1,6 +1,7 @@
 import 'package:e_book_library/core/constants/api_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
+import 'package:e_book_library/features/profile/domain/entities/device.dart';
 import 'package:e_book_library/features/profile/domain/entities/user_profile.dart';
 
 class ProfileApi {
@@ -38,6 +39,32 @@ class ProfileApi {
       ),
       parseData: (dynamic raw) =>
           UserProfile.fromJson((raw as Map).cast<String, dynamic>()),
+    );
+  }
+
+  Future<ApiEnvelope<Device>> registerDevice({
+    required String platform,
+    required String token,
+    required String appVersion,
+  }) {
+    return _dio.send<Device>(
+      () => _dio.raw.post<dynamic>(
+        ApiConstants.userDevices,
+        data: <String, dynamic>{
+          'platform': platform,
+          'token': token,
+          'appVersion': appVersion,
+        },
+      ),
+      parseData: (dynamic raw) =>
+          Device.fromJson((raw as Map).cast<String, dynamic>()),
+    );
+  }
+
+  Future<ApiEnvelope<void>> deleteDevice(String id) {
+    return _dio.send<void>(
+      () => _dio.raw.delete<dynamic>(ApiConstants.userDeviceById(id)),
+      parseData: (_) {},
     );
   }
 }
