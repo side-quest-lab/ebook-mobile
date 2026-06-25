@@ -112,7 +112,33 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           icon: const Icon(Icons.arrow_back, color: AppColors.ink),
           onPressed: () => context.pop(),
         ),
-        title: const Text('Notifications', style: AppTypography.titleMd),
+        title: Row(
+          children: <Widget>[
+            const Text('Notifications', style: AppTypography.titleMd),
+            if (unread > 0) ...<Widget>[
+              const SizedBox(width: AppSpacing.sm),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                constraints: const BoxConstraints(minHeight: 20),
+                child: Text(
+                  unread > 99 ? '99+' : '$unread',
+                  style: const TextStyle(
+                    color: AppColors.onPrimary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
         actions: <Widget>[
           if (unread > 0)
             TextButton(

@@ -26,17 +26,20 @@ class ApiMeta {
     required this.total,
     required this.limit,
     required this.offset,
+    this.unreadCount,
   });
 
   final int total;
   final int limit;
   final int offset;
+  final int? unreadCount;
 
   factory ApiMeta.fromJson(Map<String, dynamic> json) {
     return ApiMeta(
       total: (json['total'] as num?)?.toInt() ?? 0,
       limit: (json['limit'] as num?)?.toInt() ?? 0,
       offset: (json['offset'] as num?)?.toInt() ?? 0,
+      unreadCount: (json['unreadCount'] as num?)?.toInt(),
     );
   }
 
