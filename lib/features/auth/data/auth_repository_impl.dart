@@ -25,13 +25,13 @@ class AuthApi {
     );
   }
 
-  Future<ApiEnvelope<User>> register({
+  Future<ApiEnvelope<AuthSession>> register({
     required String firstName,
     required String lastName,
     required String email,
     required String password,
   }) {
-    return _dio.send<User>(
+    return _dio.send<AuthSession>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.register,
         data: <String, dynamic>{
@@ -42,7 +42,7 @@ class AuthApi {
         },
       ),
       parseData: (dynamic raw) =>
-          User.fromJson((raw as Map).cast<String, dynamic>()),
+          AuthSession.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
 
@@ -104,31 +104,26 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<AuthResult> register({
+  Future<AuthSession> register({
     required String firstName,
     required String lastName,
     required String email,
     required String password,
   }) async {
-    final ApiEnvelope<User> envelope = await _api.register(
+    final ApiEnvelope<AuthSession> envelope = await _api.register(
       firstName: firstName,
       lastName: lastName,
       email: email,
       password: password,
     );
-    final User user = envelope.data!;
-    final ApiEnvelope<AuthSession> tokenEnvelope = await _api.login(
-      email,
-      password,
-    );
-    final AuthSession session = tokenEnvelope.data!;
+    final AuthSession session = envelope.data!;
     await _tokenStore.writeTokens(
       accessToken: session.accessToken,
       accessExpiresIn: session.expiresIn,
       refreshToken: session.refreshToken,
       refreshExpiresIn: session.refreshExpiresIn,
     );
-    return (user: user, session: session);
+    return session;
   }
 
   @override

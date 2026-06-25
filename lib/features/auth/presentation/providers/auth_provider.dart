@@ -85,14 +85,15 @@ class AuthController extends AsyncNotifier<AuthState> {
   }) async {
     state = const AsyncValue<AuthState>.loading();
     try {
-      final AuthResult result = await _repository.register(
+      final AuthSession session = await _repository.register(
         firstName: firstName,
         lastName: lastName,
         email: email,
         password: password,
       );
+      final User user = await _repository.me();
       state = AsyncValue<AuthState>.data(
-        Authenticated(user: result.user, session: result.session),
+        Authenticated(user: user, session: session),
       );
     } on ApiFailure catch (failure) {
       state = AsyncValue<AuthState>.data(

@@ -9,6 +9,7 @@ import 'package:e_book_library/core/network/api_error.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/core/storage/secure_token_store.dart';
 import 'package:e_book_library/features/auth/data/auth_repository_impl.dart';
+import 'package:e_book_library/features/auth/domain/entities/auth_session.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -169,5 +170,73 @@ void main() {
 
     verify(() => storage.delete(key: 'access_token')).called(1);
     verify(() => storage.delete(key: 'refresh_token')).called(1);
+  });
+
+  test('register stores tokens in one round-trip and returns session', () async {
+    final _Adapter adapter = _Adapter((RequestOptions options) async {
+      calls.add(options);
+      if (options.path == ApiConstants.register) {
+        return _envelope(<String, dynamic>{
+          'access_token': 'a',
+          'refresh_token': 'r',
+          'token_type': 'Bearer',
+          'expires_in': 300,
+          'refresh_expires_in': 1200,
+        });
+      }
+      return _envelope(<String, dynamic>{});
+    });
+    dio.raw.httpClientAdapter = adapter;
+
+    final AuthSession session = await repo.register(
+      firstName: 'Jane',
+      lastName: 'Doe',
+      email: 'jane@example.com',
+      password: 'secret123',
+    );
+
+    expect(session.accessToken, 'a');
+    expect(session.refreshToken, 'r');
+    expect(
+      calls.where((RequestOptions c) => c.path == ApiConstants.register).length,
+      1,
+    );
+    expect(
+      calls.where((RequestOptions c) => c.path == ApiConstants.login),
+      isEmpty,
+    );
+    verify(() => storage.write(key: 'access_token', value: 'a')).called(1);
+    verify(() => storage.write(key: 'refresh_token', value: 'r')).called(1);
+  });
+
+  test('register surfaces VALIDATION_ERROR field errors', () async {
+    dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+      if (options.path == ApiConstants.register) {
+        return _envelope(
+          <String, dynamic>{'email': 'Email is required'},
+          code: 'VALIDATION_ERROR',
+          message: 'Validation failed',
+        );
+      }
+      return _envelope(<String, dynamic>{});
+    });
+
+    await expectLater(
+      repo.register(
+        firstName: 'Jane',
+        lastName: 'Doe',
+        email: '',
+        password: 'secret123',
+      ),
+      throwsA(
+        isA<ApiFailure>()
+            .having((ApiFailure f) => f.code, 'code', 'VALIDATION_ERROR')
+            .having(
+              (ApiFailure f) => f.fieldErrors['email'],
+              'email field',
+              'Email is required',
+            ),
+      ),
+    );
   });
 }
