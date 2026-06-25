@@ -35,6 +35,11 @@ final FutureProvider<List<Borrow>> activeBorrowsProvider =
   return ref.watch(borrowRepositoryProvider).getActive();
 });
 
+final borrowByIdProvider = FutureProvider.family<Borrow, String>(
+    (Ref ref, String borrowId) {
+  return ref.watch(borrowRepositoryProvider).getBorrow(borrowId);
+});
+
 final borrowHistoryProvider =
     FutureProvider.family<List<Borrow>, String?>(
         (Ref ref, String? status) {
@@ -74,6 +79,7 @@ final Provider<Future<Borrow> Function(String borrowId)> returnBorrowProvider =
     ref.invalidate(activeBorrowsProvider);
     ref.invalidate(borrowLimitsProvider);
     ref.invalidate(borrowHistoryProvider(null));
+    ref.invalidate(borrowByIdProvider(borrowId));
     return borrow;
   };
 });
@@ -86,6 +92,7 @@ final Provider<Future<Borrow> Function(String borrowId)> renewBorrowProvider =
     final Borrow borrow = await repo.renewBorrow(borrowId);
     ref.invalidate(activeBorrowsProvider);
     ref.invalidate(borrowHistoryProvider(null));
+    ref.invalidate(borrowByIdProvider(borrowId));
     return borrow;
   };
 });
