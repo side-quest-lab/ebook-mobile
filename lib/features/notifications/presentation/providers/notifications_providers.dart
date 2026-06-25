@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:e_book_library/features/notifications/data/notifications_repository_impl.dart';
@@ -5,6 +7,8 @@ import 'package:e_book_library/features/notifications/domain/entities/notificati
 import 'package:e_book_library/features/notifications/domain/notifications_repository.dart';
 import 'package:e_book_library/shared/data/api/api_providers.dart';
 import 'package:e_book_library/shared/data/cache/cache_service.dart';
+
+const Duration _unreadCountRefreshInterval = Duration(seconds: 60);
 
 final Provider<NotificationsRepository> notificationsRepositoryProvider =
     Provider<NotificationsRepository>((Ref ref) {
@@ -30,6 +34,7 @@ final Provider<Future<Notification> Function(String)> markReadProvider =
         ref.read(notificationsRepositoryProvider);
     final Notification updated = await repo.markRead(id);
     ref.invalidate(notificationsProvider);
+    invalidateUnreadCount(ref);
     return updated;
   };
 });
@@ -41,6 +46,7 @@ final Provider<Future<void> Function()> markAllReadProvider =
         ref.read(notificationsRepositoryProvider);
     await repo.markAllRead();
     ref.invalidate(notificationsProvider);
+    invalidateUnreadCount(ref);
   };
 });
 
@@ -55,11 +61,19 @@ final Provider<Future<void> Function(String)> deleteNotificationProvider =
 });
 
 final FutureProvider<int> unreadCountProvider =
-    FutureProvider<int>((Ref ref) {
-  final AsyncValue<List<Notification>> unread =
-      ref.watch(notificationsProvider(true));
-  return unread.maybeWhen(
-    data: (List<Notification> items) => items.length,
-    orElse: () => 0,
+    FutureProvider.autoDispose<int>((Ref ref) async {
+  final NotificationsRepository repo =
+      ref.read(notificationsRepositoryProvider);
+
+  final Timer timer = Timer.periodic(
+    _unreadCountRefreshInterval,
+    (_) => ref.invalidateSelf(),
   );
+  ref.onDispose(timer.cancel);
+
+  return (await repo.getUnreadCount()).count;
 });
+
+void invalidateUnreadCount(Ref ref) {
+  ref.invalidate(unreadCountProvider);
+}
