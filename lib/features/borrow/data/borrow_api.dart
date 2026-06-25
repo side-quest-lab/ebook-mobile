@@ -9,6 +9,14 @@ class BorrowApi {
 
   final DioClient _dio;
 
+  Future<ApiEnvelope<Borrow>> getBorrow(String id) {
+    return _dio.send<Borrow>(
+      () => _dio.raw.get<dynamic>(ApiConstants.borrowById(id)),
+      parseData: (dynamic raw) =>
+          Borrow.fromJson((raw as Map).cast<String, dynamic>()),
+    );
+  }
+
   Future<ApiEnvelope<BorrowLimits>> getLimits() {
     return _dio.send<BorrowLimits>(
       () => _dio.raw.get<dynamic>(ApiConstants.borrowLimits),

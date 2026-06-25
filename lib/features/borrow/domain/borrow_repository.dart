@@ -2,6 +2,8 @@ import 'package:e_book_library/features/borrow/domain/entities/borrow.dart';
 import 'package:e_book_library/features/borrow/domain/entities/borrow_limits.dart';
 
 abstract class BorrowRepository {
+  Future<Borrow> getBorrow(String id);
+
   Future<BorrowLimits> getLimits();
 
   Future<List<Borrow>> getActive();

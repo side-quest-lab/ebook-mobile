@@ -27,6 +27,12 @@ class BorrowRepositoryImpl implements BorrowRepository {
       'cache:borrows:history:${status ?? 'all'}:$offset:$limit';
 
   @override
+  Future<Borrow> getBorrow(String id) async {
+    final ApiEnvelope<Borrow> envelope = await _api.getBorrow(id);
+    return envelope.data!;
+  }
+
+  @override
   Future<BorrowLimits> getLimits() async {
     final Box<Map<dynamic, dynamic>> box = HiveInit.borrowsActive;
     final Map<String, dynamic>? cached = _cache.readMap(box, _limitsKey);

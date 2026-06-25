@@ -36,6 +36,7 @@ class ApiConstants {
   static const String goals = '/api/users/goals';
 
   static const String borrows = '/api/borrows';
+  static String borrowById(String id) => '/api/borrows/$id';
   static const String borrowLimits = '/api/borrows/limits';
   static const String activeBorrows = '/api/borrows/active';
   static String borrowReturn(String id) => '/api/borrows/$id/return';
