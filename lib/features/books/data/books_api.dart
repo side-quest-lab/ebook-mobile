@@ -3,7 +3,6 @@ import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
-import 'package:e_book_library/features/books/domain/entities/book_summary.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
 
 class BooksApi {
@@ -166,14 +165,6 @@ class BooksApi {
         }
         return <Review>[];
       },
-    );
-  }
-
-  Future<ApiEnvelope<BookSummary>> summary(String bookId) {
-    return _dio.send<BookSummary>(
-      () => _dio.raw.get<dynamic>(ApiConstants.bookSummary(bookId)),
-      parseData: (dynamic raw) =>
-          BookSummary.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
 

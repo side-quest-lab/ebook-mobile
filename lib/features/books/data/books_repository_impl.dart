@@ -11,7 +11,6 @@ import 'package:e_book_library/features/books/data/categories_api.dart';
 import 'package:e_book_library/features/books/domain/entities/banner.dart';
 import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
-import 'package:e_book_library/features/books/domain/entities/book_summary.dart';
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
 import 'package:e_book_library/features/books/domain/books_repository.dart';
@@ -262,35 +261,6 @@ class BooksRepositoryImpl implements BooksRepository {
       limit: envelope.meta?.limit ?? limit,
       offset: envelope.meta?.offset ?? offset,
     );
-  }
-
-  @override
-  Future<BookSummary> summary(String bookId) async {
-    final String key = 'cache:book:summary:$bookId';
-    final Box<Map<dynamic, dynamic>> box = HiveInit.bookDetail;
-
-    final Map<String, dynamic>? cached = _cache.readMap(box, key);
-    final DateTime? saved = _cache.savedAt(box, key);
-    final bool fresh =
-        saved != null && DateTime.now().difference(saved) < AppConstants.detailCacheTtl;
-
-    if (cached != null && fresh) {
-      try {
-        return BookSummary.fromJson(cached);
-      } on Object {
-        await _cache.delete(box, key);
-      }
-    }
-
-    try {
-      final ApiEnvelope<BookSummary> envelope = await _booksApi.summary(bookId);
-      final BookSummary s = envelope.data!;
-      await _cache.writeMap(box, key, s.toJson());
-      return s;
-    } on Object {
-      if (cached != null) return BookSummary.fromJson(cached);
-      rethrow;
-    }
   }
 
   @override

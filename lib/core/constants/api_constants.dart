@@ -16,7 +16,6 @@ class ApiConstants {
   static String bookById(String id) => '/api/books/$id';
   static String similarBooks(String id) => '/api/books/$id/similar';
   static String bookReviews(String id) => '/api/books/$id/reviews';
-  static String bookSummary(String id) => '/api/books/$id/summary';
   static String bookPdf(String id) => '/api/books/$id/pdf';
   static String bookChapters(String id) => '/api/books/$id/chapters';
   static String bookAudio(String id, String chapterId) =>

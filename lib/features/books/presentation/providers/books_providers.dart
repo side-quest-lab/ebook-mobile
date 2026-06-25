@@ -6,7 +6,6 @@ import 'package:e_book_library/features/books/domain/books_repository.dart';
 import 'package:e_book_library/features/books/domain/entities/banner.dart';
 import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
-import 'package:e_book_library/features/books/domain/entities/book_summary.dart';
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
 import 'package:e_book_library/shared/data/api/api_providers.dart';
@@ -67,11 +66,6 @@ final similarBooksProvider = FutureProvider.family<List<BookListItem>, String>(
 final bookReviewsProvider = FutureProvider.family<Paged<Review>, String>(
     (Ref ref, String bookId) {
   return ref.watch(booksRepositoryProvider).reviews(bookId);
-});
-
-final bookSummaryProvider = FutureProvider.family<BookSummary, String>(
-    (Ref ref, String bookId) {
-  return ref.watch(booksRepositoryProvider).summary(bookId);
 });
 
 final searchQueryProvider =
