@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:dio/dio.dart';
 
 import '../../config/app_config.dart';
@@ -26,6 +28,17 @@ class DioClient {
     );
     _authInterceptor = AuthInterceptor(tokenStore: _tokenStore);
     _dio.interceptors.add(_authInterceptor);
+    _dio.interceptors.add(
+      LogInterceptor(
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        requestHeader: false,
+        error: true,
+        logPrint: (Object object) =>
+            developer.log(object.toString(), name: 'dio'),
+      ),
+    );
   }
 
   final AppConfig _config;
