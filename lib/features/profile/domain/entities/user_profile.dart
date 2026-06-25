@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:e_book_library/core/network/api_error.dart';
 import 'package:e_book_library/features/auth/domain/entities/membership_tier.dart';
 
 class UserProfile extends Equatable {
@@ -51,7 +52,7 @@ class UserProfile extends Equatable {
       'avatarUrl': avatarUrl,
       'bio': bio,
       'phone': phone,
-      'favoriteGenres': favoriteGenres.join(','),
+      'favoriteGenres': favoriteGenres,
       'booksRead': booksRead,
       'currentStreak': currentStreak,
       'longestStreak': longestStreak,
@@ -63,15 +64,12 @@ class UserProfile extends Equatable {
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     final dynamic rawGenres = json['favoriteGenres'];
-    final List<String> genres = rawGenres is List
-        ? rawGenres.map((dynamic e) => e.toString()).toList()
-        : rawGenres is String
-            ? rawGenres
-                .split(',')
-                .map((String e) => e.trim())
-                .where((String e) => e.isNotEmpty)
-                .toList()
-            : <String>[];
+    if (rawGenres is! List) {
+      throw const ApiFailure(
+        code: 'VALIDATION_ERROR',
+        message: 'favoriteGenres must be a JSON array',
+      );
+    }
 
     return UserProfile(
       id: (json['id'] as String?) ?? '',
@@ -81,7 +79,7 @@ class UserProfile extends Equatable {
       avatarUrl: json['avatarUrl'] as String?,
       bio: json['bio'] as String?,
       phone: json['phone'] as String?,
-      favoriteGenres: genres,
+      favoriteGenres: rawGenres.map((dynamic e) => e.toString()).toList(),
       booksRead: (json['booksRead'] as num?)?.toInt() ?? 0,
       currentStreak: (json['currentStreak'] as num?)?.toInt() ?? 0,
       longestStreak: (json['longestStreak'] as num?)?.toInt() ?? 0,

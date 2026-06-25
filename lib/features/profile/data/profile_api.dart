@@ -29,7 +29,7 @@ class ProfileApi {
     if (bio != null) body['bio'] = bio;
     if (phone != null) body['phone'] = phone;
     if (favoriteGenres != null) {
-      body['favoriteGenres'] = favoriteGenres.join(',');
+      body['favoriteGenres'] = favoriteGenres;
     }
     return _dio.send<UserProfile>(
       () => _dio.raw.patch<dynamic>(
