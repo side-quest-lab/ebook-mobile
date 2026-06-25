@@ -2,6 +2,7 @@ import 'package:e_book_library/core/constants/api_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
+import 'package:e_book_library/features/notifications/domain/entities/unread_count.dart';
 
 class NotificationsApi {
   NotificationsApi(this._dio);
@@ -32,6 +33,14 @@ class NotificationsApi {
         }
         return <Notification>[];
       },
+    );
+  }
+
+  Future<ApiEnvelope<UnreadCount>> getUnreadCount() {
+    return _dio.send<UnreadCount>(
+      () => _dio.raw.get<dynamic>(ApiConstants.unreadNotifications),
+      parseData: (dynamic raw) =>
+          UnreadCount.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
 

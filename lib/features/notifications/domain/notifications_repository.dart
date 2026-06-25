@@ -1,4 +1,5 @@
 import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
+import 'package:e_book_library/features/notifications/domain/entities/unread_count.dart';
 
 abstract class NotificationsRepository {
   Future<List<Notification>> list({
@@ -6,6 +7,8 @@ abstract class NotificationsRepository {
     int offset,
     int limit,
   });
+
+  Future<UnreadCount> getUnreadCount();
 
   Future<Notification> markRead(String id);
 

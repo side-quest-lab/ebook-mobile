@@ -42,6 +42,7 @@ class ApiConstants {
   static String borrowRenew(String id) => '/api/borrows/$id/renew';
 
   static const String notifications = '/api/notifications';
+  static const String unreadNotifications = '/api/notifications/unread-count';
   static String notificationRead(String id) => '/api/notifications/$id/read';
   static const String readAllNotifications = '/api/notifications/read-all';
   static String notificationDelete(String id) => '/api/notifications/$id';

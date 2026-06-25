@@ -6,6 +6,7 @@ import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/core/storage/hive_init.dart';
 import 'package:e_book_library/features/notifications/data/notifications_api.dart';
 import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
+import 'package:e_book_library/features/notifications/domain/entities/unread_count.dart';
 import 'package:e_book_library/features/notifications/domain/notifications_repository.dart';
 import 'package:e_book_library/shared/data/cache/cache_service.dart';
 
@@ -60,6 +61,12 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
       if (cached != null) return _parseListFromCache(cached);
       rethrow;
     }
+  }
+
+  @override
+  Future<UnreadCount> getUnreadCount() async {
+    final ApiEnvelope<UnreadCount> envelope = await _api.getUnreadCount();
+    return envelope.data!;
   }
 
   @override
