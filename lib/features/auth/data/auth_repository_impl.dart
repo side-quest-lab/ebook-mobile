@@ -6,6 +6,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/storage/secure_token_store.dart';
 import '../domain/auth_repository.dart';
+import '../domain/entities/auth_response.dart';
 import '../domain/entities/auth_session.dart';
 import '../domain/entities/user.dart';
 
@@ -14,24 +15,24 @@ class AuthApi {
 
   final DioClient _dio;
 
-  Future<ApiEnvelope<AuthSession>> login(String email, String password) {
-    return _dio.send<AuthSession>(
+  Future<ApiEnvelope<AuthResponse>> login(String email, String password) {
+    return _dio.send<AuthResponse>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.login,
         data: <String, dynamic>{'email': email, 'password': password},
       ),
       parseData: (dynamic raw) =>
-          AuthSession.fromJson((raw as Map).cast<String, dynamic>()),
+          AuthResponse.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
 
-  Future<ApiEnvelope<AuthSession>> register({
+  Future<ApiEnvelope<AuthResponse>> register({
     required String firstName,
     required String lastName,
     required String email,
     required String password,
   }) {
-    return _dio.send<AuthSession>(
+    return _dio.send<AuthResponse>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.register,
         data: <String, dynamic>{
@@ -42,7 +43,7 @@ class AuthApi {
         },
       ),
       parseData: (dynamic raw) =>
-          AuthSession.fromJson((raw as Map).cast<String, dynamic>()),
+          AuthResponse.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
 
@@ -74,6 +75,32 @@ class AuthApi {
       parseData: (_) {},
     );
   }
+
+  Future<ApiEnvelope<void>> forgotPassword(String email) {
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(
+        ApiConstants.forgotPassword,
+        data: <String, dynamic>{'email': email},
+      ),
+      parseData: (_) {},
+    );
+  }
+
+  Future<ApiEnvelope<void>> resetPassword({
+    required String token,
+    required String newPassword,
+  }) {
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(
+        ApiConstants.resetPassword,
+        data: <String, dynamic>{
+          'token': token,
+          'newPassword': newPassword,
+        },
+      ),
+      parseData: (_) {},
+    );
+  }
 }
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -91,39 +118,38 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    final ApiEnvelope<AuthSession> envelope = await _api.login(email, password);
-    final AuthSession session = envelope.data!;
+    final ApiEnvelope<AuthResponse> envelope = await _api.login(email, password);
+    final AuthResponse response = envelope.data!;
     await _tokenStore.writeTokens(
-      accessToken: session.accessToken,
-      accessExpiresIn: session.expiresIn,
-      refreshToken: session.refreshToken,
-      refreshExpiresIn: session.refreshExpiresIn,
+      accessToken: response.tokens.accessToken,
+      accessExpiresIn: response.tokens.expiresIn,
+      refreshToken: response.tokens.refreshToken,
+      refreshExpiresIn: response.tokens.refreshExpiresIn,
     );
-    final User user = (await _api.me()).data!;
-    return (user: user, session: session);
+    return (user: response.user, session: response.tokens);
   }
 
   @override
-  Future<AuthSession> register({
+  Future<AuthResult> register({
     required String firstName,
     required String lastName,
     required String email,
     required String password,
   }) async {
-    final ApiEnvelope<AuthSession> envelope = await _api.register(
+    final ApiEnvelope<AuthResponse> envelope = await _api.register(
       firstName: firstName,
       lastName: lastName,
       email: email,
       password: password,
     );
-    final AuthSession session = envelope.data!;
+    final AuthResponse response = envelope.data!;
     await _tokenStore.writeTokens(
-      accessToken: session.accessToken,
-      accessExpiresIn: session.expiresIn,
-      refreshToken: session.refreshToken,
-      refreshExpiresIn: session.refreshExpiresIn,
+      accessToken: response.tokens.accessToken,
+      accessExpiresIn: response.tokens.expiresIn,
+      refreshToken: response.tokens.refreshToken,
+      refreshExpiresIn: response.tokens.refreshExpiresIn,
     );
-    return session;
+    return (user: response.user, session: response.tokens);
   }
 
   @override
@@ -161,6 +187,19 @@ class AuthRepositoryImpl implements AuthRepository {
     } finally {
       await _tokenStore.clear();
     }
+  }
+
+  @override
+  Future<void> forgotPassword(String email) async {
+    await _api.forgotPassword(email);
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String token,
+    required String newPassword,
+  }) async {
+    await _api.resetPassword(token: token, newPassword: newPassword);
   }
 
   @override

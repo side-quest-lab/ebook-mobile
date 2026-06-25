@@ -1,6 +1,9 @@
 import 'package:e_book_library/app.dart';
 import 'package:e_book_library/config/app_config.dart';
 import 'package:e_book_library/config/env.dart';
+import 'package:e_book_library/core/auth/auth_lifecycle_providers.dart';
+import 'package:e_book_library/core/push/fcm_service.dart';
+import 'package:e_book_library/core/router/deep_link_handler.dart';
 import 'package:e_book_library/shared/data/api/api_providers.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +24,12 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: <Override>[appConfigProvider.overrideWithValue(config)],
+        overrides: <Override>[
+          appConfigProvider.overrideWithValue(config),
+          deepLinkHandlerProvider.overrideWithValue(DeepLinkHandler()),
+          fcmServiceProvider.overrideWithValue(NoopFcmService()),
+          appVersionProvider.overrideWithValue('1.0.0+1'),
+        ],
         child: const App(),
       ),
     );

@@ -7,7 +7,7 @@ typedef AuthResult = ({User user, AuthSession session});
 abstract class AuthRepository {
   Future<AuthResult> login({required String email, required String password});
 
-  Future<AuthSession> register({
+  Future<AuthResult> register({
     required String firstName,
     required String lastName,
     required String email,
@@ -19,6 +19,13 @@ abstract class AuthRepository {
   Future<User> me();
 
   Future<void> logout();
+
+  Future<void> forgotPassword(String email);
+
+  Future<void> resetPassword({
+    required String token,
+    required String newPassword,
+  });
 
   Future<bool> tryRestoreSession();
 
