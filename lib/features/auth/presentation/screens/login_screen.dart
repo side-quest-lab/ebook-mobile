@@ -151,14 +151,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: TextButton(
                   onPressed: _submitting
                       ? null
-                      : () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Forgot password flow coming soon'),
-                              duration: Duration(seconds: 2),
-                            ),
-                          );
-                        },
+                      : () => context.push(AppRoutes.forgotPassword),
                   child: Text(
                     'Forgot password?',
                     style: AppTypography.bodySm.copyWith(

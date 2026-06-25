@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/domain/entities/auth_state.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/borrow/domain/entities/scan_result.dart';
 import '../../features/borrow/presentation/screens/borrow_detail_screen.dart';
@@ -45,7 +47,10 @@ class AppRouter {
         final String location = state.matchedLocation;
         final bool atSplash = location == AppRoutes.splash;
         final bool atAuthScreen =
-            location == AppRoutes.login || location == AppRoutes.register;
+            location == AppRoutes.login ||
+            location == AppRoutes.register ||
+            location == AppRoutes.forgotPassword ||
+            location.startsWith('${AppRoutes.resetPassword}?');
         final bool authenticated = auth is Authenticated;
         final bool deciding =
             auth is AuthInitial || auth is AuthLoading || (auth is AuthError);
@@ -68,6 +73,15 @@ class AppRouter {
         GoRoute(
           path: AppRoutes.register,
           builder: (_, _) => const RegisterScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.forgotPassword,
+          builder: (_, _) => const ForgotPasswordScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.resetPassword,
+          builder: (_, GoRouterState s) =>
+              ResetPasswordScreen(token: s.uri.queryParameters['token']),
         ),
         mainShellRoute(
           builder: (_, _, Widget shell) => shell,
