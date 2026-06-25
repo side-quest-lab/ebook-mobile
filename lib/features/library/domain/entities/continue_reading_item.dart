@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:e_book_library/core/network/api_error.dart';
+
 class ContinueReadingItem extends Equatable {
   const ContinueReadingItem({
     required this.bookId,
@@ -41,10 +43,23 @@ class ContinueReadingItem extends Equatable {
   }
 
   factory ContinueReadingItem.fromJson(Map<String, dynamic> json) {
+    if (!json.containsKey('title') || json['title'] is! String) {
+      throw const ApiFailure(
+        code: 'VALIDATION_ERROR',
+        message: 'title must be a string',
+      );
+    }
+    if (!json.containsKey('author') || json['author'] is! String) {
+      throw const ApiFailure(
+        code: 'VALIDATION_ERROR',
+        message: 'author must be a string',
+      );
+    }
+
     return ContinueReadingItem(
       bookId: (json['bookId'] as String?) ?? '',
-      title: (json['title'] as String?) ?? (json['bookTitle'] as String?) ?? '',
-      author: (json['author'] as String?) ?? (json['bookAuthor'] as String?) ?? '',
+      title: json['title'] as String,
+      author: json['author'] as String,
       coverUrl: json['coverUrl'] as String?,
       description: json['description'] as String?,
       progressPercent: (json['progressPercent'] as num?)?.toDouble() ?? 0.0,

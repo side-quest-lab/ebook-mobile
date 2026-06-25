@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:e_book_library/core/network/api_error.dart';
+
 class UserLibraryItem extends Equatable {
   const UserLibraryItem({
     required this.id,
@@ -32,13 +34,26 @@ class UserLibraryItem extends Equatable {
   }
 
   factory UserLibraryItem.fromJson(Map<String, dynamic> json) {
+    if (!json.containsKey('title') || json['title'] is! String) {
+      throw const ApiFailure(
+        code: 'VALIDATION_ERROR',
+        message: 'title must be a string',
+      );
+    }
+    if (!json.containsKey('author') || json['author'] is! String) {
+      throw const ApiFailure(
+        code: 'VALIDATION_ERROR',
+        message: 'author must be a string',
+      );
+    }
+
     return UserLibraryItem(
       id: (json['id'] as String?) ?? '',
       bookId: (json['bookId'] as String?) ?? '',
       shelfType: (json['shelfType'] as String?) ?? '',
       addedAt: (json['addedAt'] as String?) ?? '',
-      title: (json['title'] as String?) ?? (json['bookTitle'] as String?),
-      author: (json['author'] as String?) ?? (json['bookAuthor'] as String?),
+      title: json['title'] as String?,
+      author: json['author'] as String?,
       coverUrl: json['coverUrl'] as String?,
     );
   }
