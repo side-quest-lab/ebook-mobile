@@ -1,8 +1,9 @@
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/library/domain/entities/continue_reading_item.dart';
 import 'package:e_book_library/features/library/domain/entities/user_library_item.dart';
 
 abstract class LibraryRepository {
-  Future<List<UserLibraryItem>> getLibrary({
+  Future<Paged<UserLibraryItem>> getLibrary({
     String? shelfType,
     int offset,
     int limit,

@@ -1,6 +1,7 @@
 import 'package:e_book_library/core/constants/api_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/library/domain/entities/continue_reading_item.dart';
 import 'package:e_book_library/features/library/domain/entities/user_library_item.dart';
 
@@ -9,7 +10,7 @@ class LibraryApi {
 
   final DioClient _dio;
 
-  Future<ApiEnvelope<List<UserLibraryItem>>> getLibrary({
+  Future<ApiEnvelope<Paged<UserLibraryItem>>> getLibrary({
     String? shelfType,
     int offset = 0,
     int limit = 20,
@@ -19,19 +20,25 @@ class LibraryApi {
       'limit': limit,
     };
     if (shelfType != null) params['shelfType'] = shelfType;
-    return _dio.send<List<UserLibraryItem>>(
+    return _dio.send<Paged<UserLibraryItem>>(
       () => _dio.raw.get<dynamic>(
         ApiConstants.userLibrary,
         queryParameters: params,
       ),
       parseData: (dynamic raw) {
-        if (raw is List) {
-          return raw
-              .map((dynamic e) =>
-                  UserLibraryItem.fromJson((e as Map).cast<String, dynamic>()))
-              .toList();
-        }
-        return <UserLibraryItem>[];
+        final List<UserLibraryItem> items = raw is List
+            ? raw
+                .map((dynamic e) => UserLibraryItem.fromJson(
+                      (e as Map).cast<String, dynamic>(),
+                    ))
+                .toList()
+            : <UserLibraryItem>[];
+        return Paged<UserLibraryItem>(
+          items: items,
+          total: items.length,
+          limit: limit,
+          offset: offset,
+        );
       },
     );
   }

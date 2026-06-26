@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/core/router/app_routes.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_radii.dart';
@@ -237,7 +238,7 @@ class _LibraryShelfView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AsyncValue<List<UserLibraryItem>> library =
+    final AsyncValue<Paged<UserLibraryItem>> library =
         ref.watch(libraryProvider(shelfType));
 
     return library.when(
@@ -271,8 +272,8 @@ class _LibraryShelfView extends ConsumerWidget {
         message: error.toString(),
         onRetry: () => ref.invalidate(libraryProvider(shelfType)),
       ),
-      data: (List<UserLibraryItem> items) {
-        if (items.isEmpty) {
+      data: (Paged<UserLibraryItem> paged) {
+        if (paged.items.isEmpty) {
           return const EmptyState(
             icon: Icons.bookmark_border,
             title: 'No books here',
@@ -281,9 +282,9 @@ class _LibraryShelfView extends ConsumerWidget {
         }
         return ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          itemCount: items.length,
+          itemCount: paged.items.length,
           itemBuilder: (BuildContext context, int index) {
-            final UserLibraryItem item = items[index];
+            final UserLibraryItem item = paged.items[index];
             return _LibraryBookTile(
               item: item,
               onTap: () => context.push(AppRoutes.bookDetail(item.bookId)),

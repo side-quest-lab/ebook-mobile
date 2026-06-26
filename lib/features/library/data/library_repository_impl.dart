@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:e_book_library/core/constants/app_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/core/storage/hive_init.dart';
 import 'package:e_book_library/features/library/data/library_api.dart';
 import 'package:e_book_library/features/library/domain/entities/continue_reading_item.dart';
@@ -22,16 +23,16 @@ class LibraryRepositoryImpl implements LibraryRepository {
 
   static const String _continueReadingKey = 'cache:user:continue-reading';
 
-  String _libraryCacheKey(String? shelfType) =>
-      'cache:user:library:${shelfType ?? 'all'}';
+  String _libraryCacheKey(String? shelfType, int offset, int limit) =>
+      'cache:user:library:${shelfType ?? 'all'}:$offset:$limit';
 
   @override
-  Future<List<UserLibraryItem>> getLibrary({
+  Future<Paged<UserLibraryItem>> getLibrary({
     String? shelfType,
     int offset = 0,
     int limit = 20,
   }) async {
-    final String key = _libraryCacheKey(shelfType);
+    final String key = _libraryCacheKey(shelfType, offset, limit);
     final Box<Map<dynamic, dynamic>> box = HiveInit.library;
 
     final Map<String, dynamic>? cached = _cache.readMap(box, key);
@@ -41,26 +42,35 @@ class LibraryRepositoryImpl implements LibraryRepository {
 
     if (cached != null && fresh) {
       _backgroundRefreshLibrary(key, box, shelfType, offset, limit);
-      return _parseLibraryListFromCache(cached);
+      return _parseLibraryPagedFromCache(cached, offset, limit);
     }
 
     try {
-      final ApiEnvelope<List<UserLibraryItem>> envelope = await _api.getLibrary(
+      final ApiEnvelope<Paged<UserLibraryItem>> envelope =
+          await _api.getLibrary(
         shelfType: shelfType,
         offset: offset,
         limit: limit,
       );
-      final List<UserLibraryItem> items = envelope.data ?? <UserLibraryItem>[];
+      final Paged<UserLibraryItem> paged = envelope.data ??
+          Paged<UserLibraryItem>(
+            items: <UserLibraryItem>[],
+            total: 0,
+            limit: limit,
+            offset: offset,
+          );
       await _cache.writeMap(
         box,
         key,
         <String, dynamic>{
-          'items': items.map((UserLibraryItem e) => e.toJson()).toList(),
+          'items': paged.items.map((UserLibraryItem e) => e.toJson()).toList(),
         },
       );
-      return items;
+      return paged;
     } on Object {
-      if (cached != null) return _parseLibraryListFromCache(cached);
+      if (cached != null) {
+        return _parseLibraryPagedFromCache(cached, offset, limit);
+      }
       rethrow;
     }
   }
@@ -154,10 +164,10 @@ class LibraryRepositoryImpl implements LibraryRepository {
 
   Future<void> _invalidateLibraryCache(String shelfType) async {
     final Box<Map<dynamic, dynamic>> box = HiveInit.library;
-    await Future.wait(<Future<void>>[
-      _cache.delete(box, _libraryCacheKey(shelfType)),
-      _cache.delete(box, _libraryCacheKey(null)),
-    ]);
+    final List<dynamic> keys = box.keys.toList();
+    await Future.wait(
+      keys.map((dynamic k) => _cache.delete(box, k.toString())),
+    );
   }
 
   void _backgroundRefreshLibrary(
@@ -169,13 +179,19 @@ class LibraryRepositoryImpl implements LibraryRepository {
   ) {
     _api
         .getLibrary(shelfType: shelfType, offset: offset, limit: limit)
-        .then((ApiEnvelope<List<UserLibraryItem>> envelope) {
-      final List<UserLibraryItem> items = envelope.data ?? <UserLibraryItem>[];
+        .then((ApiEnvelope<Paged<UserLibraryItem>> envelope) {
+      final Paged<UserLibraryItem> paged = envelope.data ??
+          Paged<UserLibraryItem>(
+            items: <UserLibraryItem>[],
+            total: 0,
+            limit: limit,
+            offset: offset,
+          );
       _cache.writeMap(
         box,
         key,
         <String, dynamic>{
-          'items': items.map((UserLibraryItem e) => e.toJson()).toList(),
+          'items': paged.items.map((UserLibraryItem e) => e.toJson()).toList(),
         },
       );
     }).ignore();
@@ -219,6 +235,20 @@ class LibraryRepositoryImpl implements LibraryRepository {
           .toList();
     }
     return <UserLibraryItem>[];
+  }
+
+  Paged<UserLibraryItem> _parseLibraryPagedFromCache(
+    Map<String, dynamic> cached,
+    int offset,
+    int limit,
+  ) {
+    final List<UserLibraryItem> items = _parseLibraryListFromCache(cached);
+    return Paged<UserLibraryItem>(
+      items: items,
+      total: items.length,
+      limit: limit,
+      offset: offset,
+    );
   }
 
   List<ContinueReadingItem> _parseContinueReadingListFromCache(

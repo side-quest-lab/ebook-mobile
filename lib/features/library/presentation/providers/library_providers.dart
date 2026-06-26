@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/library/data/library_repository_impl.dart';
 import 'package:e_book_library/features/library/domain/entities/continue_reading_item.dart';
 import 'package:e_book_library/features/library/domain/entities/user_library_item.dart';
@@ -15,9 +16,12 @@ final Provider<LibraryRepository> libraryRepositoryProvider =
   );
 });
 
-final libraryProvider = FutureProvider.family<List<UserLibraryItem>, String>(
+final libraryProvider =
+    FutureProvider.family<Paged<UserLibraryItem>, String>(
   (Ref ref, String shelfType) {
-    return ref.watch(libraryRepositoryProvider).getLibrary(shelfType: shelfType);
+    return ref
+        .watch(libraryRepositoryProvider)
+        .getLibrary(shelfType: shelfType);
   },
 );
 
