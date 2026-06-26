@@ -13,6 +13,7 @@ import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
+import 'package:e_book_library/features/books/domain/entities/search_suggestion.dart';
 import 'package:e_book_library/features/books/domain/books_repository.dart';
 import 'package:e_book_library/shared/data/cache/cache_service.dart';
 
@@ -86,7 +87,7 @@ class BooksRepositoryImpl implements BooksRepository {
   }
 
   @override
-  Future<List<BookListItem>> featured({int offset = 0, int limit = 20}) async {
+  Future<Paged<BookListItem>> featured({int offset = 0, int limit = 20}) async {
     final String key = 'cache:books:featured:$offset:$limit';
     final Box<Map<dynamic, dynamic>> box = HiveInit.books;
 
@@ -101,7 +102,13 @@ class BooksRepositoryImpl implements BooksRepository {
         box,
         () => _booksApi.featured(offset: offset, limit: limit),
       );
-      return _parseBookListFromCache(cached);
+      final List<BookListItem> items = _parseBookListFromCache(cached);
+      return Paged<BookListItem>(
+        items: items,
+        total: items.length,
+        limit: limit,
+        offset: offset,
+      );
     }
 
     try {
@@ -115,15 +122,28 @@ class BooksRepositoryImpl implements BooksRepository {
           'items': items.map((BookListItem e) => e.toJson()).toList(),
         },
       );
-      return items;
+      return Paged<BookListItem>(
+        items: items,
+        total: envelope.meta?.total ?? items.length,
+        limit: envelope.meta?.limit ?? limit,
+        offset: envelope.meta?.offset ?? offset,
+      );
     } on Object {
-      if (cached != null) return _parseBookListFromCache(cached);
+      if (cached != null) {
+        final List<BookListItem> items = _parseBookListFromCache(cached);
+        return Paged<BookListItem>(
+          items: items,
+          total: items.length,
+          limit: limit,
+          offset: offset,
+        );
+      }
       rethrow;
     }
   }
 
   @override
-  Future<List<BookListItem>> trending({int offset = 0, int limit = 20}) async {
+  Future<Paged<BookListItem>> trending({int offset = 0, int limit = 20}) async {
     final String key = 'cache:books:trending:$offset:$limit';
     final Box<Map<dynamic, dynamic>> box = HiveInit.books;
 
@@ -138,7 +158,13 @@ class BooksRepositoryImpl implements BooksRepository {
         box,
         () => _booksApi.trending(offset: offset, limit: limit),
       );
-      return _parseBookListFromCache(cached);
+      final List<BookListItem> items = _parseBookListFromCache(cached);
+      return Paged<BookListItem>(
+        items: items,
+        total: items.length,
+        limit: limit,
+        offset: offset,
+      );
     }
 
     try {
@@ -152,11 +178,31 @@ class BooksRepositoryImpl implements BooksRepository {
           'items': items.map((BookListItem e) => e.toJson()).toList(),
         },
       );
-      return items;
+      return Paged<BookListItem>(
+        items: items,
+        total: envelope.meta?.total ?? items.length,
+        limit: envelope.meta?.limit ?? limit,
+        offset: envelope.meta?.offset ?? offset,
+      );
     } on Object {
-      if (cached != null) return _parseBookListFromCache(cached);
+      if (cached != null) {
+        final List<BookListItem> items = _parseBookListFromCache(cached);
+        return Paged<BookListItem>(
+          items: items,
+          total: items.length,
+          limit: limit,
+          offset: offset,
+        );
+      }
       rethrow;
     }
+  }
+
+  @override
+  Future<List<SearchSuggestion>> searchSuggestions(String query) async {
+    final ApiEnvelope<List<SearchSuggestion>> envelope =
+        await _booksApi.getSearchSuggestions(query);
+    return envelope.data ?? <SearchSuggestion>[];
   }
 
   @override

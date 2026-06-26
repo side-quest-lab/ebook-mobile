@@ -17,6 +17,7 @@ class ApiConstants {
   static const String featuredBooks = '/api/books/featured';
   static const String trendingBooks = '/api/books/trending';
   static const String searchBooks = '/api/books/search';
+  static const String searchSuggestions = '/api/books/search/suggestions';
   static const String scanBook = '/api/books/scan';
   static String bookById(String id) => '/api/books/$id';
   static String similarBooks(String id) => '/api/books/$id/similar';
@@ -33,6 +34,7 @@ class ApiConstants {
   static const String users = '/api/users';
   static const String userProfile = '/api/users/profile';
   static const String userDevices = '/api/users/devices';
+  static const String notificationPreferences = '/api/users/notification-preferences';
   static String userDeviceById(String id) => '/api/users/devices/$id';
   static const String userLibrary = '/api/users/library';
   static String userLibraryItem(String bookId) => '/api/users/library/$bookId';

@@ -6,6 +6,7 @@ import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/core/storage/hive_init.dart';
 import 'package:e_book_library/features/profile/data/profile_api.dart';
 import 'package:e_book_library/features/profile/domain/entities/device.dart';
+import 'package:e_book_library/features/profile/domain/entities/notification_preferences.dart';
 import 'package:e_book_library/features/profile/domain/entities/user_profile.dart';
 import 'package:e_book_library/features/profile/domain/profile_repository.dart';
 import 'package:e_book_library/shared/data/cache/cache_service.dart';
@@ -93,5 +94,21 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Future<void> deleteDevice(String id) async {
     await _api.deleteDevice(id);
+  }
+
+  @override
+  Future<NotificationPreferences> getNotificationPreferences() async {
+    final ApiEnvelope<NotificationPreferences> envelope =
+        await _api.getNotificationPreferences();
+    return envelope.data!;
+  }
+
+  @override
+  Future<NotificationPreferences> patchNotificationPreferences(
+    Map<String, bool> preferences,
+  ) async {
+    final ApiEnvelope<NotificationPreferences> envelope =
+        await _api.patchNotificationPreferences(preferences);
+    return envelope.data!;
   }
 }

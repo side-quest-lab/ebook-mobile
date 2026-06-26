@@ -2,6 +2,7 @@ import 'package:e_book_library/core/constants/api_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/features/profile/domain/entities/device.dart';
+import 'package:e_book_library/features/profile/domain/entities/notification_preferences.dart';
 import 'package:e_book_library/features/profile/domain/entities/user_profile.dart';
 
 class ProfileApi {
@@ -65,6 +66,27 @@ class ProfileApi {
     return _dio.send<void>(
       () => _dio.raw.delete<dynamic>(ApiConstants.userDeviceById(id)),
       parseData: (_) {},
+    );
+  }
+
+  Future<ApiEnvelope<NotificationPreferences>> getNotificationPreferences() {
+    return _dio.send<NotificationPreferences>(
+      () => _dio.raw.get<dynamic>(ApiConstants.notificationPreferences),
+      parseData: (dynamic raw) =>
+          NotificationPreferences.fromJson((raw as Map).cast<String, dynamic>()),
+    );
+  }
+
+  Future<ApiEnvelope<NotificationPreferences>> patchNotificationPreferences(
+    Map<String, bool> preferences,
+  ) {
+    return _dio.send<NotificationPreferences>(
+      () => _dio.raw.patch<dynamic>(
+        ApiConstants.notificationPreferences,
+        data: <String, dynamic>{'preferences': preferences},
+      ),
+      parseData: (dynamic raw) =>
+          NotificationPreferences.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
 }

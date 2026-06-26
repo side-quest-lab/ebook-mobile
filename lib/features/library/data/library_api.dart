@@ -69,16 +69,31 @@ class LibraryApi {
     int? currentChapter,
     double? progressPercent,
     int? durationSeconds,
+    String? status,
   }) {
     final Map<String, dynamic> body = <String, dynamic>{'bookId': bookId};
     if (currentPage != null) body['currentPage'] = currentPage;
     if (currentChapter != null) body['currentChapter'] = currentChapter;
     if (progressPercent != null) body['progressPercent'] = progressPercent;
     if (durationSeconds != null) body['durationSeconds'] = durationSeconds;
+    if (status != null) body['status'] = status;
     return _dio.send<void>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.readingProgress,
         data: body,
+      ),
+      parseData: (_) {},
+    );
+  }
+
+  Future<ApiEnvelope<void>> setShelves({
+    required String bookId,
+    required Set<String> shelves,
+  }) {
+    return _dio.send<void>(
+      () => _dio.raw.put<dynamic>(
+        ApiConstants.userLibraryItem(bookId),
+        data: <String, dynamic>{'shelves': shelves.toList()},
       ),
       parseData: (_) {},
     );

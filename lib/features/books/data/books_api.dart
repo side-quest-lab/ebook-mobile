@@ -4,6 +4,7 @@ import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
+import 'package:e_book_library/features/books/domain/entities/search_suggestion.dart';
 
 class BooksApi {
   BooksApi(this._dio);
@@ -164,6 +165,25 @@ class BooksApi {
               .toList();
         }
         return <Review>[];
+      },
+    );
+  }
+
+  Future<ApiEnvelope<List<SearchSuggestion>>> getSearchSuggestions(String q) {
+    return _dio.send<List<SearchSuggestion>>(
+      () => _dio.raw.get<dynamic>(
+        ApiConstants.searchSuggestions,
+        queryParameters: <String, dynamic>{'q': q},
+      ),
+      parseData: (dynamic raw) {
+        if (raw is List) {
+          return raw
+              .map((dynamic e) => SearchSuggestion.fromJson(
+                    (e as Map).cast<String, dynamic>(),
+                  ))
+              .toList();
+        }
+        return <SearchSuggestion>[];
       },
     );
   }

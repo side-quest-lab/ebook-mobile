@@ -26,5 +26,11 @@ abstract class LibraryRepository {
     int? currentChapter,
     double? progressPercent,
     int? durationSeconds,
+    String? status,
+  });
+
+  Future<void> setShelves({
+    required String bookId,
+    required Set<String> shelves,
   });
 }

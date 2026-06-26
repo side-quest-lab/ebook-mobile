@@ -94,6 +94,7 @@ class LibraryRepositoryImpl implements LibraryRepository {
     int? currentChapter,
     double? progressPercent,
     int? durationSeconds,
+    String? status,
   }) async {
     await _api.upsertReadingProgress(
       bookId: bookId,
@@ -101,9 +102,21 @@ class LibraryRepositoryImpl implements LibraryRepository {
       currentChapter: currentChapter,
       progressPercent: progressPercent,
       durationSeconds: durationSeconds,
+      status: status,
     );
     final Box<Map<dynamic, dynamic>> box = HiveInit.continueReading;
     await _cache.delete(box, _continueReadingKey);
+  }
+
+  @override
+  Future<void> setShelves({
+    required String bookId,
+    required Set<String> shelves,
+  }) async {
+    await _api.setShelves(bookId: bookId, shelves: shelves);
+    for (final String shelf in <String>['reading', 'finished', 'want_to_read', 'favorites']) {
+      await _invalidateLibraryCache(shelf);
+    }
   }
 
   @override

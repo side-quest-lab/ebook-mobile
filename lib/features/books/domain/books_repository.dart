@@ -4,6 +4,7 @@ import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
+import 'package:e_book_library/features/books/domain/entities/search_suggestion.dart';
 
 abstract class BooksRepository {
   Future<List<BookListItem>> list({
@@ -15,9 +16,9 @@ abstract class BooksRepository {
     int limit = 20,
   });
 
-  Future<List<BookListItem>> featured({int offset = 0, int limit = 20});
+  Future<Paged<BookListItem>> featured({int offset = 0, int limit = 20});
 
-  Future<List<BookListItem>> trending({int offset = 0, int limit = 20});
+  Future<Paged<BookListItem>> trending({int offset = 0, int limit = 20});
 
   Future<Paged<BookListItem>> search({
     required String q,
@@ -26,6 +27,8 @@ abstract class BooksRepository {
     int offset = 0,
     int limit = 20,
   });
+
+  Future<List<SearchSuggestion>> searchSuggestions(String query);
 
   Future<Book> detail(String id);
 
