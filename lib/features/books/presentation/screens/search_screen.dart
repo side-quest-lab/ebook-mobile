@@ -181,38 +181,61 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         );
                       }
 
-                      return ListView.builder(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.md,
-                        ),
-                        itemCount:
-                            paged.items.length + (paged.hasMore ? 1 : 0),
-                        itemBuilder: (BuildContext context, int index) {
-                          if (index >= paged.items.length) {
-                            return const Padding(
-                              padding: EdgeInsets.all(AppSpacing.md),
-                              child: Center(
-                                child: SizedBox(
-                                  width: 24,
-                                  height: 24,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: AppColors.muted,
-                                  ),
+return Column(
+                      children: <Widget>[
+                        if (paged.total > 0)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: AppSpacing.xs,
+                            ),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'Showing ${paged.items.length} of ${paged.total}',
+                                style: AppTypography.caption.copyWith(
+                                  color: AppColors.muted,
                                 ),
                               ),
-                            );
-                          }
+                            ),
+                          ),
+                        Expanded(
+                          child: ListView.builder(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                            ),
+                            itemCount:
+                                paged.items.length + (paged.hasMore ? 1 : 0),
+                            itemBuilder: (BuildContext context, int index) {
+                              if (index >= paged.items.length) {
+                                return const Padding(
+                                  padding: EdgeInsets.all(AppSpacing.md),
+                                  child: Center(
+                                    child: SizedBox(
+                                      width: 24,
+                                      height: 24,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: AppColors.muted,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }
 
-                          final BookListItem item = paged.items[index];
-                          return BookTile(
-                            book: item,
-                            onTap: () =>
-                                context.push(AppRoutes.bookDetail(item.id)),
-                          );
-                        },
-                      );
+                              final BookListItem item = paged.items[index];
+                              return BookTile(
+                                book: item,
+                                onTap: () => context.push(
+                                  AppRoutes.bookDetail(item.id),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    );
                     },
                   ),
                 ),
