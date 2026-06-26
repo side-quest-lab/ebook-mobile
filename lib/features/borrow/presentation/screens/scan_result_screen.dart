@@ -93,6 +93,7 @@ class ScanResultScreen extends ConsumerWidget {
                 context,
                 bookId: result.bookId,
                 formatType: result.format,
+                copyId: result.copyId,
               ),
             ),
           ],

@@ -9,6 +9,7 @@ import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
+import 'package:e_book_library/features/borrow/presentation/screens/borrow_confirm_sheet.dart';
 import 'package:e_book_library/features/library/presentation/providers/library_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/app_button.dart';
 import 'package:e_book_library/shared/presentation/widgets/book_carousel.dart';
@@ -259,14 +260,11 @@ class _ActionButtons extends StatelessWidget {
             label: 'Borrow',
             variant: AppButtonVariant.secondary,
             icon: Icons.collections_bookmark_outlined,
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Coming soon'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
-            },
+            onPressed: () => showBorrowConfirmSheet(
+              context,
+              bookId: book.id,
+              formatType: 'digital',
+            ),
           ),
           AppButton(
             label: 'Add to Library',

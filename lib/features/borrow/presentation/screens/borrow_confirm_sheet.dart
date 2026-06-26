@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:e_book_library/core/network/api_error.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_radii.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -12,6 +13,7 @@ void showBorrowConfirmSheet(
   BuildContext context, {
   required String bookId,
   required String formatType,
+  String? copyId,
 }) {
   showModalBottomSheet<void>(
     context: context,
@@ -20,8 +22,11 @@ void showBorrowConfirmSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
-    builder: (BuildContext context) =>
-        _BorrowConfirmSheet(bookId: bookId, formatType: formatType),
+    builder: (BuildContext context) => _BorrowConfirmSheet(
+      bookId: bookId,
+      formatType: formatType,
+      copyId: copyId,
+    ),
   );
 }
 
@@ -29,10 +34,12 @@ class _BorrowConfirmSheet extends ConsumerStatefulWidget {
   const _BorrowConfirmSheet({
     required this.bookId,
     required this.formatType,
+    this.copyId,
   });
 
   final String bookId;
   final String formatType;
+  final String? copyId;
 
   @override
   ConsumerState<_BorrowConfirmSheet> createState() =>
@@ -46,17 +53,47 @@ class _BorrowConfirmSheetState extends ConsumerState<_BorrowConfirmSheet> {
     if (_submitting) return;
     setState(() => _submitting = true);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final NavigatorState navigator = Navigator.of(context);
     try {
       await ref.read(createBorrowProvider)(
         bookId: widget.bookId,
         formatType: widget.formatType,
+        copyId: widget.copyId,
       );
       if (!mounted) return;
-      Navigator.of(context).pop();
+      navigator.pop();
       messenger.showSnackBar(
         const SnackBar(content: Text('Book borrowed successfully')),
       );
-    } catch (e) {
+    } on ApiFailure catch (e) {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      if (e.fieldErrors['formatType'] == 'no digital copies available') {
+        navigator.pop();
+        await showDialog<void>(
+          context: context,
+          builder: (BuildContext dialogContext) {
+            return AlertDialog(
+              title: const Text('No digital copies available'),
+              content: const Text(
+                'This book can only be borrowed as a physical copy. '
+                'Please scan a copy at the library to borrow it.',
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: const Text('OK'),
+                ),
+              ],
+            );
+          },
+        );
+        return;
+      }
+      messenger.showSnackBar(
+        SnackBar(content: Text('Failed to borrow: $e')),
+      );
+    } on Object catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(content: Text('Failed to borrow: $e')),
