@@ -68,11 +68,13 @@ class LibraryApi {
     int? currentPage,
     int? currentChapter,
     double? progressPercent,
+    int? durationSeconds,
   }) {
     final Map<String, dynamic> body = <String, dynamic>{'bookId': bookId};
     if (currentPage != null) body['currentPage'] = currentPage;
     if (currentChapter != null) body['currentChapter'] = currentChapter;
     if (progressPercent != null) body['progressPercent'] = progressPercent;
+    if (durationSeconds != null) body['durationSeconds'] = durationSeconds;
     return _dio.send<void>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.readingProgress,

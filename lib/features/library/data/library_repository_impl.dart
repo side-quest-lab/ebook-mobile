@@ -93,12 +93,14 @@ class LibraryRepositoryImpl implements LibraryRepository {
     int? currentPage,
     int? currentChapter,
     double? progressPercent,
+    int? durationSeconds,
   }) async {
     await _api.upsertReadingProgress(
       bookId: bookId,
       currentPage: currentPage,
       currentChapter: currentChapter,
       progressPercent: progressPercent,
+      durationSeconds: durationSeconds,
     );
     final Box<Map<dynamic, dynamic>> box = HiveInit.continueReading;
     await _cache.delete(box, _continueReadingKey);

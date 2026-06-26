@@ -25,5 +25,6 @@ abstract class LibraryRepository {
     int? currentPage,
     int? currentChapter,
     double? progressPercent,
+    int? durationSeconds,
   });
 }

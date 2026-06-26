@@ -64,18 +64,21 @@ final Provider<Future<void> Function({
   int? currentPage,
   int? currentChapter,
   double? progressPercent,
+  int? durationSeconds,
 })> upsertReadingProgressProvider =
     Provider<Future<void> Function({
       required String bookId,
       int? currentPage,
       int? currentChapter,
       double? progressPercent,
+      int? durationSeconds,
     })>((Ref ref) {
   return ({
     required String bookId,
     int? currentPage,
     int? currentChapter,
     double? progressPercent,
+    int? durationSeconds,
   }) async {
     final LibraryRepository repo = ref.read(libraryRepositoryProvider);
     await repo.upsertReadingProgress(
@@ -83,6 +86,7 @@ final Provider<Future<void> Function({
       currentPage: currentPage,
       currentChapter: currentChapter,
       progressPercent: progressPercent,
+      durationSeconds: durationSeconds,
     );
     ref.invalidate(continueReadingProvider);
   };

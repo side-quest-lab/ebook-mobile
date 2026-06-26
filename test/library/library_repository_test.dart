@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:e_book_library/config/app_config.dart';
 import 'package:e_book_library/config/env.dart';
+import 'package:e_book_library/core/constants/api_constants.dart';
 import 'package:e_book_library/core/network/api_error.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
 import 'package:e_book_library/core/storage/secure_token_store.dart';
@@ -169,6 +170,49 @@ void main() {
               .having((ApiFailure f) => f.code, 'code', 'VALIDATION_ERROR'),
         ),
       );
+    });
+  });
+
+  group('upsertReadingProgress', () {
+    test('POSTs durationSeconds when provided', () async {
+      final List<RequestOptions> calls = <RequestOptions>[];
+      dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+        calls.add(options);
+        return _envelope(<String, dynamic>{});
+      });
+
+      await api.upsertReadingProgress(
+        bookId: 'b-1',
+        currentPage: 12,
+        durationSeconds: 90,
+      );
+
+      expect(calls, hasLength(1));
+      expect(calls.first.method, 'POST');
+      expect(calls.first.path, ApiConstants.readingProgress);
+      expect(calls.first.data, <String, dynamic>{
+        'bookId': 'b-1',
+        'currentPage': 12,
+        'durationSeconds': 90,
+      });
+    });
+
+    test('omits durationSeconds when null', () async {
+      final List<RequestOptions> calls = <RequestOptions>[];
+      dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+        calls.add(options);
+        return _envelope(<String, dynamic>{});
+      });
+
+      await api.upsertReadingProgress(
+        bookId: 'b-1',
+        currentPage: 12,
+      );
+
+      expect(calls.first.data, <String, dynamic>{
+        'bookId': 'b-1',
+        'currentPage': 12,
+      });
     });
   });
 }
