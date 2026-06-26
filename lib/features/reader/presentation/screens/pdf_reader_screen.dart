@@ -10,6 +10,7 @@ import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/features/reader/presentation/providers/reader_providers.dart';
+import 'package:e_book_library/features/reader/presentation/providers/reader_session_provider.dart';
 import 'package:e_book_library/features/library/presentation/providers/library_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/empty_state.dart';
 import 'package:e_book_library/shared/presentation/widgets/progress_bar.dart';
@@ -24,14 +25,28 @@ class PdfReaderScreen extends ConsumerStatefulWidget {
 }
 
 class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
+  static const Duration _sessionFlushDelay = Duration(seconds: 5);
+
   int _currentPage = 0;
   int _totalPages = 0;
   Timer? _saveDebounce;
+  Timer? _sessionFlushDebounce;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(readingSessionProvider.notifier).start(widget.bookId);
+    });
+  }
 
   @override
   void dispose() {
     _saveDebounce?.cancel();
+    _sessionFlushDebounce?.cancel();
     _saveFinalProgress();
+    ref.read(readingSessionProvider.notifier).pause();
     super.dispose();
   }
 
@@ -39,6 +54,13 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
     _saveDebounce?.cancel();
     _saveDebounce = Timer(const Duration(seconds: 2), () {
       _persistProgress(page, total);
+    });
+  }
+
+  void _debounceFlushSession() {
+    _sessionFlushDebounce?.cancel();
+    _sessionFlushDebounce = Timer(_sessionFlushDelay, () {
+      ref.read(readingSessionProvider.notifier).flushNow();
     });
   }
 
@@ -55,6 +77,7 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
       int? currentPage,
       int? currentChapter,
       double? progressPercent,
+      int? durationSeconds,
     }) save = ref.read(upsertReadingProgressProvider);
     unawaited(
       save(
@@ -121,6 +144,7 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
                       _currentPage = page;
                     });
                     _debounceSave(page, total ?? 0);
+                    _debounceFlushSession();
                   },
                 ),
               ),
