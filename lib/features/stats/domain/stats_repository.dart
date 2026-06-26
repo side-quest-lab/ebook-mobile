@@ -18,4 +18,13 @@ abstract class StatsRepository {
     required String periodStart,
     required String periodEnd,
   });
+  Future<ReadingGoal> patchGoal(
+    String id, {
+    String? type,
+    int? targetValue,
+    String? periodStart,
+    String? periodEnd,
+    bool? isActive,
+  });
+  Future<void> deleteGoal(String id);
 }

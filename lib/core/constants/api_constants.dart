@@ -38,6 +38,7 @@ class ApiConstants {
   static const String readingStats = '/api/users/stats';
   static const String achievements = '/api/users/achievements';
   static const String goals = '/api/users/goals';
+  static String goalById(String id) => '/api/users/goals/$id';
 
   static const String borrows = '/api/borrows';
   static String borrowById(String id) => '/api/borrows/$id';

@@ -95,4 +95,35 @@ class StatsApi {
           ReadingGoal.fromJson((raw as Map).cast<String, dynamic>()),
     );
   }
+
+  Future<ApiEnvelope<ReadingGoal>> patchGoal(
+    String id, {
+    String? type,
+    int? targetValue,
+    String? periodStart,
+    String? periodEnd,
+    bool? isActive,
+  }) {
+    final Map<String, dynamic> body = <String, dynamic>{};
+    if (type != null) body['type'] = type;
+    if (targetValue != null) body['targetValue'] = targetValue;
+    if (periodStart != null) body['periodStart'] = periodStart;
+    if (periodEnd != null) body['periodEnd'] = periodEnd;
+    if (isActive != null) body['isActive'] = isActive;
+    return _dio.send<ReadingGoal>(
+      () => _dio.raw.patch<dynamic>(
+        ApiConstants.goalById(id),
+        data: body,
+      ),
+      parseData: (dynamic raw) =>
+          ReadingGoal.fromJson((raw as Map).cast<String, dynamic>()),
+    );
+  }
+
+  Future<ApiEnvelope<void>> deleteGoal(String id) {
+    return _dio.send<void>(
+      () => _dio.raw.delete<dynamic>(ApiConstants.goalById(id)),
+      parseData: (_) {},
+    );
+  }
 }
