@@ -157,6 +157,33 @@ class StatsRepositoryImpl implements StatsRepository {
     return envelope.data!;
   }
 
+  @override
+  Future<ReadingGoal> patchGoal(
+    String id, {
+    String? type,
+    int? targetValue,
+    String? periodStart,
+    String? periodEnd,
+    bool? isActive,
+  }) async {
+    final ApiEnvelope<ReadingGoal> envelope = await _api.patchGoal(
+      id,
+      type: type,
+      targetValue: targetValue,
+      periodStart: periodStart,
+      periodEnd: periodEnd,
+      isActive: isActive,
+    );
+    await _invalidateGoalsCache();
+    return envelope.data!;
+  }
+
+  @override
+  Future<void> deleteGoal(String id) async {
+    await _api.deleteGoal(id);
+    await _invalidateGoalsCache();
+  }
+
   Future<void> _invalidateStatsCache() async {
     final Box<Map<dynamic, dynamic>> box = HiveInit.stats;
     await Future.wait<void>(

@@ -94,3 +94,50 @@ final Provider<Future<ReadingGoal> Function({
     return goal;
   };
 });
+
+final Provider<Future<ReadingGoal> Function(
+  String, {
+  String? type,
+  int? targetValue,
+  String? periodStart,
+  String? periodEnd,
+  bool? isActive,
+})> patchGoalProvider = Provider<
+    Future<ReadingGoal> Function(
+      String, {
+      String? type,
+      int? targetValue,
+      String? periodStart,
+      String? periodEnd,
+      bool? isActive,
+    })>((Ref ref) {
+  return (
+    String id, {
+    String? type,
+    int? targetValue,
+    String? periodStart,
+    String? periodEnd,
+    bool? isActive,
+  }) async {
+    final StatsRepository repo = ref.read(statsRepositoryProvider);
+    final ReadingGoal goal = await repo.patchGoal(
+      id,
+      type: type,
+      targetValue: targetValue,
+      periodStart: periodStart,
+      periodEnd: periodEnd,
+      isActive: isActive,
+    );
+    ref.invalidate(goalsProvider);
+    return goal;
+  };
+});
+
+final Provider<Future<void> Function(String)> deleteGoalProvider =
+    Provider<Future<void> Function(String)>((Ref ref) {
+  return (String id) async {
+    final StatsRepository repo = ref.read(statsRepositoryProvider);
+    await repo.deleteGoal(id);
+    ref.invalidate(goalsProvider);
+  };
+});
