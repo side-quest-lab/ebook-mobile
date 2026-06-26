@@ -7,6 +7,7 @@ import 'package:e_book_library/features/borrow/domain/entities/borrow.dart';
 import 'package:e_book_library/features/borrow/domain/entities/borrow_limits.dart';
 import 'package:e_book_library/features/borrow/domain/entities/scan_result.dart';
 import 'package:e_book_library/features/borrow/domain/scan_repository.dart';
+import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 import 'package:e_book_library/shared/data/api/api_providers.dart';
 import 'package:e_book_library/shared/data/cache/cache_service.dart';
 
@@ -49,23 +50,28 @@ final borrowHistoryProvider =
 final Provider<Future<Borrow> Function({
   required String bookId,
   required String formatType,
+  String? copyId,
 })> createBorrowProvider = Provider<
     Future<Borrow> Function({
       required String bookId,
       required String formatType,
+      String? copyId,
     })>((Ref ref) {
   return ({
     required String bookId,
     required String formatType,
+    String? copyId,
   }) async {
     final BorrowRepository repo = ref.read(borrowRepositoryProvider);
     final Borrow borrow = await repo.createBorrow(
       bookId: bookId,
       formatType: formatType,
+      copyId: copyId,
     );
     ref.invalidate(activeBorrowsProvider);
     ref.invalidate(borrowLimitsProvider);
     ref.invalidate(borrowHistoryProvider(null));
+    ref.invalidate(bookDetailProvider(bookId));
     return borrow;
   };
 });
