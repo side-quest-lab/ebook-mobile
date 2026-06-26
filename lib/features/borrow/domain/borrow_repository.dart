@@ -17,6 +17,7 @@ abstract class BorrowRepository {
   Future<Borrow> createBorrow({
     required String bookId,
     required String formatType,
+    String? copyId,
   });
 
   Future<Borrow> returnBorrow(String id);

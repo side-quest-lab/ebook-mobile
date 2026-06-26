@@ -70,14 +70,17 @@ class BorrowApi {
   Future<ApiEnvelope<Borrow>> createBorrow({
     required String bookId,
     required String formatType,
+    String? copyId,
   }) {
+    final Map<String, dynamic> body = <String, dynamic>{
+      'bookId': bookId,
+      'formatType': formatType,
+    };
+    if (copyId != null && copyId.isNotEmpty) body['copyId'] = copyId;
     return _dio.send<Borrow>(
       () => _dio.raw.post<dynamic>(
         ApiConstants.borrows,
-        data: <String, dynamic>{
-          'bookId': bookId,
-          'formatType': formatType,
-        },
+        data: body,
       ),
       parseData: (dynamic raw) =>
           Borrow.fromJson((raw as Map).cast<String, dynamic>()),

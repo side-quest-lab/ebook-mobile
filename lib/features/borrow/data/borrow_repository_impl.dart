@@ -133,10 +133,12 @@ class BorrowRepositoryImpl implements BorrowRepository {
   Future<Borrow> createBorrow({
     required String bookId,
     required String formatType,
+    String? copyId,
   }) async {
     final ApiEnvelope<Borrow> envelope = await _api.createBorrow(
       bookId: bookId,
       formatType: formatType,
+      copyId: copyId,
     );
     await _invalidateActiveCaches();
     return envelope.data!;
