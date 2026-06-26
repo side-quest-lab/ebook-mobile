@@ -1,14 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/core/router/app_routes.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
 import 'package:e_book_library/features/books/domain/entities/banner.dart' as banner_entity;
+import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/presentation/providers/books_providers.dart';
 import 'package:e_book_library/features/notifications/presentation/providers/notifications_providers.dart';
@@ -25,46 +29,74 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bannersAsync = ref.watch(bannersProvider);
     final categoriesAsync = ref.watch(categoriesProvider);
-    final featuredAsync = ref.watch(featuredBooksProvider);
-    final trendingAsync = ref.watch(trendingBooksProvider);
+    final featuredAsync = ref.watch(featuredPagedBooksProvider);
+    final trendingAsync = ref.watch(trendingPagedBooksProvider);
 
     return Scaffold(
       backgroundColor: AppColors.canvas,
-      body: CustomScrollView(
-        slivers: <Widget>[
-          SliverAppBar(
-            pinned: true,
-            floating: true,
-            elevation: 0,
-            backgroundColor: AppColors.canvas,
-            title: const Text('Explore', style: AppTypography.displaySm),
-            actions: <Widget>[
-              const _NotificationsBell(),
-              IconButton(
-                icon: const Icon(Icons.search, color: AppColors.ink),
-                onPressed: () => context.push(AppRoutes.search),
-              ),
-            ],
-          ),
-          ..._buildBannerSlivers(bannersAsync, context),
-          ..._buildCategorySlivers(categoriesAsync, context)
-              .animate(delay: 100.ms)
-              .fadeIn(duration: 400.ms)
-              .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
-          ..._buildFeaturedSlivers(featuredAsync, context)
-              .animate(delay: 200.ms)
-              .fadeIn(duration: 400.ms)
-              .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
-          ..._buildTrendingSlivers(trendingAsync, context)
-              .animate(delay: 300.ms)
-              .fadeIn(duration: 400.ms)
-              .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
-          const SliverToBoxAdapter(
-            child: SizedBox(height: AppSpacing.xl),
-          ),
-        ],
+      body: NotificationListener<ScrollNotification>(
+        onNotification: (ScrollNotification notification) {
+          if (notification.metrics.pixels >
+              notification.metrics.maxScrollExtent - 400) {
+            _maybeLoadMore(ref, featuredAsync, trendingAsync);
+          }
+          return false;
+        },
+        child: CustomScrollView(
+          slivers: <Widget>[
+            SliverAppBar(
+              pinned: true,
+              floating: true,
+              elevation: 0,
+              backgroundColor: AppColors.canvas,
+              title: const Text('Explore', style: AppTypography.displaySm),
+              actions: <Widget>[
+                const _NotificationsBell(),
+                IconButton(
+                  icon: const Icon(Icons.search, color: AppColors.ink),
+                  onPressed: () => context.push(AppRoutes.search),
+                ),
+              ],
+            ),
+            ..._buildBannerSlivers(bannersAsync, context),
+            ..._buildCategorySlivers(categoriesAsync, context)
+                .animate(delay: 100.ms)
+                .fadeIn(duration: 400.ms)
+                .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
+            ..._buildFeaturedSlivers(featuredAsync, context)
+                .animate(delay: 200.ms)
+                .fadeIn(duration: 400.ms)
+                .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
+            ..._buildTrendingSlivers(trendingAsync, context)
+                .animate(delay: 300.ms)
+                .fadeIn(duration: 400.ms)
+                .slideY(begin: 0.1, end: 0, curve: Curves.easeOut),
+            const SliverToBoxAdapter(
+              child: SizedBox(height: AppSpacing.xl),
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  void _maybeLoadMore(
+    WidgetRef ref,
+    AsyncValue<Paged<BookListItem>> featured,
+    AsyncValue<Paged<BookListItem>> trending,
+  ) {
+    final FeaturedBooksNotifier featuredN = ref.read(
+      featuredPagedBooksProvider.notifier,
+    );
+    final TrendingBooksNotifier trendingN = ref.read(
+      trendingPagedBooksProvider.notifier,
+    );
+    if (featured.value?.hasMore ?? false) {
+      unawaited(featuredN.loadMore());
+    }
+    if (trending.value?.hasMore ?? false) {
+      unawaited(trendingN.loadMore());
+    }
   }
 
   List<Widget> _buildBannerSlivers(
@@ -164,16 +196,17 @@ class HomeScreen extends ConsumerWidget {
   }
 
   List<Widget> _buildFeaturedSlivers(
-    AsyncValue featuredAsync,
+    AsyncValue<Paged<BookListItem>> featuredAsync,
     BuildContext context,
   ) {
     return featuredAsync.when(
-      data: (books) => <Widget>[
+      data: (Paged<BookListItem> paged) => <Widget>[
         SliverToBoxAdapter(
           child: BookCarousel(
             title: 'Featured Books',
-            books: books,
-            onBookTap: (book) => context.push(AppRoutes.bookDetail(book.id)),
+            books: paged.items,
+            onBookTap: (BookListItem book) =>
+                context.push(AppRoutes.bookDetail(book.id)),
             onSeeAll: () => context.push(AppRoutes.seeAll('featured')),
           ),
         ),
@@ -207,16 +240,17 @@ class HomeScreen extends ConsumerWidget {
   }
 
   List<Widget> _buildTrendingSlivers(
-    AsyncValue trendingAsync,
+    AsyncValue<Paged<BookListItem>> trendingAsync,
     BuildContext context,
   ) {
     return trendingAsync.when(
-      data: (books) => <Widget>[
+      data: (Paged<BookListItem> paged) => <Widget>[
         SliverToBoxAdapter(
           child: BookCarousel(
             title: 'Trending',
-            books: books,
-            onBookTap: (book) => context.push(AppRoutes.bookDetail(book.id)),
+            books: paged.items,
+            onBookTap: (BookListItem book) =>
+                context.push(AppRoutes.bookDetail(book.id)),
             onSeeAll: () => context.push(AppRoutes.seeAll('trending')),
           ),
         ),

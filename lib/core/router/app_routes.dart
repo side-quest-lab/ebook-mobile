@@ -32,6 +32,7 @@ class AppRoutes {
 
   static const String editProfile = '/profile/edit';
   static const String favoriteGenres = '/profile/genres';
+  static const String notificationPreferences = '/profile/notifications';
   static const String continueReading = '/library/continue';
   static const String borrowHistory = '/borrow/history';
   static const String borrowLimits = '/borrow/limits';

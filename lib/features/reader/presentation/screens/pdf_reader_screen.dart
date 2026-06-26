@@ -9,6 +9,7 @@ import 'package:e_book_library/core/router/app_routes.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/features/library/domain/entities/reading_status.dart';
 import 'package:e_book_library/features/reader/presentation/providers/reader_providers.dart';
 import 'package:e_book_library/features/reader/presentation/providers/reader_session_provider.dart';
 import 'package:e_book_library/features/library/presentation/providers/library_providers.dart';
@@ -29,6 +30,7 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
 
   int _currentPage = 0;
   int _totalPages = 0;
+  bool _finished = false;
   Timer? _saveDebounce;
   Timer? _sessionFlushDebounce;
 
@@ -78,6 +80,7 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
       int? currentChapter,
       double? progressPercent,
       int? durationSeconds,
+      String? status,
     }) save = ref.read(upsertReadingProgressProvider);
     unawaited(
       save(
@@ -86,6 +89,30 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
         progressPercent: percent,
       ),
     );
+  }
+
+  Future<void> _markFinished() async {
+    if (_finished || _totalPages <= 0) return;
+    setState(() => _finished = true);
+    final Future<void> Function({
+      required String bookId,
+      int? currentPage,
+      int? currentChapter,
+      double? progressPercent,
+      int? durationSeconds,
+      String? status,
+    }) save = ref.read(upsertReadingProgressProvider);
+    try {
+      await save(
+        bookId: widget.bookId,
+        currentPage: _totalPages,
+        progressPercent: 1.0,
+        status: ReadingStatus.finished.wire,
+      );
+    } on Object {
+      if (mounted) setState(() => _finished = false);
+      rethrow;
+    }
   }
 
   @override
@@ -145,12 +172,20 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
                     });
                     _debounceSave(page, total ?? 0);
                     _debounceFlushSession();
+                    if (!_finished &&
+                        total != null &&
+                        total > 0 &&
+                        page >= total - 1) {
+                      unawaited(_markFinished());
+                    }
                   },
                 ),
               ),
               _BottomBar(
                 currentPage: _currentPage,
                 totalPages: _totalPages,
+                finished: _finished,
+                onMarkFinished: _markFinished,
               ),
             ],
           );
@@ -161,10 +196,17 @@ class _PdfReaderScreenState extends ConsumerState<PdfReaderScreen> {
 }
 
 class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.currentPage, required this.totalPages});
+  const _BottomBar({
+    required this.currentPage,
+    required this.totalPages,
+    required this.finished,
+    required this.onMarkFinished,
+  });
 
   final int currentPage;
   final int totalPages;
+  final bool finished;
+  final Future<void> Function() onMarkFinished;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +247,28 @@ class _BottomBar extends StatelessWidget {
                   style: AppTypography.bodySm.copyWith(color: AppColors.muted),
                 ),
               ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                key: const ValueKey<String>('mark-finished-button'),
+                onPressed: (finished || totalPages <= 0)
+                    ? null
+                    : () => onMarkFinished(),
+                icon: Icon(
+                  finished ? Icons.check_circle : Icons.flag_outlined,
+                  size: 18,
+                  color: finished ? AppColors.success : AppColors.primary,
+                ),
+                label: Text(
+                  finished ? 'Marked finished' : 'Mark as finished',
+                  style: AppTypography.bodySm.copyWith(
+                    color: finished ? AppColors.success : AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
             ),
           ],
         ),

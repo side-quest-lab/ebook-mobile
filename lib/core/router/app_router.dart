@@ -27,6 +27,7 @@ import '../../features/library/presentation/screens/library_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/favorite_genres_screen.dart';
+import '../../features/profile/presentation/screens/notification_preferences_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/reader/presentation/screens/audio_player_screen.dart';
 import '../../features/reader/presentation/screens/pdf_reader_screen.dart';
@@ -150,6 +151,10 @@ class AppRouter {
         GoRoute(
           path: AppRoutes.favoriteGenres,
           builder: (_, _) => const FavoriteGenresScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.notificationPreferences,
+          builder: (_, _) => const NotificationPreferencesScreen(),
         ),
         GoRoute(
           path: AppRoutes.continueReading,

@@ -318,27 +318,32 @@ class _AddToLibrarySheetState extends ConsumerState<_AddToLibrarySheet> {
     setState(() => _submitting = true);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    final addToLibrary = ref.read(addToLibraryProvider);
-    final List<String> failed = <String>[];
-    for (final String shelfType in _selected) {
-      try {
-        await addToLibrary(
-          bookId: widget.bookId,
-          shelfType: shelfType,
-        );
-      } on Object {
-        failed.add(shelfType);
-      }
+    final setShelves = ref.read(setShelvesProvider);
+    try {
+      await setShelves(
+        bookId: widget.bookId,
+        shelves: _selected,
+      );
+      if (!mounted) return;
+      navigator.pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Added to ${_selected.length} shelf${_selected.length == 1 ? '' : 's'}',
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Failed to update shelves: $e'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
     }
-    if (!mounted) return;
-    setState(() => _submitting = false);
-    navigator.pop();
-    final String msg = failed.isEmpty
-        ? 'Added to ${_selected.length} shelf${_selected.length == 1 ? '' : 's'}'
-        : 'Failed to add to ${failed.length} shelf${failed.length == 1 ? '' : 's'}';
-    messenger.showSnackBar(
-      SnackBar(content: Text(msg), duration: const Duration(seconds: 2)),
-    );
   }
 
   @override
