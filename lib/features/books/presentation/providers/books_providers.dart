@@ -35,8 +35,10 @@ final Provider<BooksRepository> booksRepositoryProvider =
 });
 
 final FutureProvider<List<Category>> categoriesProvider =
-    FutureProvider<List<Category>>((Ref ref) {
-  return ref.watch(booksRepositoryProvider).categories();
+    FutureProvider<List<Category>>((Ref ref) async {
+  final Paged<Category> paged =
+      await ref.watch(booksRepositoryProvider).categories();
+  return paged.items;
 });
 
 final FutureProvider<List<Banner>> bannersProvider =

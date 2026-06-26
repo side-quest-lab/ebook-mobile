@@ -38,7 +38,7 @@ abstract class BooksRepository {
 
   Future<Review> createReview(String bookId, {required int rating, String? content});
 
-  Future<List<Category>> categories();
+  Future<Paged<Category>> categories({int offset = 0, int limit = 20});
 
   Future<List<Banner>> banners();
 }

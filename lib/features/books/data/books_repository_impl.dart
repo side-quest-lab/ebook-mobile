@@ -315,10 +315,12 @@ class BooksRepositoryImpl implements BooksRepository {
       (ApiEnvelope<Review> envelope) => envelope.data!,
     );
   }
-
-  @override
-  Future<List<Category>> categories() async {
-    const String key = 'cache:categories:all';
+@override
+  Future<Paged<Category>> categories({
+    int offset = 0,
+    int limit = 20,
+  }) async {
+    final String key = 'cache:categories:all:$offset:$limit';
     final Box<Map<dynamic, dynamic>> box = HiveInit.categories;
 
     final Map<String, dynamic>? cached = _cache.readMap(box, key);
@@ -327,23 +329,25 @@ class BooksRepositoryImpl implements BooksRepository {
         saved != null && DateTime.now().difference(saved) < AppConstants.listCacheTtl;
 
     if (cached != null && fresh) {
-      _backgroundRefreshCategories(key, box);
-      return _parseCategoryListFromCache(cached);
+      _backgroundRefreshCategories(key, box, offset, limit);
+      return _parseCategoryPagedFromCache(cached, offset, limit);
     }
 
     try {
-      final ApiEnvelope<List<Category>> envelope = await _categoriesApi.getAll();
-      final List<Category> items = envelope.data ?? <Category>[];
+      final ApiEnvelope<Paged<Category>> envelope =
+          await _categoriesApi.getAll(offset: offset, limit: limit);
+      final Paged<Category> paged = envelope.data ??
+          Paged<Category>(items: <Category>[], total: 0, limit: limit, offset: offset);
       await _cache.writeMap(
         box,
         key,
         <String, dynamic>{
-          'items': items.map((Category e) => e.toJson()).toList(),
+          'items': paged.items.map((Category e) => e.toJson()).toList(),
         },
       );
-      return items;
+      return paged;
     } on Object {
-      if (cached != null) return _parseCategoryListFromCache(cached);
+      if (cached != null) return _parseCategoryPagedFromCache(cached, offset, limit);
       rethrow;
     }
   }
@@ -411,14 +415,24 @@ class BooksRepositoryImpl implements BooksRepository {
   void _backgroundRefreshCategories(
     String key,
     Box<Map<dynamic, dynamic>> box,
+    int offset,
+    int limit,
   ) {
-    _categoriesApi.getAll().then((ApiEnvelope<List<Category>> envelope) {
-      final List<Category> items = envelope.data ?? <Category>[];
+    _categoriesApi
+        .getAll(offset: offset, limit: limit)
+        .then((ApiEnvelope<Paged<Category>> envelope) {
+      final Paged<Category> paged = envelope.data ??
+          Paged<Category>(
+            items: <Category>[],
+            total: 0,
+            limit: limit,
+            offset: offset,
+          );
       _cache.writeMap(
         box,
         key,
         <String, dynamic>{
-          'items': items.map((Category e) => e.toJson()).toList(),
+          'items': paged.items.map((Category e) => e.toJson()).toList(),
         },
       );
     }).ignore();
@@ -474,6 +488,20 @@ class BooksRepositoryImpl implements BooksRepository {
           .toList();
     }
     return <Category>[];
+  }
+
+  Paged<Category> _parseCategoryPagedFromCache(
+    Map<String, dynamic> cached,
+    int offset,
+    int limit,
+  ) {
+    final List<Category> items = _parseCategoryListFromCache(cached);
+    return Paged<Category>(
+      items: items,
+      total: items.length,
+      limit: limit,
+      offset: offset,
+    );
   }
 
   List<Banner> _parseBannerListFromCache(Map<String, dynamic> cached) {
