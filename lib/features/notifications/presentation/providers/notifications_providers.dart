@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/notifications/data/notifications_repository_impl.dart';
 import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
 import 'package:e_book_library/features/notifications/domain/notifications_repository.dart';
@@ -18,12 +19,14 @@ final Provider<NotificationsRepository> notificationsRepositoryProvider =
   );
 });
 
+const int _notificationsPageSize = 20;
+
 final notificationsProvider =
-    FutureProvider.family<List<Notification>, bool>(
+    FutureProvider.family<Paged<Notification>, bool>(
   (Ref ref, bool unread) {
     return ref
         .watch(notificationsRepositoryProvider)
-        .list(unread: unread, offset: 0, limit: 50);
+        .list(unread: unread, offset: 0, limit: _notificationsPageSize);
   },
 );
 

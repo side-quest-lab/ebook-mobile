@@ -1,8 +1,9 @@
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
 import 'package:e_book_library/features/notifications/domain/entities/unread_count.dart';
 
 abstract class NotificationsRepository {
-  Future<List<Notification>> list({
+  Future<Paged<Notification>> list({
     bool unread,
     int offset,
     int limit,

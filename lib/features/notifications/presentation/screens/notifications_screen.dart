@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/core/router/app_routes.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
@@ -94,7 +95,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final AsyncValue<List<Notification>> asyncNotifications =
+    final AsyncValue<Paged<Notification>> asyncNotifications =
         ref.watch(notificationsProvider(_unreadOnly));
     final AsyncValue<int> unreadCount = ref.watch(unreadCountProvider);
     final int unread = unreadCount.maybeWhen(
@@ -209,28 +210,50 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 message: error.toString(),
                 onRetry: () => ref.invalidate(notificationsProvider),
               ),
-              data: (List<Notification> items) {
-                if (items.isEmpty) {
+              data: (Paged<Notification> paged) {
+                if (paged.items.isEmpty) {
                   return const EmptyState(
                     icon: Icons.notifications_off,
                     title: 'No notifications',
                     message: "You're all caught up!",
                   );
                 }
-                return ListView.builder(
-                  padding: EdgeInsets.zero,
-                  itemCount: items.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final Notification notification = items[index];
-                    return _NotificationTile(
-                      key: ValueKey<String>(notification.id),
-                      notification: notification,
-                      icon: _iconForType(notification.type),
-                      iconColor: _colorForType(notification.type),
-                      onTap: () => _onTap(notification),
-                      onDelete: () => _onDelete(notification),
-                    );
-                  },
+                return Column(
+                  children: <Widget>[
+                    if (paged.total > 0)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.xs,
+                        ),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            'Showing ${paged.items.length} of ${paged.total}',
+                            style: AppTypography.caption.copyWith(
+                              color: AppColors.muted,
+                            ),
+                          ),
+                        ),
+                      ),
+                    Expanded(
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: paged.items.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          final Notification notification = paged.items[index];
+                          return _NotificationTile(
+                            key: ValueKey<String>(notification.id),
+                            notification: notification,
+                            icon: _iconForType(notification.type),
+                            iconColor: _colorForType(notification.type),
+                            onTap: () => _onTap(notification),
+                            onDelete: () => _onDelete(notification),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

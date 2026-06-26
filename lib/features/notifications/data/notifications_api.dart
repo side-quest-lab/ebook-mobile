@@ -1,6 +1,7 @@
 import 'package:e_book_library/core/constants/api_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/notifications/domain/entities/notification.dart';
 import 'package:e_book_library/features/notifications/domain/entities/unread_count.dart';
 
@@ -9,7 +10,7 @@ class NotificationsApi {
 
   final DioClient _dio;
 
-  Future<ApiEnvelope<List<Notification>>> list({
+  Future<ApiEnvelope<Paged<Notification>>> list({
     bool unread = false,
     int offset = 0,
     int limit = 20,
@@ -19,19 +20,25 @@ class NotificationsApi {
       'offset': offset,
       'limit': limit,
     };
-    return _dio.send<List<Notification>>(
+    return _dio.send<Paged<Notification>>(
       () => _dio.raw.get<dynamic>(
         ApiConstants.notifications,
         queryParameters: params,
       ),
       parseData: (dynamic raw) {
-        if (raw is List) {
-          return raw
-              .map((dynamic e) =>
-                  Notification.fromJson((e as Map).cast<String, dynamic>()))
-              .toList();
-        }
-        return <Notification>[];
+        final List<Notification> items = raw is List
+            ? raw
+                .map((dynamic e) => Notification.fromJson(
+                      (e as Map).cast<String, dynamic>(),
+                    ))
+                .toList()
+            : <Notification>[];
+        return Paged<Notification>(
+          items: items,
+          total: items.length,
+          limit: limit,
+          offset: offset,
+        );
       },
     );
   }
