@@ -15,6 +15,7 @@ Future<void> Function({
   int? currentChapter,
   double? progressPercent,
   int? durationSeconds,
+  String? status,
 }) _capturingUpsert(List<RequestOptions> calls) {
   return ({
     required String bookId,
@@ -22,18 +23,19 @@ Future<void> Function({
     int? currentChapter,
     double? progressPercent,
     int? durationSeconds,
+    String? status,
   }) async {
+    final Map<String, dynamic> body = <String, dynamic>{'bookId': bookId};
+    if (currentPage != null) body['currentPage'] = currentPage;
+    if (currentChapter != null) body['currentChapter'] = currentChapter;
+    if (progressPercent != null) body['progressPercent'] = progressPercent;
+    if (durationSeconds != null) body['durationSeconds'] = durationSeconds;
+    if (status != null) body['status'] = status;
     calls.add(
       RequestOptions(
         path: ApiConstants.readingProgress,
         method: 'POST',
-        data: <String, dynamic>{
-          'bookId': bookId,
-          'currentPage': ?currentPage,
-          'currentChapter': ?currentChapter,
-          'progressPercent': ?progressPercent,
-          'durationSeconds': ?durationSeconds,
-        },
+        data: body,
       ),
     );
   };
