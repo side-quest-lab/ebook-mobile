@@ -92,13 +92,60 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
   }
 }
 
-class _GoalCard extends StatelessWidget {
+class _GoalCard extends ConsumerWidget {
   const _GoalCard({required this.goal});
 
   final ReadingGoal goal;
 
+  Future<void> _confirmAndDelete(BuildContext context, WidgetRef ref) async {
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text('Delete goal?'),
+          content: Text(
+            'This will permanently delete your ${goal.type} goal. This action '
+            'cannot be undone.',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(
+                'Delete',
+                style: AppTypography.button.copyWith(color: AppColors.error),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(deleteGoalProvider)(goal.id);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Goal deleted'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } on Object catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Failed to delete goal: $e'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -113,8 +160,42 @@ class _GoalCard extends StatelessWidget {
               Expanded(
                 child: Text(goal.type, style: AppTypography.titleMd),
               ),
-              if (goal.isActive)
-                const BadgePill(label: 'Active', variant: BadgeVariant.success),
+              if (goal.isActive) ...<Widget>[
+                const BadgePill(
+                  label: 'Active',
+                  variant: BadgeVariant.success,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+              ],
+              PopupMenuButton<_GoalAction>(
+                key: ValueKey<String>('goal-menu-${goal.id}'),
+                tooltip: 'Goal actions',
+                icon: const Icon(
+                  Icons.more_vert,
+                  color: AppColors.muted,
+                  size: 20,
+                ),
+                onSelected: (_GoalAction action) {
+                  switch (action) {
+                    case _GoalAction.edit:
+                      showCreateGoalSheet(context, existing: goal);
+                    case _GoalAction.delete:
+                      _confirmAndDelete(context, ref);
+                  }
+                },
+                itemBuilder: (BuildContext _) => const <PopupMenuEntry<_GoalAction>>[
+                  PopupMenuItem<_GoalAction>(
+                    key: ValueKey<String>('goal-menu-edit'),
+                    value: _GoalAction.edit,
+                    child: Text('Edit'),
+                  ),
+                  PopupMenuItem<_GoalAction>(
+                    key: ValueKey<String>('goal-menu-delete'),
+                    value: _GoalAction.delete,
+                    child: Text('Delete'),
+                  ),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -140,3 +221,5 @@ class _GoalCard extends StatelessWidget {
     );
   }
 }
+
+enum _GoalAction { edit, delete }

@@ -5,12 +5,13 @@ import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_radii.dart';
 import 'package:e_book_library/core/theme/app_spacing.dart';
 import 'package:e_book_library/core/theme/app_typography.dart';
+import 'package:e_book_library/features/stats/domain/entities/reading_goal.dart';
 import 'package:e_book_library/features/stats/presentation/providers/stats_providers.dart';
 import 'package:e_book_library/shared/presentation/widgets/app_button.dart';
 import 'package:e_book_library/shared/presentation/widgets/app_text_field.dart';
 import 'package:e_book_library/shared/presentation/widgets/category_chip.dart';
 
-void showCreateGoalSheet(BuildContext context) {
+void showCreateGoalSheet(BuildContext context, {ReadingGoal? existing}) {
   showModalBottomSheet<void>(
     context: context,
     backgroundColor: AppColors.canvas,
@@ -18,12 +19,14 @@ void showCreateGoalSheet(BuildContext context) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
-    builder: (BuildContext context) => const _CreateGoalSheet(),
+    builder: (BuildContext context) => _CreateGoalSheet(existing: existing),
   );
 }
 
 class _CreateGoalSheet extends ConsumerStatefulWidget {
-  const _CreateGoalSheet();
+  const _CreateGoalSheet({this.existing});
+
+  final ReadingGoal? existing;
 
   @override
   ConsumerState<_CreateGoalSheet> createState() => _CreateGoalSheetState();
@@ -36,16 +39,35 @@ class _CreateGoalSheetState extends ConsumerState<_CreateGoalSheet> {
     _GoalType('BOOKS', 'Books'),
   ];
 
-  String _selectedType = 'PAGES';
-  final TextEditingController _targetController = TextEditingController();
+  late String _selectedType;
+  late final TextEditingController _targetController;
   DateTime? _startDate;
   DateTime? _endDate;
   bool _submitting = false;
+
+  bool get _isEdit => widget.existing != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final ReadingGoal? existing = widget.existing;
+    _selectedType = existing?.type ?? 'PAGES';
+    _targetController = TextEditingController(
+      text: existing == null ? '' : existing.targetValue.toString(),
+    );
+    _startDate = _parseDate(existing?.periodStart);
+    _endDate = _parseDate(existing?.periodEnd);
+  }
 
   @override
   void dispose() {
     _targetController.dispose();
     super.dispose();
+  }
+
+  static DateTime? _parseDate(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    return DateTime.tryParse(raw);
   }
 
   String _formatDate(DateTime date) {
@@ -99,17 +121,29 @@ class _CreateGoalSheetState extends ConsumerState<_CreateGoalSheet> {
     final NavigatorState navigator = Navigator.of(context);
     try {
       final int target = int.parse(_targetController.text.trim());
-      await ref.read(createOrUpdateGoalProvider)(
-        type: _selectedType,
-        targetValue: target,
-        periodStart: _formatDate(_startDate!),
-        periodEnd: _formatDate(_endDate!),
-      );
+      final String periodStart = _formatDate(_startDate!);
+      final String periodEnd = _formatDate(_endDate!);
+      if (_isEdit) {
+        await ref.read(patchGoalProvider)(
+          widget.existing!.id,
+          type: _selectedType,
+          targetValue: target,
+          periodStart: periodStart,
+          periodEnd: periodEnd,
+        );
+      } else {
+        await ref.read(createOrUpdateGoalProvider)(
+          type: _selectedType,
+          targetValue: target,
+          periodStart: periodStart,
+          periodEnd: periodEnd,
+        );
+      }
       if (!mounted) return;
       navigator.pop();
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Goal created'),
+        SnackBar(
+          content: Text(_isEdit ? 'Goal updated' : 'Goal created'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -117,7 +151,9 @@ class _CreateGoalSheetState extends ConsumerState<_CreateGoalSheet> {
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Failed to create goal: $e'),
+          content: Text(
+            _isEdit ? 'Failed to update goal: $e' : 'Failed to create goal: $e',
+          ),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -154,7 +190,10 @@ class _CreateGoalSheetState extends ConsumerState<_CreateGoalSheet> {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              const Text('Create Reading Goal', style: AppTypography.titleMd),
+              Text(
+                _isEdit ? 'Edit Reading Goal' : 'Create Reading Goal',
+                style: AppTypography.titleMd,
+              ),
               const SizedBox(height: AppSpacing.md),
               Wrap(
                 spacing: AppSpacing.xs,
@@ -210,7 +249,7 @@ class _CreateGoalSheetState extends ConsumerState<_CreateGoalSheet> {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: AppButton(
-                      label: 'Create',
+                      label: _isEdit ? 'Save' : 'Create',
                       variant: AppButtonVariant.primary,
                       expand: true,
                       onPressed: _canSubmit ? _submit : null,
