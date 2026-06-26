@@ -1,3 +1,4 @@
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/borrow/domain/entities/borrow.dart';
 import 'package:e_book_library/features/borrow/domain/entities/borrow_limits.dart';
 
@@ -6,12 +7,12 @@ abstract class BorrowRepository {
 
   Future<BorrowLimits> getLimits();
 
-  Future<List<Borrow>> getActive();
+  Future<Paged<Borrow>> getActive({int offset = 0, int limit = 20});
 
-  Future<List<Borrow>> getHistory({
+  Future<Paged<Borrow>> getHistory({
     String? status,
-    int offset,
-    int limit,
+    int offset = 0,
+    int limit = 20,
   });
 
   Future<Borrow> createBorrow({

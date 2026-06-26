@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:e_book_library/core/constants/app_constants.dart';
 import 'package:e_book_library/core/network/api_envelope.dart';
 import 'package:e_book_library/core/network/dio_client.dart';
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/core/storage/hive_init.dart';
 import 'package:e_book_library/features/borrow/data/borrow_api.dart';
 import 'package:e_book_library/features/borrow/domain/borrow_repository.dart';
@@ -59,45 +60,57 @@ class BorrowRepositoryImpl implements BorrowRepository {
       rethrow;
     }
   }
-
-  @override
-  Future<List<Borrow>> getActive() async {
+@override
+  Future<Paged<Borrow>> getActive({int offset = 0, int limit = 20}) async {
+    final String key = '$_activeKey:$offset:$limit';
     final Box<Map<dynamic, dynamic>> box = HiveInit.borrowsActive;
-    final Map<String, dynamic>? cached = _cache.readMap(box, _activeKey);
-    final DateTime? saved = _cache.savedAt(box, _activeKey);
+    final Map<String, dynamic>? cached = _cache.readMap(box, key);
+    final DateTime? saved = _cache.savedAt(box, key);
     final bool fresh = saved != null &&
         DateTime.now().difference(saved) < AppConstants.listCacheTtl;
 
     if (cached != null && fresh) {
-      _backgroundRefreshActive(box);
-      return _parseBorrowListFromCache(cached);
+      _backgroundRefreshActive(key, box, offset, limit);
+      return _parsePagedBorrowListFromCache(cached, offset, limit);
     }
 
     try {
-      final ApiEnvelope<List<Borrow>> envelope = await _api.getActive();
-      final List<Borrow> items = envelope.data ?? <Borrow>[];
+      final ApiEnvelope<Paged<Borrow>> envelope = await _api.getActive(
+        offset: offset,
+        limit: limit,
+      );
+      final Paged<Borrow> paged = envelope.data ??
+          Paged<Borrow>(
+            items: <Borrow>[],
+            total: 0,
+            limit: limit,
+            offset: offset,
+          );
       await _cache.writeMap(
         box,
-        _activeKey,
+        key,
         <String, dynamic>{
-          'items': items.map((Borrow e) => e.toJson()).toList(),
+          'items': paged.items.map((Borrow e) => e.toJson()).toList(),
         },
       );
-      return items;
+      return paged;
     } on Object {
-      if (cached != null) return _parseBorrowListFromCache(cached);
+      if (cached != null) {
+        return _parsePagedBorrowListFromCache(cached, offset, limit);
+      }
       rethrow;
     }
   }
 
   @override
-  Future<List<Borrow>> getHistory({
+  Future<Paged<Borrow>> getHistory({
     String? status,
     int offset = 0,
     int limit = 20,
   }) async {
     final String key = _historyCacheKey(status, offset, limit);
     final Box<Map<dynamic, dynamic>> box = HiveInit.borrowsHistory;
+
     final Map<String, dynamic>? cached = _cache.readMap(box, key);
     final DateTime? saved = _cache.savedAt(box, key);
     final bool fresh = saved != null &&
@@ -105,26 +118,34 @@ class BorrowRepositoryImpl implements BorrowRepository {
 
     if (cached != null && fresh) {
       _backgroundRefreshHistory(key, box, status, offset, limit);
-      return _parseBorrowListFromCache(cached);
+      return _parsePagedBorrowListFromCache(cached, offset, limit);
     }
 
     try {
-      final ApiEnvelope<List<Borrow>> envelope = await _api.getHistory(
+      final ApiEnvelope<Paged<Borrow>> envelope = await _api.getHistory(
         status: status,
         offset: offset,
         limit: limit,
       );
-      final List<Borrow> items = envelope.data ?? <Borrow>[];
+      final Paged<Borrow> paged = envelope.data ??
+          Paged<Borrow>(
+            items: <Borrow>[],
+            total: 0,
+            limit: limit,
+            offset: offset,
+          );
       await _cache.writeMap(
         box,
         key,
         <String, dynamic>{
-          'items': items.map((Borrow e) => e.toJson()).toList(),
+          'items': paged.items.map((Borrow e) => e.toJson()).toList(),
         },
       );
-      return items;
+      return paged;
     } on Object {
-      if (cached != null) return _parseBorrowListFromCache(cached);
+      if (cached != null) {
+        return _parsePagedBorrowListFromCache(cached, offset, limit);
+      }
       rethrow;
     }
   }
@@ -183,17 +204,30 @@ class BorrowRepositoryImpl implements BorrowRepository {
     }).ignore();
   }
 
-  void _backgroundRefreshActive(Box<Map<dynamic, dynamic>> box) {
-    _api.getActive().then((ApiEnvelope<List<Borrow>> envelope) {
-      final List<Borrow> items = envelope.data ?? <Borrow>[];
-      _cache.writeMap(
-        box,
-        _activeKey,
-        <String, dynamic>{
-          'items': items.map((Borrow e) => e.toJson()).toList(),
-        },
-      );
-    }).ignore();
+  void _backgroundRefreshActive(
+    String key,
+    Box<Map<dynamic, dynamic>> box,
+    int offset,
+    int limit,
+  ) {
+    _api.getActive(offset: offset, limit: limit).then(
+      (ApiEnvelope<Paged<Borrow>> envelope) {
+        final Paged<Borrow> paged = envelope.data ??
+            Paged<Borrow>(
+              items: <Borrow>[],
+              total: 0,
+              limit: limit,
+              offset: offset,
+            );
+        _cache.writeMap(
+          box,
+          key,
+          <String, dynamic>{
+            'items': paged.items.map((Borrow e) => e.toJson()).toList(),
+          },
+        );
+      },
+    ).ignore();
   }
 
   void _backgroundRefreshHistory(
@@ -205,13 +239,19 @@ class BorrowRepositoryImpl implements BorrowRepository {
   ) {
     _api
         .getHistory(status: status, offset: offset, limit: limit)
-        .then((ApiEnvelope<List<Borrow>> envelope) {
-      final List<Borrow> items = envelope.data ?? <Borrow>[];
+        .then((ApiEnvelope<Paged<Borrow>> envelope) {
+      final Paged<Borrow> paged = envelope.data ??
+          Paged<Borrow>(
+            items: <Borrow>[],
+            total: 0,
+            limit: limit,
+            offset: offset,
+          );
       _cache.writeMap(
         box,
         key,
         <String, dynamic>{
-          'items': items.map((Borrow e) => e.toJson()).toList(),
+          'items': paged.items.map((Borrow e) => e.toJson()).toList(),
         },
       );
     }).ignore();
@@ -273,5 +313,19 @@ class BorrowRepositoryImpl implements BorrowRepository {
           .toList();
     }
     return <Borrow>[];
+  }
+
+  Paged<Borrow> _parsePagedBorrowListFromCache(
+    Map<String, dynamic> cached,
+    int offset,
+    int limit,
+  ) {
+    final List<Borrow> items = _parseBorrowListFromCache(cached);
+    return Paged<Borrow>(
+      items: items,
+      total: items.length,
+      limit: limit,
+      offset: offset,
+    );
   }
 }

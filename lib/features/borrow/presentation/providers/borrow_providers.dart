@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/features/borrow/data/borrow_repository_impl.dart';
 import 'package:e_book_library/features/borrow/data/scan_repository_impl.dart';
 import 'package:e_book_library/features/borrow/domain/borrow_repository.dart';
@@ -31,8 +32,8 @@ final FutureProvider<BorrowLimits> borrowLimitsProvider =
   return ref.watch(borrowRepositoryProvider).getLimits();
 });
 
-final FutureProvider<List<Borrow>> activeBorrowsProvider =
-    FutureProvider<List<Borrow>>((Ref ref) {
+final FutureProvider<Paged<Borrow>> activeBorrowsProvider =
+    FutureProvider<Paged<Borrow>>((Ref ref) {
   return ref.watch(borrowRepositoryProvider).getActive();
 });
 
@@ -42,7 +43,7 @@ final borrowByIdProvider = FutureProvider.family<Borrow, String>(
 });
 
 final borrowHistoryProvider =
-    FutureProvider.family<List<Borrow>, String?>(
+    FutureProvider.family<Paged<Borrow>, String?>(
         (Ref ref, String? status) {
   return ref.watch(borrowRepositoryProvider).getHistory(status: status);
 });

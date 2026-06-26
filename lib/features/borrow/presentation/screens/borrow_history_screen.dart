@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:e_book_library/core/network/pagination.dart';
 import 'package:e_book_library/core/router/app_routes.dart';
 import 'package:e_book_library/core/theme/app_colors.dart';
 import 'package:e_book_library/core/theme/app_radii.dart';
@@ -93,7 +94,7 @@ class _ActiveBorrowsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AsyncValue<List<Borrow>> active = ref.watch(activeBorrowsProvider);
+    final AsyncValue<Paged<Borrow>> active = ref.watch(activeBorrowsProvider);
     return active.when(
       loading: () => _BorrowsLoading(),
       error: (Object error, StackTrace _) => ErrorStateView(
@@ -101,8 +102,8 @@ class _ActiveBorrowsView extends ConsumerWidget {
         message: error.toString(),
         onRetry: () => ref.invalidate(activeBorrowsProvider),
       ),
-      data: (List<Borrow> borrows) {
-        if (borrows.isEmpty) {
+      data: (Paged<Borrow> paged) {
+        if (paged.items.isEmpty) {
           return const EmptyState(
             icon: Icons.book_outlined,
             title: 'No active borrows',
@@ -113,11 +114,11 @@ class _ActiveBorrowsView extends ConsumerWidget {
           onRefresh: () async => ref.invalidate(activeBorrowsProvider),
           child: ListView.separated(
             padding: const EdgeInsets.all(AppSpacing.md),
-            itemCount: borrows.length,
+            itemCount: paged.items.length,
             separatorBuilder: (BuildContext context, int index) =>
                 const SizedBox(height: AppSpacing.md),
             itemBuilder: (BuildContext context, int index) {
-              return _ActiveBorrowCard(borrow: borrows[index]);
+              return _ActiveBorrowCard(borrow: paged.items[index]);
             },
           ),
         );
@@ -131,7 +132,7 @@ class _HistoryBorrowsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AsyncValue<List<Borrow>> history =
+    final AsyncValue<Paged<Borrow>> history =
         ref.watch(borrowHistoryProvider(null));
     return history.when(
       loading: () => _BorrowsLoading(),
@@ -140,8 +141,8 @@ class _HistoryBorrowsView extends ConsumerWidget {
         message: error.toString(),
         onRetry: () => ref.invalidate(borrowHistoryProvider(null)),
       ),
-      data: (List<Borrow> borrows) {
-        if (borrows.isEmpty) {
+      data: (Paged<Borrow> paged) {
+        if (paged.items.isEmpty) {
           return const EmptyState(
             icon: Icons.history,
             title: 'No history yet',
@@ -152,11 +153,11 @@ class _HistoryBorrowsView extends ConsumerWidget {
           onRefresh: () async => ref.invalidate(borrowHistoryProvider(null)),
           child: ListView.separated(
             padding: const EdgeInsets.all(AppSpacing.md),
-            itemCount: borrows.length,
+            itemCount: paged.items.length,
             separatorBuilder: (BuildContext context, int index) =>
                 const SizedBox(height: AppSpacing.md),
             itemBuilder: (BuildContext context, int index) {
-              return _HistoryBorrowCard(borrow: borrows[index]);
+              return _HistoryBorrowCard(borrow: paged.items[index]);
             },
           ),
         );
