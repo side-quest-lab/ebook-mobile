@@ -27,6 +27,15 @@ abstract class AuthRepository {
     required String newPassword,
   });
 
+  Future<void> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  });
+
+  Future<void> verifyEmail(String token);
+
+  Future<void> resendVerification();
+
   Future<bool> tryRestoreSession();
 
   ApiFailure mapError(Object error);

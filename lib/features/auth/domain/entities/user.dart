@@ -10,6 +10,7 @@ class User extends Equatable {
     required this.email,
     this.avatarUrl,
     this.tier = MembershipTier.unknown,
+    this.emailVerified = true,
   });
 
   final String id;
@@ -18,6 +19,7 @@ class User extends Equatable {
   final String email;
   final String? avatarUrl;
   final MembershipTier tier;
+  final bool emailVerified;
 
   String get fullName {
     final String combined = '$firstName $lastName'.trim();
@@ -32,6 +34,7 @@ class User extends Equatable {
       email: (json['email'] as String?) ?? '',
       avatarUrl: json['avatarUrl'] as String?,
       tier: MembershipTierParser.fromString(json['tier'] as String?),
+      emailVerified: json['emailVerified'] as bool? ?? true,
     );
   }
 
@@ -43,5 +46,6 @@ class User extends Equatable {
     email,
     avatarUrl,
     tier,
+    emailVerified,
   ];
 }

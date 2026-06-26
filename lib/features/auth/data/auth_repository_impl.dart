@@ -101,6 +101,39 @@ class AuthApi {
       parseData: (_) {},
     );
   }
+
+  Future<ApiEnvelope<void>> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  }) {
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(
+        ApiConstants.changePassword,
+        data: <String, dynamic>{
+          'oldPassword': oldPassword,
+          'newPassword': newPassword,
+        },
+      ),
+      parseData: (_) {},
+    );
+  }
+
+  Future<ApiEnvelope<void>> verifyEmail(String token) {
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(
+        ApiConstants.verifyEmail,
+        data: <String, dynamic>{'token': token},
+      ),
+      parseData: (_) {},
+    );
+  }
+
+  Future<ApiEnvelope<void>> resendVerification() {
+    return _dio.send<void>(
+      () => _dio.raw.post<dynamic>(ApiConstants.resendVerification),
+      parseData: (_) {},
+    );
+  }
 }
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -200,6 +233,27 @@ class AuthRepositoryImpl implements AuthRepository {
     required String newPassword,
   }) async {
     await _api.resetPassword(token: token, newPassword: newPassword);
+  }
+
+  @override
+  Future<void> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    await _api.changePassword(
+      oldPassword: oldPassword,
+      newPassword: newPassword,
+    );
+  }
+
+  @override
+  Future<void> verifyEmail(String token) async {
+    await _api.verifyEmail(token);
+  }
+
+  @override
+  Future<void> resendVerification() async {
+    await _api.resendVerification();
   }
 
   @override

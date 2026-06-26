@@ -9,6 +9,9 @@ class ApiConstants {
   static const String me = '/api/auth/me';
   static const String forgotPassword = '/api/auth/forgot-password';
   static const String resetPassword = '/api/auth/reset-password';
+  static const String changePassword = '/api/auth/change-password';
+  static const String verifyEmail = '/api/auth/verify-email';
+  static const String resendVerification = '/api/auth/resend-verification';
 
   static const String books = '/api/books';
   static const String featuredBooks = '/api/books/featured';
