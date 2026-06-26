@@ -8,6 +8,7 @@ import 'package:e_book_library/features/books/domain/entities/book.dart';
 import 'package:e_book_library/features/books/domain/entities/book_list_item.dart';
 import 'package:e_book_library/features/books/domain/entities/category.dart';
 import 'package:e_book_library/features/books/domain/entities/review.dart';
+import 'package:e_book_library/features/books/domain/entities/search_suggestion.dart';
 import 'package:e_book_library/shared/data/api/api_providers.dart';
 
 class BooksFilter {
@@ -44,14 +45,83 @@ final FutureProvider<List<Banner>> bannersProvider =
 });
 
 final FutureProvider<List<BookListItem>> featuredBooksProvider =
-    FutureProvider<List<BookListItem>>((Ref ref) {
-  return ref.watch(booksRepositoryProvider).featured();
+    FutureProvider<List<BookListItem>>((Ref ref) async {
+  final Paged<BookListItem> paged =
+      await ref.watch(booksRepositoryProvider).featured();
+  return paged.items;
 });
 
 final FutureProvider<List<BookListItem>> trendingBooksProvider =
-    FutureProvider<List<BookListItem>>((Ref ref) {
-  return ref.watch(booksRepositoryProvider).trending();
+    FutureProvider<List<BookListItem>>((Ref ref) async {
+  final Paged<BookListItem> paged =
+      await ref.watch(booksRepositoryProvider).trending();
+  return paged.items;
 });
+
+const int _pagedPageSize = 20;
+
+class FeaturedBooksNotifier extends AsyncNotifier<Paged<BookListItem>> {
+  @override
+  Future<Paged<BookListItem>> build() {
+    return ref
+        .watch(booksRepositoryProvider)
+        .featured(offset: 0, limit: _pagedPageSize);
+  }
+
+  Future<void> loadMore() async {
+    final Paged<BookListItem>? current = state.value;
+    if (current == null || !current.hasMore) return;
+    final Paged<BookListItem> next = await ref
+        .read(booksRepositoryProvider)
+        .featured(offset: current.offset + current.limit, limit: _pagedPageSize);
+    state = AsyncValue<Paged<BookListItem>>.data(
+      current.copyWithAppending(next.items),
+    );
+  }
+}
+
+class TrendingBooksNotifier extends AsyncNotifier<Paged<BookListItem>> {
+  @override
+  Future<Paged<BookListItem>> build() {
+    return ref
+        .watch(booksRepositoryProvider)
+        .trending(offset: 0, limit: _pagedPageSize);
+  }
+
+  Future<void> loadMore() async {
+    final Paged<BookListItem>? current = state.value;
+    if (current == null || !current.hasMore) return;
+    final Paged<BookListItem> next = await ref
+        .read(booksRepositoryProvider)
+        .trending(offset: current.offset + current.limit, limit: _pagedPageSize);
+    state = AsyncValue<Paged<BookListItem>>.data(
+      current.copyWithAppending(next.items),
+    );
+  }
+}
+
+final AsyncNotifierProvider<FeaturedBooksNotifier, Paged<BookListItem>>
+    featuredPagedBooksProvider =
+    AsyncNotifierProvider<FeaturedBooksNotifier, Paged<BookListItem>>(
+  FeaturedBooksNotifier.new,
+);
+
+final AsyncNotifierProvider<TrendingBooksNotifier, Paged<BookListItem>>
+    trendingPagedBooksProvider =
+    AsyncNotifierProvider<TrendingBooksNotifier, Paged<BookListItem>>(
+  TrendingBooksNotifier.new,
+);
+
+final searchSuggestionsProvider =
+    FutureProvider.family<List<SearchSuggestion>, String>(
+  (Ref ref, String query) async {
+    if (query.trim().length < 2) {
+      return const <SearchSuggestion>[];
+    }
+    final BooksRepository repo = ref.watch(booksRepositoryProvider);
+    return repo.searchSuggestions(query);
+  },
+);
 
 final bookDetailProvider = FutureProvider.family<Book, String>(
     (Ref ref, String bookId) {

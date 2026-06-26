@@ -65,6 +65,7 @@ final Provider<Future<void> Function({
   int? currentChapter,
   double? progressPercent,
   int? durationSeconds,
+  String? status,
 })> upsertReadingProgressProvider =
     Provider<Future<void> Function({
       required String bookId,
@@ -72,6 +73,7 @@ final Provider<Future<void> Function({
       int? currentChapter,
       double? progressPercent,
       int? durationSeconds,
+      String? status,
     })>((Ref ref) {
   return ({
     required String bookId,
@@ -79,6 +81,7 @@ final Provider<Future<void> Function({
     int? currentChapter,
     double? progressPercent,
     int? durationSeconds,
+    String? status,
   }) async {
     final LibraryRepository repo = ref.read(libraryRepositoryProvider);
     await repo.upsertReadingProgress(
@@ -87,7 +90,38 @@ final Provider<Future<void> Function({
       currentChapter: currentChapter,
       progressPercent: progressPercent,
       durationSeconds: durationSeconds,
+      status: status,
     );
+    ref.invalidate(continueReadingProvider);
+    if (status == 'finished') {
+      ref.invalidate(libraryProvider('reading'));
+      ref.invalidate(libraryProvider('finished'));
+    }
+  };
+});
+
+final Provider<Future<void> Function({
+  required String bookId,
+  required Set<String> shelves,
+})> setShelvesProvider =
+    Provider<Future<void> Function({
+      required String bookId,
+      required Set<String> shelves,
+    })>((Ref ref) {
+  return ({
+    required String bookId,
+    required Set<String> shelves,
+  }) async {
+    final LibraryRepository repo = ref.read(libraryRepositoryProvider);
+    await repo.setShelves(bookId: bookId, shelves: shelves);
+    for (final String shelf in <String>[
+      'reading',
+      'finished',
+      'want_to_read',
+      'favorites',
+    ]) {
+      ref.invalidate(libraryProvider(shelf));
+    }
     ref.invalidate(continueReadingProvider);
   };
 });
