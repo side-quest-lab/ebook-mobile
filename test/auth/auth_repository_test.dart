@@ -287,4 +287,82 @@ void main() {
       'newPassword': 'new-secret-123',
     });
   });
+
+  test('changePassword posts oldPassword + newPassword to /api/auth/change-password',
+      () async {
+    final List<RequestOptions> calls = <RequestOptions>[];
+    dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+      calls.add(options);
+      return _envelope(<String, dynamic>{});
+    });
+
+    await repo.changePassword(
+      oldPassword: 'old-secret-123',
+      newPassword: 'new-secret-456',
+    );
+
+    expect(calls, hasLength(1));
+    expect(calls.first.method, 'POST');
+    expect(calls.first.path, ApiConstants.changePassword);
+    expect(calls.first.data, <String, dynamic>{
+      'oldPassword': 'old-secret-123',
+      'newPassword': 'new-secret-456',
+    });
+  });
+
+  test('changePassword surfaces VALIDATION_ERROR field errors', () async {
+    dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+      if (options.path == ApiConstants.changePassword) {
+        return _envelope(
+          <String, dynamic>{'oldPassword': 'Old password is incorrect'},
+          code: 'VALIDATION_ERROR',
+          message: 'Validation failed',
+        );
+      }
+      return _envelope(<String, dynamic>{});
+    });
+
+    await expectLater(
+      repo.changePassword(oldPassword: 'wrong', newPassword: 'new-secret-456'),
+      throwsA(
+        isA<ApiFailure>()
+            .having((ApiFailure f) => f.code, 'code', 'VALIDATION_ERROR')
+            .having(
+              (ApiFailure f) => f.fieldErrors['oldPassword'],
+              'oldPassword field',
+              'Old password is incorrect',
+            ),
+      ),
+    );
+  });
+
+  test('verifyEmail posts token to /api/auth/verify-email', () async {
+    final List<RequestOptions> calls = <RequestOptions>[];
+    dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+      calls.add(options);
+      return _envelope(<String, dynamic>{});
+    });
+
+    await repo.verifyEmail('verify-tok-1');
+
+    expect(calls, hasLength(1));
+    expect(calls.first.method, 'POST');
+    expect(calls.first.path, ApiConstants.verifyEmail);
+    expect(calls.first.data, <String, dynamic>{'token': 'verify-tok-1'});
+  });
+
+  test('resendVerification POSTs to /api/auth/resend-verification with no body',
+      () async {
+    final List<RequestOptions> calls = <RequestOptions>[];
+    dio.raw.httpClientAdapter = _Adapter((RequestOptions options) async {
+      calls.add(options);
+      return _envelope(<String, dynamic>{});
+    });
+
+    await repo.resendVerification();
+
+    expect(calls, hasLength(1));
+    expect(calls.first.method, 'POST');
+    expect(calls.first.path, ApiConstants.resendVerification);
+  });
 }
