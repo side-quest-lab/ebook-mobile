@@ -102,9 +102,10 @@ void main() {
 
       final result = await api.getLibrary();
 
-      expect(result.data, hasLength(1));
-      expect(result.data!.first.title, 'The Trial');
-      expect(result.data!.first.author, 'Kafka');
+      expect(result.data, isNotNull);
+      expect(result.data!.items, hasLength(1));
+      expect(result.data!.items.first.title, 'The Trial');
+      expect(result.data!.items.first.author, 'Kafka');
     });
 
     test('rejects payload with only bookTitle/bookAuthor', () async {
