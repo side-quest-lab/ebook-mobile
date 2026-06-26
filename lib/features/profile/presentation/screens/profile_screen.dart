@@ -63,6 +63,12 @@ class _ProfileBody extends ConsumerWidget {
     final String displayName = profile.fullName.isNotEmpty
         ? profile.fullName
         : fallbackName;
+    final AuthState auth =
+        ref.watch(authStateProvider).value ?? const AuthInitial();
+    final User? user = switch (auth) {
+      Authenticated(:final User user) => user,
+      _ => null,
+    };
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -72,6 +78,10 @@ class _ProfileBody extends ConsumerWidget {
           const Text('Profile', style: AppTypography.displaySm),
           const SizedBox(height: AppSpacing.lg),
           _ProfileCard(profile: profile, displayName: displayName),
+          if (user != null && !user.emailVerified) ...<Widget>[
+            const SizedBox(height: AppSpacing.md),
+            _VerifyEmailBanner(),
+          ],
           const SizedBox(height: AppSpacing.lg),
           _StatsGrid(profile: profile),
           const SizedBox(height: AppSpacing.lg),
@@ -90,6 +100,103 @@ class _ProfileBody extends ConsumerWidget {
             },
           ),
           const SizedBox(height: AppSpacing.lg),
+        ],
+      ),
+    );
+  }
+}
+
+class _VerifyEmailBanner extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<_VerifyEmailBanner> createState() =>
+      _VerifyEmailBannerState();
+}
+
+class _VerifyEmailBannerState extends ConsumerState<_VerifyEmailBanner> {
+  bool _sending = false;
+
+  Future<void> _resend() async {
+    if (_sending) return;
+    setState(() => _sending = true);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(authRepositoryProvider).resendVerification();
+      if (!mounted) return;
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Verification email sent'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } on Object catch (e) {
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Failed to send verification: $e'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.1),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const Icon(
+            Icons.mark_email_unread_outlined,
+            color: AppColors.warning,
+            size: 22,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'Verify your email',
+                  style: AppTypography.bodyMd.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Tap the link in your inbox, or resend the verification email.',
+                  style: AppTypography.bodySm.copyWith(
+                    color: AppColors.muted,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: _sending ? null : _resend,
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(0, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      _sending ? 'Sending…' : 'Resend verification',
+                      style: AppTypography.button.copyWith(
+                        color: AppColors.warning,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -259,6 +366,7 @@ class _StatCard extends StatelessWidget {
 class _MenuSection extends StatelessWidget {
   static const List<_MenuItem> _items = <_MenuItem>[
     _MenuItem('Edit Profile', Icons.edit_outlined, AppRoutes.editProfile),
+    _MenuItem('Change password', Icons.lock_outline, AppRoutes.changePassword),
     _MenuItem('Favorite Genres', Icons.bookmark_outline, AppRoutes.favoriteGenres),
     _MenuItem('Continue Reading', Icons.menu_book_outlined, AppRoutes.continueReading),
     _MenuItem('Borrow History', Icons.history, AppRoutes.borrowHistory),

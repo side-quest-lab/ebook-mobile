@@ -8,6 +8,10 @@ class AppRoutes {
   static const String resetPassword = '/reset-password';
   static String resetPasswordWithToken(String token) =>
       '/reset-password?token=$token';
+  static const String changePassword = '/change-password';
+  static const String verifyEmail = '/verify-email';
+  static String verifyEmailWithToken(String token) =>
+      '/verify-email?token=$token';
 
   static const String home = '/';
   static const String library = '/library';

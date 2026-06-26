@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/domain/entities/auth_state.dart';
+import '../../features/auth/presentation/screens/change_password_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/auth/presentation/screens/verify_email_screen.dart';
 import '../../features/borrow/domain/entities/scan_result.dart';
 import '../../features/borrow/presentation/screens/borrow_detail_screen.dart';
 import '../../features/borrow/presentation/screens/borrow_history_screen.dart';
@@ -82,6 +84,15 @@ class AppRouter {
           path: AppRoutes.resetPassword,
           builder: (_, GoRouterState s) =>
               ResetPasswordScreen(token: s.uri.queryParameters['token']),
+        ),
+        GoRoute(
+          path: AppRoutes.changePassword,
+          builder: (_, _) => const ChangePasswordScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.verifyEmail,
+          builder: (_, GoRouterState s) =>
+              VerifyEmailScreen(token: s.uri.queryParameters['token']),
         ),
         mainShellRoute(
           builder: (_, _, Widget shell) => shell,

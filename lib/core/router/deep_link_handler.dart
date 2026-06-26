@@ -19,6 +19,10 @@ class DeepLinkHandler {
         final String token = uri.queryParameters['token'] ?? '';
         if (token.isEmpty) return;
         _controller.add(AppRoutes.resetPasswordWithToken(token));
+      case 'verify-email':
+        final String token = uri.queryParameters['token'] ?? '';
+        if (token.isEmpty) return;
+        _controller.add(AppRoutes.verifyEmailWithToken(token));
       default:
         break;
     }
