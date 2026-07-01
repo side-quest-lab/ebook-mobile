@@ -21,7 +21,6 @@ flutter run --dart-define=API_BASE_URL=http://x:8000 # ad-hoc override, beats ap
 
 - Port orientation locked to portrait, transparent system bars (set in `main.dart`).
 - Per-developer secrets/secrets-URLs go in `assets/config/app_config.local.json` (gitignored). The loader merges it on top of the env block selected via `--dart-define=ENV=...` (`dev` | `ios-dev` | `staging` | `prod`).
-- `MOBILE_TASKS.md` lists the in-flight roadmap by phase (P0–Pn). Check it before assuming a feature is missing.
 
 ## Verify before commit
 
@@ -75,5 +74,3 @@ If you ever do flip on codegen, regenerate with `dart run build_runner build --d
 
 - `README.md` — phase table, tech stack, structure tree.
 - `DESIGN.md` — design tokens (coral `#cc785c`, canvas `#faf9f5`, ink `#141413`, Geist font). Never hardcode colors/sizes — pull from `lib/core/theme/`.
-- `MOBILE_TASKS.md` — the prioritized work queue (wire-format fixes, unread-count, borrow detail, OAuth, FCM, etc.). Tasks cite exact files.
-- Backend wire-format mismatches are tracked in `BACKEND_GAPS.md` / `API_COVERAGE.md` (sibling docs in the repo root — read before touching parsers).

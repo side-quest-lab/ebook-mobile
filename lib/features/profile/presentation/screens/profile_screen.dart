@@ -367,7 +367,7 @@ class _MenuSection extends StatelessWidget {
   static const List<_MenuItem> _items = <_MenuItem>[
     _MenuItem('Edit Profile', Icons.edit_outlined, AppRoutes.editProfile),
     _MenuItem('Change password', Icons.lock_outline, AppRoutes.changePassword),
-    _MenuItem('Notifications', Icons.notifications_outlined, AppRoutes.notificationPreferences),
+    _MenuItem('Notification settings', Icons.tune, AppRoutes.notificationPreferences),
     _MenuItem('Favorite Genres', Icons.bookmark_outline, AppRoutes.favoriteGenres),
     _MenuItem('Continue Reading', Icons.menu_book_outlined, AppRoutes.continueReading),
     _MenuItem('Borrow History', Icons.history, AppRoutes.borrowHistory),
