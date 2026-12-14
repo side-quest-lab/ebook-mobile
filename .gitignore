@@ -44,8 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-.github
-CLAUDE.md
-
-# Per-developer config overrides (real prod URLs, secrets)
-assets/config/app_config.local.json
+# Widget Preview related
+.widget_preview/

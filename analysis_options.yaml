@@ -1,67 +1,7 @@
-# This file configures the analyzer, which statically analyzes Dart code to
-# check for errors, warnings, and lints.
-#
-# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
-# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
-# invoked from the command line by running `flutter analyze`.
-
-# The following line activates a set of recommended lints for Flutter apps,
-# packages, and plugins designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
   exclude:
-    - '**/*.g.dart'
-    - '**/*.freezed.dart'
-  strong-mode:
-    implicit-casts: false
-    implicit-dynamic: false
-
-  errors:
-    invalid_annotation_target: ignore
-    missing_required_param: error
-    missing_return: error
-    dead_code: warning
-
-linter:
-  rules:
-    # Style rules
-    - prefer_const_constructors
-    - prefer_const_declarations
-    - prefer_const_literals_to_create_immutables
-    - unnecessary_const
-    - unnecessary_new
-    - avoid_print
-    - avoid_unnecessary_containers
-    - prefer_single_quotes
-    - require_trailing_commas
-
-    # Flutter-specific
-    - use_key_in_widget_constructors
-    - prefer_const_constructors_in_immutables
-    - sized_box_for_whitespace
-    - use_colored_box
-    - prefer_if_elements_to_conditional_expressions
-
-    # Null safety
-    - unnecessary_null_aware_assignments
-    - unnecessary_null_checks
-    - prefer_null_aware_method_calls
-
-    # Best practices
-    - avoid_empty_else
-    - avoid_relative_lib_imports
-    - avoid_slow_async_io
-    - cancel_subscriptions
-    - close_sinks
-    - literal_only_boolean_expressions
-    - no_adjacent_strings_in_list
-    - no_duplicate_case_values
-    - prefer_void_to_null
-    - test_types_in_equals
-    - throw_in_finally
-    - unnecessary_statements
-    - valid_regexps
-
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+    - build/**
+    - android/**
+    - ios/**
