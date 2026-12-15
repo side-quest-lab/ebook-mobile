@@ -20,42 +20,44 @@ colors:
   error-surface: "#F8E5E3"
 typography:
   display:
-    fontFamily: Newsreader
-    fontSize: 36px
-    fontWeight: 600
-    lineHeight: 1.05
+    fontFamily: Inter
+    fontSize: 34px
+    fontWeight: 750
+    lineHeight: 1.12
+    letterSpacing: -0.025em
   headline:
-    fontFamily: Newsreader
+    fontFamily: Inter
     fontSize: 30px
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.13
+    letterSpacing: -0.025em
   title:
-    fontFamily: DM Sans
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 700
     lineHeight: 1.3
   card-title:
-    fontFamily: DM Sans
+    fontFamily: Inter
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.3
   body:
-    fontFamily: DM Sans
+    fontFamily: Inter
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: DM Sans
+    fontFamily: Inter
     fontSize: 14px
     fontWeight: 700
     lineHeight: 1.35
   metadata:
-    fontFamily: DM Sans
+    fontFamily: Inter
     fontSize: 13px
     fontWeight: 500
     lineHeight: 1.4
   caption:
-    fontFamily: DM Sans
+    fontFamily: Inter
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.4
@@ -79,6 +81,8 @@ motion:
   press:
     duration: 120ms
     timingFunction: ease-out
+  screen:
+    duration: 300ms
   sheet:
     duration: 220ms
     timingFunction: ease-out
@@ -170,7 +174,7 @@ Keep text and controls on opaque surfaces. If a banner includes photography, pla
 
 ## Typography
 
-Use Newsreader for screen headings and the feature headline. Use DM Sans for controls, metadata, and body copy. Fall back to the system serif and sans-serif where needed. Use tabular figures for page numbers, times, and loan counts. Let text scale with system settings and wrap loan terms and action labels. The PDF retains its embedded typography.
+Use Inter throughout the interface. Set screen headings in bold with slightly tighter spacing. Use regular body text and medium-weight metadata, with bolder controls and section titles. Fall back to the system sans-serif when needed. Use tabular figures for page numbers, times, and loan counts. Let text scale with system settings and wrap loan terms and action labels. The PDF retains its embedded typography.
 
 ## Layout
 
@@ -188,7 +192,7 @@ Use 8-pixel corners on 2:3 covers, 14 on fields and buttons, 20 on cards, and 24
 
 ## Motion & Micro-interaction
 
-Keep feature banners static until the user advances. Use quick press feedback and a short sheet transition. Honor reduced motion with immediate state changes. During borrow, renew, and return, keep the initiating action visible with a pending label and prevent repeat taps. Update loan state from the server response.
+Keep feature banners static until the user advances. Use Material Fade Through for screen changes in the account flow. The current content fades out before the next screen fades and scales in. Keep the top bar still. Use quick press feedback and a short sheet transition. Honor reduced motion with immediate state changes and a text label during requests. During borrow, renew, and return, keep the initiating action visible with a pending label and prevent repeat taps. Update loan state from the server response.
 
 ## Voice & Content Strategy
 
@@ -207,7 +211,7 @@ The wireframe catalog covers the member-facing screens, overlays, widgets, and r
 | **My Library** | Use Loans and Saved as the main views. Active loans and history come from `GET /api/borrows/active` and `GET /api/borrows`. Show format, due date, and any due or overdue state. Use the borrow record for renew and return, and confirm before ending a loan. Saved shelves come from `GET /api/users/library`; opening a saved book leads to its details. |
 | **PDF reader** | Open an eligible loan using the temporary URL from `GET /api/books/{id}/pdf`. Provide back, page position, and jump to page. Restore the last saved page and update `POST /api/users/reading-progress` at reading checkpoints. On an expired link, request a fresh one. If access has ended, return the member to the book or loan record. |
 | **Audiobook player** | Load chapters via `GET /api/books/{id}/chapters` and request signed media via `/api/books/{id}/audio/{chapter_id}`. Provide chapter selection, play/pause, seek, elapsed and remaining time. Use the shared progress endpoint for supported progress fields. Treat exact cross-device audio-position restore as pending API confirmation. |
-| **Profile and sign-in** | Use `/api/auth` routes for sign-in, account creation, email verification, password reset, password changes, and session management. Profile edits use `/api/users/profile`. After verification or password reset, offer the action that returns the member to sign-in. |
+| **Onboarding, profile, and sign-in** | Start signed-out readers on a 3-slide illustrated welcome carousel with a brief description. Offer Create an account and Sign in. Use `/api/auth` routes for sign-in, account creation, email verification, password reset, password changes, and session management. Profile edits use `/api/users/profile`. After verification or password reset, offer the action that returns the member to sign-in. |
 | **Notifications** | Show the unread badge on Home using `/api/notifications/unread-count`. Use `/api/notifications` for the inbox, unread filtering, individual read and delete actions, and bulk mark-as-read. Read details from the list item and use its action payload when it can be resolved. Populate notification toggles from `/api/notifications/preferences`. Use the platform permission prompt and register or remove the push token through `/api/users/devices`. |
 | **Reading activity** | Show period-scoped stats from `/api/users/stats` and earned and locked achievements from `/api/users/achievements`. Use `/api/users/goals` to list, create, edit, or deactivate reading goals. Show current and target values together. Confirm when the reader stops tracking a goal. |
 | **Physical copy lookup** | Offer manual code entry from Browse for signed-in members via `POST /api/books/scan`. Show the returned copy status and location. |

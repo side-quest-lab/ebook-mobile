@@ -6,11 +6,17 @@ Orientation for coding agents working in this repository. Keep this file updated
 
 - **Type**: Single Flutter mobile app (`ebook_mobile`, Android + iOS only; no monorepo).
 - **SDKs**: Flutter `3.50.3` (`>=3.47.0`), Dart `^3.14.3`.
-- **Entrypoint**: `lib/main.dart` (`MainApp`).
+- **Entrypoint**: `lib/main.dart` builds `MainApp` from `lib/app/app.dart`.
 - **UI package**: Uses `package:material_ui/material_ui.dart` (`material_ui: ^1.1.0`) instead of `package:flutter/material.dart`. Match this import across `lib/` and tests.
 - **Platforms**:
   - Android: Kotlin Gradle DSL (`android/app/build.gradle.kts`), namespace & `applicationId` `com.ebook.ebook_mobile`, JVM 17.
   - iOS: `ios/Runner` using `UIScene` lifecycle (`SceneDelegate.swift` + `AppDelegate.swift`), tests in `ios/RunnerTests/RunnerTests.swift`.
+
+## Code layout
+
+- `lib/app/` wires dependencies, accepts platform auth links, and coordinates navigation.
+- `lib/core/` holds the API transport, theme, and widgets shared across features.
+- `lib/features/` groups auth, catalog, and profile. The auth controller owns the in-memory session and token refresh.
 
 ## Common commands
 
@@ -20,7 +26,7 @@ flutter run                                        # run on connected device/emu
 dart format --output=none --set-exit-if-changed .  # check formatting
 dart fix --apply                                   # apply automated lint fixes
 flutter analyze                                    # static analysis (must be clean)
-flutter test                                       # run tests (once test/ exists)
+flutter test                                       # run tests
 flutter test test/path/to/file_test.dart           # run a single test file
 ```
 
@@ -28,7 +34,7 @@ flutter test test/path/to/file_test.dart           # run a single test file
 
 1. Run `dart fix --apply` if lints changed, then `dart format .` on modified Dart files.
 2. Run `flutter analyze` and ensure `No issues found!`.
-3. Run `flutter test` when a `test/` directory exists. Note: the starter skeleton currently has no `test/` directory, so `flutter test` exits with `Test directory "test" not found.` until the first `*_test.dart` file is added.
+3. Run `flutter test`.
 
 ## Linting & conventions
 
