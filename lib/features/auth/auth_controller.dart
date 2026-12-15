@@ -70,6 +70,9 @@ class AuthController extends ChangeNotifier {
     _setSession(null);
   }
 
+  Future<T> authorized<T>(Future<T> Function(String accessToken) request) =>
+      _authorized(_requiredSession(), request);
+
   _ActiveSession _requiredSession() {
     final session = _session;
     if (session == null) throw const SessionExpired();
