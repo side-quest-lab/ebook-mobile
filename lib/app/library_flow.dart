@@ -5,15 +5,22 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/network/api_client.dart';
+import '../core/widgets/page_frame.dart';
+import '../features/auth/auth_api.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/auth_form.dart';
 import '../features/auth/auth_screen.dart';
+import '../features/catalog/book_details_screen.dart';
+import '../features/catalog/catalog_api.dart';
+import '../features/catalog/catalog_models.dart';
 import '../features/catalog/catalog_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
 import 'auth_link.dart';
+import 'library_placeholders.dart';
 import 'library_shell.dart';
 
-enum _LibraryPage { catalog, profile }
+enum _LibraryTab { home, browse, library, profile }
 
 class LibraryFlow extends StatefulWidget {
   const LibraryFlow({
@@ -21,11 +28,13 @@ class LibraryFlow extends StatefulWidget {
     required this.client,
     required this.auth,
     required this.link,
+    this.bypassAuth = true,
   });
 
   final ApiClient client;
   final AuthController auth;
   final ValueListenable<AuthLink?> link;
+  final bool bypassAuth;
 
   @override
   State<LibraryFlow> createState() => _LibraryFlowState();
@@ -33,19 +42,23 @@ class LibraryFlow extends StatefulWidget {
 
 class _LibraryFlowState extends State<LibraryFlow> {
   AuthController get _auth => widget.auth;
+  late final CatalogApi _catalogApi = CatalogApi(widget.client);
+  final _homeController = HomeController();
+  final _browseController = BrowseController();
   AuthPage _authPage = AuthPage.onboarding;
-  _LibraryPage? _libraryPage;
+  _LibraryTab? _tab;
   AuthLink? _pendingLink;
   String _email = '';
   String? _token;
   bool _busy = false;
   bool _verificationSent = false;
-  _LibraryPage? _returnTo;
+  _LibraryTab? _returnTo;
   ApiFailure? _failure;
 
   @override
   void initState() {
     super.initState();
+    if (widget.bypassAuth) _tab = _LibraryTab.home;
     widget.link.addListener(_receiveLink);
     if (widget.link.value != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -57,6 +70,7 @@ class _LibraryFlowState extends State<LibraryFlow> {
   @override
   void dispose() {
     widget.link.removeListener(_receiveLink);
+    _browseController.dispose();
     super.dispose();
   }
 
@@ -87,17 +101,17 @@ class _LibraryFlowState extends State<LibraryFlow> {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _authPage = page;
-      _libraryPage = null;
+      _tab = null;
       if (page != AuthPage.reset && page != AuthPage.verifying) _token = null;
       _failure = null;
     });
   }
 
-  void _showLibrary(_LibraryPage page) {
+  void _showTab(_LibraryTab tab) {
     if (!mounted) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
-      _libraryPage = page;
+      _tab = tab;
       _token = null;
       _failure = null;
     });
@@ -114,7 +128,7 @@ class _LibraryFlowState extends State<LibraryFlow> {
       await action();
     } on SessionExpired {
       _email = sessionEmail ?? _email;
-      _returnTo ??= _libraryPage;
+      _returnTo ??= _tab;
       _showAuth(AuthPage.sessionExpired);
     } on ApiFailure catch (failure) {
       if (mounted) setState(() => _failure = failure);
@@ -152,9 +166,9 @@ class _LibraryFlowState extends State<LibraryFlow> {
     if (!mounted) return;
     TextInput.finishAutofillContext();
     _verificationSent = false;
-    final destination = _returnTo ?? _LibraryPage.profile;
+    final destination = _returnTo ?? _LibraryTab.home;
     _returnTo = null;
-    _showLibrary(destination);
+    _showTab(destination);
   }
 
   Future<void> _register(Map<String, String> values) async {
@@ -207,7 +221,7 @@ class _LibraryFlowState extends State<LibraryFlow> {
       return;
     }
     await _auth.reloadAccount();
-    _showLibrary(_LibraryPage.profile);
+    _showTab(_LibraryTab.profile);
   }
 
   Future<void> _forgot(Map<String, String> values) async {
@@ -248,7 +262,12 @@ class _LibraryFlowState extends State<LibraryFlow> {
     await _auth.signOut();
     _email = '';
     _returnTo = null;
-    _showAuth(AuthPage.onboarding);
+    _browseController.selectCategory(null);
+    if (widget.bypassAuth) {
+      _showTab(_LibraryTab.home);
+    } else {
+      _showAuth(AuthPage.onboarding);
+    }
   }
 
   Future<void> _enterLink(Map<String, String> values, AuthLinkType type) async {
@@ -262,7 +281,31 @@ class _LibraryFlowState extends State<LibraryFlow> {
     _pendingLink ??= link;
   }
 
-  void _browse() => _showLibrary(_LibraryPage.catalog);
+  void _browse() => _showTab(_LibraryTab.browse);
+
+  void _openSearch() {
+    _showTab(_LibraryTab.browse);
+    _browseController.focusSearch();
+  }
+
+  void _openFilters() {
+    _showTab(_LibraryTab.browse);
+    _browseController.openFilters();
+  }
+
+  void _selectCategory(String? category) {
+    _showTab(_LibraryTab.browse);
+    _browseController.selectCategory(category);
+  }
+
+  void _openBook(String bookId, {BookItem? initial}) {
+    BookDetailsScreen.open(
+      context,
+      api: _catalogApi,
+      bookId: bookId,
+      initialBook: initial,
+    );
+  }
 
   void _navigateAuth(AuthPage page) {
     if (_authPage == AuthPage.onboarding) _returnTo = null;
@@ -270,40 +313,44 @@ class _LibraryFlowState extends State<LibraryFlow> {
   }
 
   void _exitAuthFlow() {
-    if (_auth.account == null) {
-      _showAuth(AuthPage.signIn);
+    if (_auth.account != null) {
+      _showTab(_LibraryTab.profile);
+    } else if (_returnTo case final tab?) {
+      _returnTo = null;
+      _showTab(tab);
     } else {
-      _showLibrary(_LibraryPage.profile);
+      _showAuth(AuthPage.signIn);
     }
   }
 
   void _leaveCatalog() {
     if (_auth.account == null) {
-      _returnTo = _LibraryPage.catalog;
+      _returnTo = _LibraryTab.browse;
       _showAuth(AuthPage.signIn);
     } else {
-      _showLibrary(_LibraryPage.profile);
+      _showTab(_LibraryTab.profile);
     }
   }
 
   VoidCallback? get _back {
     final signedIn = _auth.account != null;
-    switch (_libraryPage) {
-      case _LibraryPage.catalog:
-        return signedIn
-            ? () => _showLibrary(_LibraryPage.profile)
-            : () => _showAuth(AuthPage.onboarding);
-      case _LibraryPage.profile:
-        return null;
-      case null:
-        break;
+    if (_tab != null) {
+      return !widget.bypassAuth && !signedIn && _tab == _LibraryTab.browse
+          ? () => _showAuth(AuthPage.onboarding)
+          : null;
     }
     return switch (_authPage) {
       AuthPage.onboarding => null,
       AuthPage.signIn || AuthPage.register =>
-        _returnTo == _LibraryPage.catalog
-            ? _browse
-            : () => _showAuth(AuthPage.onboarding),
+        _returnTo != null
+            ? () {
+                final tab = _returnTo!;
+                _returnTo = null;
+                _showTab(tab);
+              }
+            : (widget.bypassAuth
+                  ? () => _showTab(_LibraryTab.home)
+                  : () => _showAuth(AuthPage.onboarding)),
       AuthPage.forgot => () => _showAuth(AuthPage.signIn),
       AuthPage.verificationInbox || AuthPage.changePassword => _exitAuthFlow,
       AuthPage.resend || AuthPage.enterVerificationLink => () => _showAuth(
@@ -319,36 +366,90 @@ class _LibraryFlowState extends State<LibraryFlow> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _auth,
-    builder: (context, _) => LibraryShell(
-      back: _busy ? null : _back,
-      busy: _busy,
-      screenKey: ValueKey(_libraryPage ?? _authPage),
-      topPadding: _libraryPage == null ? 16 : 34,
-      child: _content(),
-    ),
+    builder: (context, _) {
+      final account = _auth.account;
+      final tabbed = _tab != null && (account != null || widget.bypassAuth);
+      return LibraryShell(
+        back: _busy ? null : _back,
+        busy: _busy,
+        scrollable: !tabbed,
+        tabIndex: tabbed ? _tab!.index : null,
+        onTabSelected: (index) => _showTab(_LibraryTab.values[index]),
+        screenKey: ValueKey(tabbed ? 'library-tabs' : (_tab ?? _authPage)),
+        topPadding: _tab == null ? 16 : 24,
+        child: _content(account),
+      );
+    },
   );
 
-  Widget _content() {
-    final account = _auth.account;
-    if (_libraryPage == _LibraryPage.catalog) {
-      return CatalogScreen(
-        client: widget.client,
-        signedIn: account != null,
-        onExit: _leaveCatalog,
+  Widget _content(Account? account) {
+    if (_tab != null && (account != null || widget.bypassAuth)) {
+      return IndexedStack(
+        index: _tab!.index,
+        children: [
+          PageScrollFrame(
+            topPadding: 20,
+            onRefresh: _homeController.refresh,
+            child: HomeScreen(
+              api: _catalogApi,
+              auth: _auth,
+              controller: _homeController,
+              onOpenSearch: _openSearch,
+              onOpenFilters: _openFilters,
+              onSelectCategory: _selectCategory,
+              onOpenBook: _openBook,
+            ),
+          ),
+          PageScrollFrame(
+            topPadding: 20,
+            onRefresh: _browseController.refresh,
+            child: CatalogScreen(
+              client: widget.client,
+              signedIn: account != null,
+              controller: _browseController,
+              onOpenBook: (book) => _openBook(book.id, initial: book),
+            ),
+          ),
+          PageScrollFrame(
+            topPadding: 20,
+            child: MyLibraryPlaceholder(onBrowse: _browse),
+          ),
+          PageScrollFrame(
+            topPadding: 20,
+            child: account != null
+                ? ProfileScreen(
+                    account: account,
+                    busy: _busy,
+                    error: _failure?.message,
+                    onVerify: () {
+                      _email = account.email;
+                      _showAuth(AuthPage.verificationInbox);
+                    },
+                    onChangePassword: () => _showAuth(AuthPage.changePassword),
+                    onBrowse: _browse,
+                    onSignOut: () => _run(_signOut),
+                  )
+                : SignedOutProfile(
+                    onSignIn: () {
+                      _returnTo = _LibraryTab.profile;
+                      _showAuth(AuthPage.signIn);
+                    },
+                    onCreateAccount: () {
+                      _returnTo = _LibraryTab.profile;
+                      _showAuth(AuthPage.register);
+                    },
+                  ),
+          ),
+        ],
       );
     }
-    if (_libraryPage == _LibraryPage.profile && account != null) {
-      return ProfileScreen(
-        account: account,
-        busy: _busy,
-        error: _failure?.message,
-        onVerify: () {
-          _email = account.email;
-          _showAuth(AuthPage.verificationInbox);
-        },
-        onChangePassword: () => _showAuth(AuthPage.changePassword),
-        onBrowse: _browse,
-        onSignOut: () => _run(_signOut),
+    if (_tab == _LibraryTab.browse) {
+      return CatalogScreen(
+        client: widget.client,
+        signedIn: false,
+        controller: _browseController,
+        onExit: _leaveCatalog,
+        onOpenBook: (book) => _openBook(book.id, initial: book),
       );
     }
     return AuthScreen(

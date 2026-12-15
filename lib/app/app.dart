@@ -8,9 +8,10 @@ import 'auth_link.dart';
 import 'library_flow.dart';
 
 class MainApp extends StatefulWidget {
-  const MainApp({super.key, this.api});
+  const MainApp({super.key, this.api, this.bypassAuth = true});
 
   final ApiClient? api;
+  final bool bypassAuth;
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -61,7 +62,12 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
       builder: (context, child) => MediaQuery.disableAnimationsOf(context)
           ? Theme(data: appTheme(reduceMotion: true), child: child!)
           : child!,
-      home: LibraryFlow(client: _client, auth: _auth, link: _link),
+      home: LibraryFlow(
+        client: _client,
+        auth: _auth,
+        link: _link,
+        bypassAuth: widget.bypassAuth,
+      ),
     );
   }
 }

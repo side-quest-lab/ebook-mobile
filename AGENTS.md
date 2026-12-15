@@ -16,7 +16,7 @@ Orientation for coding agents working in this repository. Keep this file updated
 
 - `lib/app/` wires dependencies, accepts platform auth links, and coordinates navigation.
 - `lib/core/` holds the API transport, theme, and widgets shared across features.
-- `lib/features/` groups auth, catalog, and profile. The auth controller owns the in-memory session and token refresh.
+- `lib/features/` groups auth, catalog, home, and profile. The auth controller owns the in-memory session and token refresh.
 
 ## Common commands
 

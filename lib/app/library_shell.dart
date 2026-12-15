@@ -2,6 +2,7 @@ import 'package:animations/animations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/widgets/page_frame.dart';
 
 class LibraryShell extends StatelessWidget {
   const LibraryShell({
@@ -11,6 +12,9 @@ class LibraryShell extends StatelessWidget {
     required this.screenKey,
     required this.topPadding,
     required this.child,
+    this.scrollable = true,
+    this.tabIndex,
+    this.onTabSelected,
   });
 
   final VoidCallback? back;
@@ -18,21 +22,15 @@ class LibraryShell extends StatelessWidget {
   final Key screenKey;
   final double topPadding;
   final Widget child;
+  final bool scrollable;
+  final int? tabIndex;
+  final ValueChanged<int>? onTabSelected;
 
   @override
   Widget build(BuildContext context) {
-    final screen = SingleChildScrollView(
-      key: screenKey,
-      primary: false,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: EdgeInsets.fromLTRB(20, topPadding, 20, 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 430),
-          child: child,
-        ),
-      ),
-    );
+    final screen = scrollable
+        ? PageScrollFrame(key: screenKey, topPadding: topPadding, child: child)
+        : KeyedSubtree(key: screenKey, child: child);
     return PopScope(
       canPop: !busy && back == null,
       onPopInvokedWithResult: (didPop, result) {
@@ -89,6 +87,71 @@ class LibraryShell extends StatelessWidget {
                   child: screen,
                 ),
         ),
+        bottomNavigationBar: tabIndex != null && onTabSelected != null
+            ? Container(
+                decoration: BoxDecoration(
+                  color: surface,
+                  border: Border(
+                    top: BorderSide(color: line.withValues(alpha: 0.7)),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: ink.withValues(alpha: 0.05),
+                      blurRadius: 12,
+                      offset: const Offset(0, -2),
+                    ),
+                  ],
+                ),
+                child: NavigationBarTheme(
+                  data: NavigationBarThemeData(
+                    backgroundColor: surface,
+                    indicatorColor: sage,
+                    surfaceTintColor: Colors.transparent,
+                    labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                      final selected = states.contains(WidgetState.selected);
+                      return TextStyle(
+                        color: selected ? forest : muted,
+                        fontSize: 12,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                      );
+                    }),
+                    iconTheme: WidgetStateProperty.resolveWith((states) {
+                      final selected = states.contains(WidgetState.selected);
+                      return IconThemeData(color: selected ? forest : muted);
+                    }),
+                  ),
+                  child: NavigationBar(
+                    height: 64,
+                    selectedIndex: tabIndex!,
+                    onDestinationSelected: busy ? null : onTabSelected,
+                    destinations: const [
+                      NavigationDestination(
+                        icon: Icon(Icons.home_outlined),
+                        selectedIcon: Icon(Icons.home_rounded),
+                        label: 'Home',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.grid_view_outlined),
+                        selectedIcon: Icon(Icons.grid_view_rounded),
+                        label: 'Browse',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.library_books_outlined),
+                        selectedIcon: Icon(Icons.library_books_rounded),
+                        label: 'My Library',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.person_outline_rounded),
+                        selectedIcon: Icon(Icons.person_rounded),
+                        label: 'Profile',
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : null,
       ),
     );
   }

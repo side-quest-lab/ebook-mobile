@@ -10,33 +10,7 @@ import 'package:ebook_mobile/features/catalog/catalog_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-typedef _Reply = Object? Function(String path, Json? body, String? accessToken);
-
-class _Api extends ApiClient {
-  _Api(this.reply);
-
-  final _Reply reply;
-
-  @override
-  Future<Object?> request(
-    String path, {
-    Json? body,
-    String? accessToken,
-  }) async {
-    return reply(path, body, accessToken);
-  }
-}
-
-const _account = {
-  'first_name': 'Sam',
-  'last_name': 'Reader',
-  'email': 'sam@example.com',
-  'email_verified': true,
-};
-const _session = {
-  'user': _account,
-  'tokens': {'access_token': 'access-1', 'refresh_token': 'refresh-1'},
-};
+import 'test_helpers.dart';
 
 Future<void> _open(WidgetTester tester, String label) async {
   final button = find
@@ -57,10 +31,12 @@ Future<void> _enter(WidgetTester tester, String key, String value) async {
   await tester.pump();
 }
 
-Future<void> _start(WidgetTester tester, _Reply reply) async {
+Future<void> _start(WidgetTester tester, MockReply reply) async {
   await tester.binding.setSurfaceSize(const Size(390, 844));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  await tester.pumpWidget(MainApp(api: _Api(reply)));
+  await tester.pumpWidget(
+    MainApp(api: MockApiClient(reply), bypassAuth: false),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -76,6 +52,7 @@ void main() {
       );
       final response = Completer<Json>();
       await _start(tester, (path, _, _) {
+        if (isDiscoveryPath(path)) return const <Object?>[];
         expect(path, '/api/auth/login');
         return response.future;
       });
@@ -108,8 +85,9 @@ void main() {
         find.byType(CircularProgressIndicator),
         reducedMotion ? findsNothing : findsOneWidget,
       );
-      response.complete(_session);
+      response.complete(testSession);
       await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
     });
   }
@@ -121,16 +99,16 @@ void main() {
     final accessTokens = <String?>[];
     final controller = AuthController(
       AuthApi(
-        _Api((path, body, token) {
+        MockApiClient((path, body, token) {
           switch (path) {
             case '/api/auth/login':
-              return _session;
+              return testSession;
             case '/api/auth/me':
               accessTokens.add(token);
               if (token == 'access-1') {
                 throw const ApiFailure('UNAUTHORIZED', 'Unauthorized');
               }
-              return _account;
+              return testAccount;
             case '/api/auth/refresh':
               refreshes++;
               expect(body, {'refresh_token': 'refresh-1'});
@@ -209,16 +187,24 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: CatalogScreen(
-            client: _Api((path, _, _) {
-              expect(path, '/api/books?limit=20');
-              if (++attempts == 1) return pending.future;
-              return [
-                {'title': 'Small Seasons', 'author': 'Mara Lin'},
-              ];
-            }),
-            signedIn: true,
-            onExit: () {},
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: CatalogScreen(
+              client: MockApiClient((path, _, _) {
+                expect(path, '/api/books?limit=20');
+                if (++attempts == 1) return pending.future;
+                return [
+                  {
+                    'id': 'b1',
+                    'title': 'Small Seasons',
+                    'author': 'Mara Lin',
+                    'formats': ['pdf'],
+                  },
+                ];
+              }),
+              signedIn: true,
+              onExit: () {},
+            ),
           ),
         ),
       ),
@@ -232,19 +218,22 @@ void main() {
     expect(find.text('Couldn’t load books'), findsOneWidget);
 
     await _open(tester, 'Try again');
-    expect(find.text('Small Seasons'), findsOneWidget);
+    expect(find.text('Small Seasons'), findsWidgets);
+    expect(find.text('Mara Lin'), findsOneWidget);
+    expect(find.text('PDF'), findsOneWidget);
   });
 
   testWidgets('sign-in error preserves email, then sign-out revokes session', (
     tester,
   ) async {
     await _start(tester, (path, body, _) {
+      if (isDiscoveryPath(path)) return const <Object?>[];
       if (path.endsWith('/login')) {
         expect(body!['email'], 'sam@example.com');
         if (body['password'] == 'wrong') {
           throw const ApiFailure('UNAUTHORIZED', 'Invalid email or password');
         }
-        return _session;
+        return testSession;
       }
       expect(path, '/api/auth/logout');
       expect(body, {'refresh_token': 'refresh-1'});
@@ -258,6 +247,8 @@ void main() {
     expect(find.text('sam@example.com'), findsOneWidget);
     await _enter(tester, 'password', 'correct password');
     await _open(tester, 'Try signing in again');
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
     expect(find.text('Sam Reader'), findsOneWidget);
     await _open(tester, 'Sign out');
     expect(
@@ -285,8 +276,8 @@ void main() {
             'password': 'my password',
           });
           return {
-            ..._session,
-            'user': {..._account, 'email_verified': false},
+            ...testSession,
+            'user': {...testAccount, 'email_verified': false},
           };
         case '/api/auth/resend-verification':
           expect(body, {'email': 'sam@example.com'});
@@ -299,8 +290,9 @@ void main() {
           return null;
         case '/api/auth/me':
           expect(accessToken, 'access-1');
-          return _account;
+          return testAccount;
         default:
+          if (isDiscoveryPath(path)) return const <Object?>[];
           fail('Unexpected request: $path');
       }
     });
@@ -392,7 +384,7 @@ void main() {
     await _start(tester, (path, body, accessToken) {
       switch (path) {
         case '/api/auth/login':
-          return _session;
+          return testSession;
         case '/api/auth/change-password':
           expect(body, {
             'old_password': 'my password',
@@ -408,6 +400,7 @@ void main() {
           expect(body, {'refresh_token': 'refresh-1'});
           return {'access_token': 'access-2', 'refresh_token': 'refresh-2'};
         default:
+          if (isDiscoveryPath(path)) return const <Object?>[];
           fail('Unexpected request: $path');
       }
     });
@@ -415,6 +408,8 @@ void main() {
     await _enter(tester, 'email', 'sam@example.com');
     await _enter(tester, 'password', 'my password');
     await _open(tester, 'Sign in');
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
     await _open(tester, 'Change password');
     await _enter(tester, 'old_password', 'my password');
     await _enter(tester, 'new_password', 'updated password');
