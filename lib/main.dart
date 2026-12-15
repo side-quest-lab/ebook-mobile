@@ -1,16 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app/app.dart';
+import 'core/theme/app_theme.dart';
+
 void main() {
+  registerFontLicenses();
   runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
 }
